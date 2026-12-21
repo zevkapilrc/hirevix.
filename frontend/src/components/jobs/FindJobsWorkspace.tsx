@@ -940,10 +940,8 @@ export function FindJobsWorkspace() {
                   <div
                     key={job.id}
                     onClick={() => {
-                      setSelectedJob(job);
-                      // On mobile, also trigger mobile detail modal
-                      if (window.innerWidth < 1024) {
-                        setIsMobileDetailOpen(true);
+                      if (window.innerWidth >= 1024) {
+                        setSelectedJob(job);
                       }
                     }}
                     className={`rounded-2xl border p-4 sm:p-5 transition-all duration-200 cursor-pointer text-left space-y-3 relative group ${
@@ -1015,7 +1013,7 @@ export function FindJobsWorkspace() {
                           type="button"
                           onClick={(e) => handleDirectCompanyApply(job, e)}
                           disabled={resolvingJobId === job.id}
-                          className="inline-flex h-9 px-3.5 rounded-xl bg-[#174C3C] hover:bg-[#113A2E] text-white text-xs font-semibold items-center gap-1.5 cursor-pointer transition-colors border-none shadow-xs"
+                          className="inline-flex h-9 px-3.5 rounded-xl bg-[#6D44B8] hover:bg-[#5B34A3] text-white text-xs font-semibold items-center gap-1.5 cursor-pointer transition-colors border-none shadow-xs"
                         >
                           <span>{resolvingJobId === job.id ? "Opening..." : "Apply"}</span>
                           <ExternalLink size={12} />
@@ -1069,7 +1067,7 @@ export function FindJobsWorkspace() {
                         type="button"
                         onClick={(e) => handleDirectCompanyApply(job, e)}
                         disabled={resolvingJobId === job.id}
-                        className="flex-1 h-10 px-3.5 rounded-xl bg-[#174C3C] hover:bg-[#113A2E] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer border-none shadow-xs active:scale-[0.99] transition"
+                        className="flex-1 h-10 px-3.5 rounded-xl bg-[#6D44B8] hover:bg-[#5B34A3] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer border-none shadow-xs active:scale-[0.99] transition"
                       >
                         <span>{resolvingJobId === job.id ? "Opening..." : "Apply"}</span>
                         <ExternalLink size={13} />

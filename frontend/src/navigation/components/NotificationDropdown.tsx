@@ -216,26 +216,33 @@ export function NotificationDropdown({
             : "opacity-0 translate-y-4 sm:-translate-y-1.5 sm:scale-[0.985] pointer-events-none invisible"
         }`}
       >
-        <div className="bg-[#FFFFFF] rounded-t-[24px] sm:rounded-[16px] border border-[#E6E1EC] shadow-[0_24px_56px_-14px_rgba(20,18,24,0.22)] overflow-hidden flex flex-col max-h-[82dvh] sm:max-h-[520px] text-[#28252D]">
+        <div className="bg-[#FFFFFF] rounded-t-[24px] sm:rounded-[16px] border border-[#E6E1EC] shadow-[0_24px_56px_-14px_rgba(20,18,24,0.22)] overflow-hidden flex flex-col max-h-[85dvh] sm:max-h-[520px] pb-[env(safe-area-inset-bottom)] sm:pb-0 text-[#28252D]">
           {/* Mobile Drag Handle */}
-          <div className="sm:hidden pt-2.5 pb-1 flex justify-center shrink-0">
-            <div className="w-10 h-1 rounded-full bg-[#CFC7DC]" />
+          <div className="sm:hidden pt-2.5 pb-1.5 flex justify-center shrink-0 bg-[#174C3C]">
+            <div className="w-10 h-1 rounded-full bg-white/30" />
           </div>
 
           {/* ── Header ── */}
-          <div className="px-4 sm:px-5 py-3 border-b border-[#E6E1EC] flex items-center justify-between gap-2 shrink-0 bg-[#FAF8FC]">
-            <div className="flex items-center gap-2 min-w-0">
-              <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#EEE8FA] text-[#6D44B8] shrink-0">
-                <Bell size={14} strokeWidth={2} />
+          <div className="px-4 sm:px-5 py-3.5 border-b border-[#113A2E]/15 sm:border-[#E6E1EC] flex items-center justify-between gap-3 shrink-0 bg-[#174C3C] sm:bg-[#FAF8FC] text-white sm:text-[#28252D]">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="inline-flex items-center justify-center w-8 h-8 sm:w-7 sm:h-7 rounded-xl sm:rounded-lg bg-white/15 sm:bg-[#ECFDF5] text-white sm:text-[#174C3C] shrink-0">
+                <Bell size={15} strokeWidth={2} />
               </span>
-              <span className="text-[13px] font-semibold font-heading text-[#28252D] truncate">
-                Notifications
-              </span>
-              {unreadCount > 0 && (
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#6D44B8] text-white tabular-nums shrink-0">
-                  {unreadCount} new
-                </span>
-              )}
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <span className="text-[15px] sm:text-[13px] font-bold sm:font-semibold font-heading text-white sm:text-[#28252D] truncate">
+                    Notifications
+                  </span>
+                  {unreadCount > 0 && (
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/20 sm:bg-[#174C3C] text-white tabular-nums shrink-0">
+                      {unreadCount} new
+                    </span>
+                  )}
+                </div>
+                <p className="sm:hidden text-[11px] text-white/75 m-0 truncate">
+                  Real-time updates &amp; alerts
+                </p>
+              </div>
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
@@ -243,17 +250,17 @@ export function NotificationDropdown({
                 <button
                   type="button"
                   onClick={() => markAllAsRead(userId)}
-                  className="text-[11px] font-semibold text-[#6D44B8] hover:text-[#5B34A3] hover:underline cursor-pointer flex items-center gap-1 bg-transparent border-none p-0 whitespace-nowrap"
+                  className="text-[11px] font-semibold text-white sm:text-[#174C3C] bg-white/15 sm:bg-transparent hover:bg-white/25 sm:hover:underline px-2.5 py-1.5 sm:p-0 rounded-lg cursor-pointer flex items-center gap-1 border-none whitespace-nowrap transition"
                 >
                   <Check size={12} strokeWidth={2.2} />
-                  <span>Mark all read</span>
+                  <span>Mark all</span>
                 </button>
               )}
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close notifications"
-                className="sm:hidden w-8 h-8 rounded-full bg-white border border-[#E6E1EC] flex items-center justify-center text-[#575163] hover:text-[#28252D] cursor-pointer"
+                className="sm:hidden w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 flex items-center justify-center text-white cursor-pointer transition"
               >
                 <X size={15} />
               </button>
@@ -267,9 +274,9 @@ export function NotificationDropdown({
                 key={opt.key}
                 type="button"
                 onClick={() => setActiveFilter(opt.key)}
-                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer select-none whitespace-nowrap shrink-0 border ${
+                className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer select-none whitespace-nowrap shrink-0 border ${
                   activeFilter === opt.key
-                    ? "bg-[#6D44B8] border-[#6D44B8] text-white shadow-2xs"
+                    ? "bg-[#174C3C] border-[#174C3C] text-white shadow-2xs"
                     : "bg-[#F7F5F2] border-[#E6E1EC] text-[#575163] hover:text-[#28252D] hover:border-[#CFC7DC]"
                 }`}
               >
