@@ -173,7 +173,7 @@ export function FindJobsWorkspace() {
           source: selectedSource !== "all" ? selectedSource : undefined,
           sort: sortBy === "match" ? "best_match" : sortBy === "recent" ? "newest" : sortBy === "salary_high" ? "salary_high" : "best_match",
           page: currentPage,
-          limit: 20,
+          limit: 50,
         });
 
         if (active) {
@@ -852,24 +852,24 @@ export function FindJobsWorkspace() {
             </div>
 
             {/* Pagination Controls in Header */}
-            {totalJobs > 20 && (
+            {totalJobs > 50 && (
               <div className="flex items-center gap-2 text-xs">
                 <button
                   type="button"
                   disabled={currentPage <= 1 || loading}
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  className="p-1.5 rounded-lg border border-line bg-surface text-ink-600 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed hover:border-primary-600"
+                  className="p-1.5 rounded-lg border border-line bg-surface text-ink-600 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed hover:border-[#174C3C]"
                 >
                   <ChevronLeft size={14} />
                 </button>
                 <span className="font-mono text-[11px] font-bold text-ink-950 tabular-nums">
-                  Page {currentPage} of {Math.ceil(totalJobs / 20) || 1}
+                  Page {currentPage} of {Math.ceil(totalJobs / 50) || 1}
                 </span>
                 <button
                   type="button"
-                  disabled={currentPage * 20 >= totalJobs || loading}
+                  disabled={currentPage * 50 >= totalJobs || loading}
                   onClick={() => setCurrentPage((p) => p + 1)}
-                  className="p-1.5 rounded-lg border border-line bg-surface text-ink-600 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed hover:border-primary-600"
+                  className="p-1.5 rounded-lg border border-line bg-surface text-ink-600 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed hover:border-[#174C3C]"
                 >
                   <ChevronRight size={14} />
                 </button>
@@ -946,17 +946,17 @@ export function FindJobsWorkspace() {
                         setIsMobileDetailOpen(true);
                       }
                     }}
-                    className={`rounded-2xl border p-4 sm:p-5 transition-all duration-150 cursor-pointer text-left space-y-3 relative group ${
+                    className={`rounded-2xl border p-4 sm:p-5 transition-all duration-200 cursor-pointer text-left space-y-3 relative group ${
                       isSelected
-                        ? "bg-[#FCFAFF] border-[#6D44B8] border-l-4 border-l-[#6D44B8] shadow-[0_10px_28px_-12px_rgba(109,68,184,0.28)]"
-                        : "bg-[#FFFFFF] border-[#E6E1EC] hover:border-[#6D44B8]/45 hover:-translate-y-[1px] hover:shadow-[0_8px_20px_-14px_rgba(40,37,45,0.18)] shadow-[0_2px_8px_rgba(40,37,45,0.03)]"
+                        ? "bg-[#FAFAF8] border-[#174C3C] border-l-4 border-l-[#174C3C] ring-1 ring-[#174C3C]/10 shadow-[0_14px_32px_-16px_rgba(23,76,60,0.28)]"
+                        : "bg-[#FFFFFF] border-[#E5E3DD] hover:border-[#174C3C]/45 hover:-translate-y-[1px] hover:shadow-[0_10px_24px_-16px_rgba(23,76,60,0.2)] shadow-[0_2px_8px_rgba(15,23,42,0.03)]"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-start gap-3 flex-1 min-w-0">
+                      <div className="flex items-start gap-3.5 flex-1 min-w-0">
                         {/* Company Monogram Avatar */}
                         <div
-                          className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl border font-heading font-bold text-sm flex items-center justify-center shrink-0 mt-0.5 ${getCompanyMonogramTone(
+                          className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl border font-heading font-bold text-sm flex items-center justify-center shrink-0 mt-0.5 shadow-2xs ${getCompanyMonogramTone(
                             job.company
                           )}`}
                         >
@@ -966,41 +966,41 @@ export function FindJobsWorkspace() {
                         <div className="space-y-1.5 flex-1 min-w-0">
                           {/* Top Badges Row */}
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#F7F5F2] border border-[#D9CEE6] text-[#6D44B8]">
+                            <span className="text-[10.5px] font-mono font-semibold px-2 py-0.5 rounded-md bg-[#ECFDF5] border border-[#A7F3D0] text-[#174C3C]">
                               {score}% Match
                             </span>
-                            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#EFF6FF] border border-[#BFDBFE] text-[#2563EB]">
+                            <span className="text-[10.5px] font-mono font-medium px-2 py-0.5 rounded-md bg-[#F3F4F6] border border-[#E5E7EB] text-[#374151]">
                               {job.workMode || "On-site"}
                             </span>
-                            <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border ${provBadge.color}`}>
+                            <span className={`text-[10.5px] font-mono font-medium px-2 py-0.5 rounded-md border ${provBadge.color}`}>
                               {provBadge.label}
                             </span>
-                            <span className="text-[11px] text-[#7E778B] flex items-center gap-1">
+                            <span className="text-[11px] text-[#6B7280] flex items-center gap-1 ml-auto sm:ml-0">
                               <Clock size={11} />
                               {job.postedDateFormatted || "Recently"}
                             </span>
                           </div>
 
                           {/* Title */}
-                          <h3 className="text-[15px] sm:text-lg font-bold font-heading text-[#28252D] leading-snug m-0 group-hover:text-[#6D44B8] transition truncate sm:whitespace-normal">
+                          <h3 className="text-[15px] sm:text-[17px] font-bold font-heading text-[#18181B] leading-snug m-0 group-hover:text-[#174C3C] transition truncate sm:whitespace-normal">
                             {job.title}
                           </h3>
 
                           {/* Company & Location Info */}
-                          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#575163]">
-                            <span className="font-semibold text-[#28252D] flex items-center gap-1">
-                              <Building2 size={13} className="text-[#0F766E]" />
+                          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#52525B]">
+                            <span className="font-semibold text-[#18181B] flex items-center gap-1">
+                              <Building2 size={13} className="text-[#174C3C]" />
                               {job.company}
                             </span>
-                            <span className="text-[#AEA7BA]">&bull;</span>
+                            <span className="text-[#D4D4D8]">&bull;</span>
                             <span className="flex items-center gap-1">
-                              <MapPin size={13} className="text-[#4F46E5]" />
+                              <MapPin size={13} className="text-[#52525B]" />
                               {job.location}
                             </span>
                             {job.salaryDisplay && (
                               <>
-                                <span className="text-[#AEA7BA]">&bull;</span>
-                                <span className="font-bold text-[#0F766E] bg-[#F0FDFA] px-2 py-0.5 rounded-md border border-[#99F6E4]">
+                                <span className="text-[#D4D4D8]">&bull;</span>
+                                <span className="font-semibold text-[#174C3C] bg-[#ECFDF5] px-2 py-0.5 rounded-md border border-[#A7F3D0]">
                                   {job.salaryDisplay}
                                 </span>
                               </>
@@ -1015,7 +1015,7 @@ export function FindJobsWorkspace() {
                           type="button"
                           onClick={(e) => handleDirectCompanyApply(job, e)}
                           disabled={resolvingJobId === job.id}
-                          className="inline-flex h-9 px-3.5 rounded-xl bg-[#6D44B8] hover:bg-[#5B34A3] text-white text-xs font-semibold items-center gap-1.5 cursor-pointer transition-colors border-none shadow-xs"
+                          className="inline-flex h-9 px-3.5 rounded-xl bg-[#174C3C] hover:bg-[#113A2E] text-white text-xs font-semibold items-center gap-1.5 cursor-pointer transition-colors border-none shadow-xs"
                         >
                           <span>{resolvingJobId === job.id ? "Opening..." : "Apply"}</span>
                           <ExternalLink size={12} />
@@ -1030,8 +1030,8 @@ export function FindJobsWorkspace() {
                           aria-label={saved ? "Remove Bookmark" : "Save Job"}
                           className={`h-9 w-9 inline-flex items-center justify-center rounded-xl border transition cursor-pointer shrink-0 ${
                             saved
-                              ? "bg-[#EEE8FA] border-[#6D44B8] text-[#6D44B8]"
-                              : "bg-white border-[#E6E1EC] text-[#575163] hover:border-[#6D44B8]/40 hover:text-[#28252D]"
+                              ? "bg-[#ECFDF5] border-[#174C3C] text-[#174C3C]"
+                              : "bg-white border-[#E5E3DD] text-[#52525B] hover:border-[#174C3C]/45 hover:text-[#174C3C]"
                           }`}
                         >
                           <Bookmark size={15} className={saved ? "fill-current" : ""} />
@@ -1064,12 +1064,12 @@ export function FindJobsWorkspace() {
                     )}
 
                     {/* Mobile-Only Action Row: Apply + Save + Info (opens job details sheet) */}
-                    <div className="flex sm:hidden items-center gap-2 pt-3 border-t border-[#F0ECF5]">
+                    <div className="flex sm:hidden items-center gap-2 pt-3 border-t border-[#F0EFEA]">
                       <button
                         type="button"
                         onClick={(e) => handleDirectCompanyApply(job, e)}
                         disabled={resolvingJobId === job.id}
-                        className="flex-1 h-10 px-3.5 rounded-xl bg-[#6D44B8] hover:bg-[#5B34A3] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer border-none shadow-xs active:scale-[0.99] transition"
+                        className="flex-1 h-10 px-3.5 rounded-xl bg-[#174C3C] hover:bg-[#113A2E] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer border-none shadow-xs active:scale-[0.99] transition"
                       >
                         <span>{resolvingJobId === job.id ? "Opening..." : "Apply"}</span>
                         <ExternalLink size={13} />
@@ -1084,8 +1084,8 @@ export function FindJobsWorkspace() {
                         aria-label={saved ? "Remove Bookmark" : "Save Job"}
                         className={`h-10 px-3 rounded-xl border inline-flex items-center justify-center gap-1.5 text-xs font-semibold transition cursor-pointer shrink-0 ${
                           saved
-                            ? "bg-[#EEE8FA] border-[#6D44B8] text-[#6D44B8]"
-                            : "bg-white border-[#E6E1EC] text-[#28252D]"
+                            ? "bg-[#ECFDF5] border-[#174C3C] text-[#174C3C]"
+                            : "bg-white border-[#E5E3DD] text-[#18181B]"
                         }`}
                       >
                         <Bookmark size={14} className={saved ? "fill-current" : ""} />
@@ -1100,7 +1100,7 @@ export function FindJobsWorkspace() {
                           setIsMobileDetailOpen(true);
                         }}
                         aria-label={`View details for ${job.title}`}
-                        className="h-10 px-3 rounded-xl border border-[#D4C6EE] bg-[#FAF9F7] hover:bg-[#EEE8FA] text-[#5B34A3] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition"
+                        className="h-10 px-3 rounded-xl border border-[#D4D4D8] bg-[#FAFAF8] hover:bg-[#F4F4F5] text-[#174C3C] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition"
                       >
                         <Info size={14} />
                         <span>Info</span>
@@ -1113,9 +1113,9 @@ export function FindJobsWorkspace() {
           )}
 
           {/* Bottom Pagination */}
-          {totalJobs > 20 && (
+          {totalJobs > 50 && (
             <div className="flex items-center justify-between pt-4 px-2">
-              <span className="text-xs font-semibold text-[#575163]">
+              <span className="text-xs font-semibold text-[#52525B]">
                 Showing {processedJobs.length} of {totalJobs} listings
               </span>
               <div className="flex items-center gap-2 text-xs">
@@ -1126,22 +1126,22 @@ export function FindJobsWorkspace() {
                     setCurrentPage((p) => Math.max(1, p - 1));
                     window.scrollTo({ top: 300, behavior: "smooth" });
                   }}
-                  className="px-4 py-2 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] font-bold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed hover:border-[#6D44B8] flex items-center gap-1 shadow-2xs"
+                  className="px-4 py-2 rounded-xl border border-[#E5E3DD] bg-[#FFFFFF] text-[#18181B] font-bold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed hover:border-[#174C3C] flex items-center gap-1 shadow-2xs"
                 >
                   <ChevronLeft size={14} />
                   <span>Previous</span>
                 </button>
-                <span className="font-mono text-xs font-bold text-[#28252D] px-2">
-                  Page {currentPage} of {Math.ceil(totalJobs / 20) || 1}
+                <span className="font-mono text-xs font-bold text-[#18181B] px-2">
+                  Page {currentPage} of {Math.ceil(totalJobs / 50) || 1}
                 </span>
                 <button
                   type="button"
-                  disabled={currentPage * 20 >= totalJobs || loading}
+                  disabled={currentPage * 50 >= totalJobs || loading}
                   onClick={() => {
                     setCurrentPage((p) => p + 1);
                     window.scrollTo({ top: 300, behavior: "smooth" });
                   }}
-                  className="px-4 py-2 rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] text-[#28252D] font-bold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed hover:border-[#6D44B8] flex items-center gap-1 shadow-2xs"
+                  className="px-4 py-2 rounded-xl border border-[#E5E3DD] bg-[#FFFFFF] text-[#18181B] font-bold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed hover:border-[#174C3C] flex items-center gap-1 shadow-2xs"
                 >
                   <span>Next</span>
                   <ChevronRight size={14} />
