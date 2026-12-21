@@ -363,7 +363,7 @@ async function fetchBackendQuestions(
     params.set("limit", String(maxCount));
 
     const res = await fetch(`${BACKEND_URL}/api/v1/interview/questions?${params.toString()}`, {
-      signal: AbortSignal.timeout(3000),
+      signal: AbortSignal.timeout(10000),
     });
     if (!res.ok) return { items: [], totalAvailable: 0 };
     const json = await res.json();
@@ -430,11 +430,14 @@ export async function GET(req: NextRequest) {
   const query = searchParams.get("query") || "";
   const page = Math.max(1, Number(searchParams.get("page") || 1));
   const refresh = searchParams.get("refresh") === "1";
-  const count = Math.min(50, Math.max(6, Number(searchParams.get("count") || 24)));
+  const count = Math.min(100, Math.max(6, Number(searchParams.get("count") || 60)));
 
-  const cacheKey = `${role}::${category}::${difficulty}::${company}::${query}::${page}`.toLowerCase();
+  const cacheKey = `${role}::${category}::${difficulty}::${company}::${query}::${page}::${count}`.toLowerCase();
   const cached = QUESTION_CACHE.get(cacheKey);
   if (!refresh && cached && cached.expiresAt > Date.now()) {
+    const offset = (page - 1) * count;
+    const pageSlice = cached.questions.slice(offset, offset + count);
+    const sliced = pageSlice.length > 0 ? pageSlice : cached.questions.slice(0, count);
     return NextResponse.json({
       success: true,
       cached: true,
@@ -443,9 +446,9 @@ export async function GET(req: NextRequest) {
       company,
       page,
       sources: cached.sources,
-      total: cached.questions.slice(0, count).length,
+      total: sliced.length,
       totalAvailable: (cached as any).totalAvailable || cached.questions.length,
-      questions: cached.questions.slice(0, count),
+      questions: sliced,
     });
   }
 
@@ -571,7 +574,9 @@ export async function GET(req: NextRequest) {
     ...( { totalAvailable } as any ),
   });
 
-  const sliced = merged.slice(0, count);
+  const offset = backendTotal > 0 ? 0 : (page - 1) * count;
+  const pageSlice = merged.slice(offset, offset + count);
+  const sliced = pageSlice.length > 0 ? pageSlice : merged.slice(0, count);
   return NextResponse.json({
     success: true,
     cached: false,
