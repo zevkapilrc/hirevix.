@@ -84,7 +84,7 @@ function TickSlider({
           type="button"
           disabled={value <= min}
           onClick={() => onChange(Math.max(min, value - 1))}
-          className="w-6 h-6 rounded-lg bg-[#F7FAF9] hover:bg-[#F7F5F2] border border-[#E6E1EC] text-[#575163] hover:text-[#28252D] disabled:opacity-35 cursor-pointer inline-flex items-center justify-center shrink-0 transition-colors"
+          className="w-8 h-8 sm:w-6 sm:h-6 rounded-lg bg-[#F7FAF9] hover:bg-[#F7F5F2] border border-[#E6E1EC] text-[#575163] hover:text-[#28252D] disabled:opacity-35 cursor-pointer inline-flex items-center justify-center shrink-0 transition-colors"
           aria-label="Decrease"
         >
           <Minus className="w-3 h-3" />
@@ -122,7 +122,7 @@ function TickSlider({
           type="button"
           disabled={value >= max}
           onClick={() => onChange(Math.min(max, value + 1))}
-          className="w-6 h-6 rounded-lg bg-[#F7FAF9] hover:bg-[#F7F5F2] border border-[#E6E1EC] text-[#28252D] hover:text-[#5F4A8B] disabled:opacity-35 cursor-pointer inline-flex items-center justify-center shrink-0 transition-colors"
+          className="w-8 h-8 sm:w-6 sm:h-6 rounded-lg bg-[#F7FAF9] hover:bg-[#F7F5F2] border border-[#E6E1EC] text-[#28252D] hover:text-[#5F4A8B] disabled:opacity-35 cursor-pointer inline-flex items-center justify-center shrink-0 transition-colors"
           aria-label="Increase"
         >
           <Plus className="w-3 h-3" />
@@ -241,8 +241,43 @@ export function DesignPanel({ onClose, embedded = false }: DesignPanelProps) {
   const body = (
     <div
       data-lenis-prevent="true"
-      className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#FAF9FB] text-[#28252D] flex flex-col p-2 sm:p-2.5 space-y-1.5 sm:space-y-2 pb-10 sm:pb-8"
+      className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#FAF9FB] text-[#28252D] flex flex-col p-3 sm:p-2.5 space-y-2.5 sm:space-y-2 pb-16 sm:pb-8"
     >
+      {/* ── QUICK DESIGN BAR (Live Style Summary + One-Tap Reset) ── */}
+      <div className="rounded-xl border border-[#E6E1EC] bg-white px-2.5 py-2 flex items-center justify-between gap-2 shadow-[0_1px_2px_rgba(24,24,27,0.03)]">
+        <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
+          <span
+            className="w-3.5 h-3.5 rounded-full border border-black/10 shrink-0"
+            style={{ backgroundColor: currentColor }}
+            title={`Accent: ${activeColorMeta?.label || currentColor}`}
+          />
+          <span className="text-[11px] font-semibold text-[#28252D] truncate max-w-[92px]">
+            {font}
+          </span>
+          <span className="px-1.5 py-0.5 rounded bg-[#F7F5F2] border border-[#E6E1EC] text-[9.5px] font-mono text-[#575163]">
+            {fontSizeLabel}
+          </span>
+          <span
+            className={`px-1.5 py-0.5 rounded text-[9.5px] font-semibold ${
+              effectiveShowWatermark
+                ? "bg-[#EEF4F1] text-[#174C3C] border border-[#C7DCD2]"
+                : "bg-[#F3F4F6] text-[#6B7280] border border-[#E5E7EB]"
+            }`}
+          >
+            {effectiveShowWatermark ? "Watermark ON" : "Clean PDF"}
+          </span>
+        </div>
+        <button
+          type="button"
+          onClick={resetDesignSettings}
+          title="Reset design settings to template default"
+          className="h-7 px-2 rounded-lg bg-[#FAF8F5] hover:bg-[#EFEBF5] border border-[#E6E1EC] text-[10.5px] font-semibold text-[#575163] hover:text-[#28252D] inline-flex items-center gap-1 shrink-0 cursor-pointer transition-colors"
+        >
+          <RotateCcw className="w-3 h-3" />
+          <span>Reset</span>
+        </button>
+      </div>
+
       {/* ── DESIGN PRESETS (15 Complete Themes) ── */}
       <div className="rounded-xl border border-[#E6E1EC] bg-white p-2 sm:p-2.5 space-y-1.5 sm:space-y-2">
         <div className="flex items-center justify-between">
@@ -812,13 +847,13 @@ export function DesignPanel({ onClose, embedded = false }: DesignPanelProps) {
         {/* Hirevix Studio Watermark Control */}
         <div
           data-testid="design-watermark-control-card"
-          className="p-2.5 rounded-xl border border-[#E6E1EC] bg-[#FAF9FC] space-y-2"
+          className="p-3 rounded-xl border border-[#E6E1EC] bg-[#FAF9FC] space-y-2.5"
         >
           <div className="flex items-start justify-between gap-2.5">
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="w-1.5 h-3.5 rounded-full bg-[#5F4A8B] shrink-0" />
-                <span className="text-[11px] font-bold text-[#28252D] leading-tight">
+                <span className="w-1.5 h-3.5 rounded-full bg-[#174C3C] shrink-0" />
+                <span className="text-[11.5px] font-bold text-[#28252D] leading-tight">
                   Hirevix Studio Watermark
                 </span>
                 {isPro ? (
@@ -829,12 +864,14 @@ export function DesignPanel({ onClose, embedded = false }: DesignPanelProps) {
                 ) : (
                   <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-[#F1ECEE] text-[#716A6D] text-[9px] font-bold uppercase tracking-wide">
                     <Lock className="w-2.5 h-2.5" />
-                    Free Â· Locked ON
+                    Free · Always On
                   </span>
                 )}
               </div>
               <p className="text-[10.5px] text-[#575163] leading-snug mt-1">
-                Control whether the Hirevix Studio branding appears on your exported resume.
+                {isPro
+                  ? "Shown at 50% opacity on bottom-right. Toggle off for clean Pro exports."
+                  : "Shown at 50% opacity on bottom-right of your resume. Upgrade to Pro to hide."}
               </p>
             </div>
 
@@ -854,11 +891,11 @@ export function DesignPanel({ onClose, embedded = false }: DesignPanelProps) {
                   ? effectiveShowWatermark
                     ? "Turn off Hirevix Studio footer watermark"
                     : "Turn on Hirevix Studio footer watermark"
-                  : "Upgrade to Hirevix Pro to remove the Hirevix Studio watermark"
+                  : "Upgrade to Hirevix Pro to turn off the Hirevix Studio watermark"
               }
-              className={`relative inline-flex h-5 w-9 shrink-0 rounded-full border transition-colors ${
+              className={`relative inline-flex h-6 w-10 sm:h-5 sm:w-9 shrink-0 rounded-full border transition-colors ${
                 effectiveShowWatermark
-                  ? "bg-[#5F4A8B] border-[#5F4A8B]"
+                  ? "bg-[#174C3C] border-[#174C3C]"
                   : "bg-[#E6E1EC] border-[#D5CEE0]"
               } ${
                 !isPro || isEntitlementLoading
@@ -867,23 +904,37 @@ export function DesignPanel({ onClose, embedded = false }: DesignPanelProps) {
               }`}
             >
               <span
-                className={`pointer-events-none inline-block h-4 w-4 rounded-full bg-white shadow-sm transform transition-transform mt-[1px] ${
+                className={`pointer-events-none inline-block h-5 w-5 sm:h-4 sm:w-4 rounded-full bg-white shadow-sm transform transition-transform mt-[1px] ${
                   effectiveShowWatermark ? "translate-x-[17px]" : "translate-x-[1px]"
                 }`}
               />
             </button>
           </div>
 
+          <div className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E6E1EC] flex items-center justify-between gap-2">
+            <span className="text-[9.5px] font-medium text-[#7E778B]">
+              2+ pages: Page X of Y (left)
+            </span>
+            <span className="inline-flex items-center gap-1 opacity-50 select-none">
+              <span className="font-bold tracking-[-0.02em] text-[#18181B] text-[10px]">
+                hirevix<span className="text-[#174C3C]">.</span>
+              </span>
+              <span className="px-1 py-[1px] rounded bg-[#18181B] text-white text-[7px] font-bold tracking-[0.14em] uppercase leading-none">
+                STUDIO
+              </span>
+            </span>
+          </div>
+
           {!isPro && (
             <div className="pt-1 border-t border-[#EAE5E7] flex items-center justify-between gap-2">
               <span className="text-[10px] font-medium text-[#716A6D]">
-                &ldquo;Hirevix Studio&rdquo; footer required on Free exports
+                Pro users can turn watermark off
               </span>
               <button
                 type="button"
                 data-testid="watermark-upgrade-pro-btn"
                 onClick={() => setShowWatermarkUpgradeModal(true)}
-                className="px-2 py-1 rounded-md bg-[#5F4A8B] hover:bg-[#49376F] text-white text-[10px] font-bold cursor-pointer border-none shrink-0 transition-colors"
+                className="px-2.5 py-1.5 sm:py-1 rounded-md bg-[#5F4A8B] hover:bg-[#49376F] text-white text-[10px] font-bold cursor-pointer border-none shrink-0 transition-colors"
               >
                 Upgrade to Pro
               </button>

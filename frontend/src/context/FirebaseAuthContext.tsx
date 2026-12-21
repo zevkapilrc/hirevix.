@@ -47,6 +47,9 @@ interface FirebaseAuthContextType {
 const FirebaseAuthContext = createContext<FirebaseAuthContextType | null>(null);
 
 const REDIRECT_KEY = "hv_redirect_after_login";
+const LAST_ACTIVITY_KEY = "hv_last_activity_at";
+const IDLE_HOME_REDIRECT_MS = 4 * 60 * 60 * 1000; // 4 hours inactivity -> return to Home (/)
+const INACTIVE_LOGOUT_MS = 7 * 24 * 60 * 60 * 1000; // 7 days inactivity -> full logout
 
 function getFirebaseErrorMessage(error: AuthError): string {
   switch (error.code) {
@@ -105,6 +108,11 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
 
   const redirectAfterLogin = useCallback(async (customDest?: string, isNewSignup: boolean = false) => {
     if (typeof window !== "undefined") {
+      try {
+        localStorage.setItem(LAST_ACTIVITY_KEY, String(Date.now()));
+      } catch {
+        // Ignore storage errors
+      }
       const urlParams = new URLSearchParams(window.location.search);
       const queryRedirect = urlParams.get("redirect") || urlParams.get("from");
       const stored = sessionStorage.getItem(REDIRECT_KEY) || sessionStorage.getItem("hv_auth_redirect");
@@ -328,6 +336,108 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
     await firebaseSignOut(auth);
     router.push("/");
   }, [router]);
+
+  // Idle & multi-day inactivity policy:
+  // - 4+ hours inactive -> redirect back to Home (/)
+  // - 7+ days inactive -> full automatic logout
+  useEffect(() => {
+    if (typeof window === "undefined" || !user) return;
+
+    let lastRecordedMs = 0;
+
+    const evaluateInactivity = (): boolean => {
+      try {
+        const now = Date.now();
+        const raw = localStorage.getItem(LAST_ACTIVITY_KEY);
+        if (!raw) {
+          localStorage.setItem(LAST_ACTIVITY_KEY, String(now));
+          lastRecordedMs = now;
+          return true;
+        }
+        const lastAt = Number(raw);
+        if (!Number.isFinite(lastAt) || lastAt <= 0) {
+          localStorage.setItem(LAST_ACTIVITY_KEY, String(now));
+          lastRecordedMs = now;
+          return true;
+        }
+        const elapsed = now - lastAt;
+        if (elapsed >= INACTIVE_LOGOUT_MS) {
+          void signOut();
+          return false;
+        }
+        if (elapsed >= IDLE_HOME_REDIRECT_MS) {
+          localStorage.setItem(LAST_ACTIVITY_KEY, String(now));
+          lastRecordedMs = now;
+          const path = window.location.pathname;
+          if (
+            path !== "/" &&
+            !path.startsWith("/admin") &&
+            path !== "/login" &&
+            path !== "/signin" &&
+            path !== "/signup"
+          ) {
+            router.replace("/");
+          }
+          return true;
+        }
+      } catch {
+        // Ignore storage errors
+      }
+      return true;
+    };
+
+    const recordActivity = () => {
+      const now = Date.now();
+      if (now - lastRecordedMs < 60_000) return;
+      try {
+        const raw = localStorage.getItem(LAST_ACTIVITY_KEY);
+        if (raw) {
+          const elapsed = now - Number(raw);
+          if (elapsed >= IDLE_HOME_REDIRECT_MS) {
+            evaluateInactivity();
+            return;
+          }
+        }
+        localStorage.setItem(LAST_ACTIVITY_KEY, String(now));
+        lastRecordedMs = now;
+      } catch {
+        // Ignore storage errors
+      }
+    };
+
+    evaluateInactivity();
+
+    const onVisibilityOrFocus = () => {
+      if (document.visibilityState === "visible") {
+        evaluateInactivity();
+      }
+    };
+
+    const activityEvents: Array<keyof WindowEventMap> = [
+      "pointerdown",
+      "keydown",
+      "touchstart",
+      "scroll",
+    ];
+    activityEvents.forEach((ev) =>
+      window.addEventListener(ev, recordActivity, { passive: true })
+    );
+    window.addEventListener("focus", onVisibilityOrFocus);
+    document.addEventListener("visibilitychange", onVisibilityOrFocus);
+
+    const intervalId = window.setInterval(() => {
+      evaluateInactivity();
+    }, 5 * 60 * 1000);
+
+    return () => {
+      activityEvents.forEach((ev) =>
+        window.removeEventListener(ev, recordActivity)
+      );
+      window.removeEventListener("focus", onVisibilityOrFocus);
+      document.removeEventListener("visibilitychange", onVisibilityOrFocus);
+      window.clearInterval(intervalId);
+    };
+  }, [user, router, signOut]);
 
   const clearError = useCallback(() => setAuthError(""), []);
 

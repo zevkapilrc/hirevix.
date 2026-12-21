@@ -10,14 +10,15 @@ export interface AuthoritativeWatermarkState {
 
 /**
  * Watermark policy:
- * Permanent Free Tier exports professional PDFs WITHOUT any forced Hirevix watermark.
- * Both Free and Pro default to clean, watermark-free exports.
+ * - Free users: Hirevix Studio watermark is ALWAYS ON.
+ * - Pro users: Watermark defaults to ON, and Pro users can toggle it OFF.
  */
 export function computeEffectiveShowWatermark(
-  _isPro: boolean,
-  _userPreference: boolean = false
+  isPro: boolean,
+  userPreference: boolean = true
 ): boolean {
-  return false;
+  if (!isPro) return true;
+  return Boolean(userPreference);
 }
 
 /**
@@ -28,11 +29,13 @@ export function resolveWatermarkText(_serverText?: string | null): string {
 }
 
 /**
- * Never forces watermarks on Free or Pro exports.
+ * Sanitizes user watermark preference against plan entitlement.
+ * Free users cannot disable the Hirevix Studio watermark.
  */
 export function sanitizeWatermarkPreference(
-  _isPro: boolean,
-  _requestedShowWatermark: boolean
+  isPro: boolean,
+  requestedShowWatermark: boolean
 ): boolean {
-  return false;
+  if (!isPro) return true;
+  return Boolean(requestedShowWatermark);
 }

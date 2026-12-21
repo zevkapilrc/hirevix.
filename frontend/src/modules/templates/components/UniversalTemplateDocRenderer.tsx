@@ -51,6 +51,8 @@ interface UniversalTemplateDocRendererProps {
   scale?: number;
   className?: string;
   syncWithDesignStore?: boolean;
+  pageNumber?: number;
+  totalPages?: number;
 }
 
 export function UniversalTemplateDocRenderer({
@@ -62,6 +64,8 @@ export function UniversalTemplateDocRenderer({
   scale = 1,
   className = "",
   syncWithDesignStore = true,
+  pageNumber = 1,
+  totalPages = 1,
 }: UniversalTemplateDocRendererProps) {
   const store = useTemplateEngineStore();
   const activeFont = syncWithDesignStore ? store.font : font;
@@ -454,30 +458,34 @@ export function UniversalTemplateDocRenderer({
             </span>
           </div>
         )}
-        {effectiveShowWatermark && (
+        {(effectiveShowWatermark || totalPages > 1) && (
           <footer
-            data-testid="resume-watermark-footer"
+            data-testid={effectiveShowWatermark ? "resume-watermark-footer" : "resume-page-number-footer"}
             data-watermark-locked={!isPro ? "true" : "false"}
             className="pt-2 border-t border-[#E5E7EB]/85 flex items-center justify-between text-[9.5px] tracking-[0.06em] text-[#64748B] select-none shrink-0"
           >
-            <span />
-            <span
-              data-testid="resume-watermark-text"
-              className="inline-flex items-center gap-1.5 opacity-50 select-none"
-              aria-label={watermarkText || HIREVIX_STUDIO_WATERMARK_TEXT}
-            >
-              <img
-                src="/images/brand/hirevix-mark-dark.png"
-                alt="Hirevix Studio"
-                className="w-3.5 h-3.5 object-contain shrink-0"
-              />
-              <span className="font-bold tracking-[-0.02em] text-[#18181B] text-[10px]">
-                hirevix<span className="text-[#174C3C]">.</span>
-              </span>
-              <span className="px-1 py-[1px] rounded bg-[#18181B] text-white text-[7px] font-bold tracking-[0.14em] uppercase leading-none">
-                STUDIO
-              </span>
+            <span className="font-medium text-[#64748B]">
+              {totalPages > 1 ? `Page ${pageNumber} of ${totalPages}` : ""}
             </span>
+            {effectiveShowWatermark && (
+              <span
+                data-testid="resume-watermark-text"
+                className="inline-flex items-center gap-1.5 opacity-50 select-none"
+                aria-label={watermarkText || HIREVIX_STUDIO_WATERMARK_TEXT}
+              >
+                <img
+                  src="/images/brand/hirevix-mark-dark.png"
+                  alt="Hirevix Studio"
+                  className="w-3.5 h-3.5 object-contain shrink-0"
+                />
+                <span className="font-bold tracking-[-0.02em] text-[#18181B] text-[10px]">
+                  hirevix<span className="text-[#174C3C]">.</span>
+                </span>
+                <span className="px-1 py-[1px] rounded bg-[#18181B] text-white text-[7px] font-bold tracking-[0.14em] uppercase leading-none">
+                  STUDIO
+                </span>
+              </span>
+            )}
           </footer>
         )}
       </div>
