@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import {
@@ -241,10 +241,10 @@ export function DesignPanel({ onClose, embedded = false }: DesignPanelProps) {
   const body = (
     <div
       data-lenis-prevent="true"
-      className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#FAF9FB] text-[#28252D] flex flex-col p-2.5 space-y-2 pb-8"
+      className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#FAF9FB] text-[#28252D] flex flex-col p-2 sm:p-2.5 space-y-1.5 sm:space-y-2 pb-10 sm:pb-8"
     >
-      {/* â”€â”€ DESIGN PRESETS (15 Complete Themes) â”€â”€ */}
-      <div className="rounded-xl border border-[#E6E1EC] bg-white p-2.5 space-y-2">
+      {/* ── DESIGN PRESETS (15 Complete Themes) ── */}
+      <div className="rounded-xl border border-[#E6E1EC] bg-white p-2 sm:p-2.5 space-y-1.5 sm:space-y-2">
         <div className="flex items-center justify-between">
           <button
             type="button"

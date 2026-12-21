@@ -780,9 +780,20 @@ export function ResumeTemplateRenderer({
           {effectiveShowWatermark && (
             <span
               data-testid="resume-watermark-text"
-              className="font-semibold text-[#475569] tracking-[0.05em]"
+              className="inline-flex items-center gap-1.5 opacity-50 select-none"
+              aria-label={resolvedWatermarkText}
             >
-              {resolvedWatermarkText}
+              <img
+                src="/images/brand/hirevix-mark-dark.png"
+                alt="Hirevix Studio"
+                className="w-3.5 h-3.5 object-contain shrink-0"
+              />
+              <span className="font-bold tracking-[-0.02em] text-[#18181B] text-[10px]">
+                hirevix<span className="text-[#174C3C]">.</span>
+              </span>
+              <span className="px-1 py-[1px] rounded bg-[#18181B] text-white text-[7px] font-bold tracking-[0.14em] uppercase leading-none">
+                STUDIO
+              </span>
             </span>
           )}
         </footer>
