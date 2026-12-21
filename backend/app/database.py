@@ -1,3 +1,4 @@
+import os
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker, declarative_base
 
@@ -10,6 +11,9 @@ db_url = settings.database_url
 # SQLAlchemy 2.0+ requires 'postgresql://' instead of legacy 'postgres://'
 if db_url.startswith("postgres://"):
     db_url = db_url.replace("postgres://", "postgresql://", 1)
+
+if os.getenv("VERCEL") and db_url.startswith("sqlite") and "/tmp/" not in db_url:
+    db_url = "sqlite:////tmp/career_iq.db"
 
 if db_url.startswith("sqlite"):
     engine = create_engine(
