@@ -21,10 +21,17 @@ from ..core.admin_auth import is_admin_email_authorized
 
 
 # ── CONFIGURATION & CONSTANTS ──
-PROOFS_UPLOAD_DIR = os.path.abspath(
-    os.path.join(os.path.dirname(__file__), "..", "..", "uploads", "payment_proofs")
+_DEFAULT_UPLOAD_ROOT = (
+    "/tmp/hirevix_uploads"
+    if os.getenv("VERCEL")
+    else os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "uploads"))
 )
-os.makedirs(PROOFS_UPLOAD_DIR, exist_ok=True)
+PROOFS_UPLOAD_DIR = os.path.join(_DEFAULT_UPLOAD_ROOT, "payment_proofs")
+try:
+    os.makedirs(PROOFS_UPLOAD_DIR, exist_ok=True)
+except OSError:
+    PROOFS_UPLOAD_DIR = os.path.join("/tmp", "hirevix_uploads", "payment_proofs")
+    os.makedirs(PROOFS_UPLOAD_DIR, exist_ok=True)
 
 ALLOWED_IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".pdf"}
 ALLOWED_MIME_TYPES = {"image/png", "image/jpeg", "image/pjpeg", "image/webp", "application/pdf"}
