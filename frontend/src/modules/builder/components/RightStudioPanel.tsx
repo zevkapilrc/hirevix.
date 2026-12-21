@@ -38,7 +38,7 @@ export function RightStudioPanel({
             onClick={() => onSelectTab("design")}
             className={`flex-1 h-8 md:h-7 inline-flex items-center justify-center gap-1.5 px-2.5 rounded-lg md:rounded-md text-xs md:text-[11px] transition-all cursor-pointer border-none whitespace-nowrap ${
               activeTab === "design"
-                ? "bg-[#5F4A8B] text-white font-semibold shadow-xs"
+                ? "bg-[#174C3C] text-white font-semibold shadow-xs"
                 : "bg-transparent text-[#575163] hover:text-[#28252D] font-medium"
             }`}
           >
@@ -52,7 +52,7 @@ export function RightStudioPanel({
             onClick={() => onSelectTab("templates")}
             className={`flex-1 h-8 md:h-7 inline-flex items-center justify-center gap-1.5 px-2.5 rounded-lg md:rounded-md text-xs md:text-[11px] transition-all cursor-pointer border-none whitespace-nowrap ${
               activeTab === "templates"
-                ? "bg-[#5F4A8B] text-white font-semibold shadow-xs"
+                ? "bg-[#174C3C] text-white font-semibold shadow-xs"
                 : "bg-transparent text-[#575163] hover:text-[#28252D] font-medium"
             }`}
           >

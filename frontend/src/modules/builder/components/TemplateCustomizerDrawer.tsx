@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect, useRef } from "react";
 import { useModalScrollLock } from "../hooks/useModalScrollLock";
@@ -31,8 +31,64 @@ import {
   RESUME_BUILDER_THEMES,
 } from "@/src/modules/templates/types/template-types";
 import { RESUME_TEMPLATES_REGISTRY } from "@/src/modules/templates/registry/template-registry";
-import { TemplatePreview } from "@/src/modules/templates/components/TemplatePreview";
+import { ResumeTemplateRenderer } from "@/src/modules/templates/components/ResumeTemplateRenderer";
+import { buildPrefilledResumeData } from "@/src/modules/templates/utils/usePersonalizedResumeData";
 import { useTemplateEngineStore } from "@/src/modules/templates/store/useTemplateEngineStore";
+
+function DrawerTemplateThumbnail({
+  templateId,
+  themeId,
+  font,
+  spacing,
+  industryLabel,
+}: {
+  templateId: string;
+  themeId: string;
+  font: TemplateFont;
+  spacing: TemplateSpacing;
+  industryLabel: string;
+}) {
+  const resumeData = useTemplateEngineStore((s) => s.resumeData);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.24);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const update = () => {
+      if (el.clientWidth > 0) setScale(el.clientWidth / 794);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  return (
+    <div ref={containerRef} className="relative w-full h-full overflow-hidden bg-white">
+      <div
+        className="absolute top-0 left-0 origin-top-left pointer-events-none select-none"
+        style={{
+          width: "794px",
+          minHeight: "1123px",
+          transform: `scale(${scale})`,
+          transformOrigin: "top left",
+        }}
+      >
+        <ResumeTemplateRenderer
+          data={buildPrefilledResumeData(resumeData, templateId, industryLabel)}
+          templateId={templateId}
+          themeId={themeId}
+          font={font}
+          spacing={spacing}
+          scale={1}
+          isThumbnail={true}
+          className="border-none shadow-none rounded-none"
+        />
+      </div>
+    </div>
+  );
+}
 
 export type CustomizerInitialTab = "templates" | "typography" | "colors" | "layout" | "backgrounds" | "signature";
 
@@ -284,13 +340,13 @@ export function TemplateCustomizerDrawer({
                     >
                       <div>
                         {/* Visual Template Preview Thumbnail */}
-                        <div className="w-full aspect-[1/1.3] mb-2.5 rounded-lg overflow-hidden border border-[#E6E1EC] bg-[#FFFFFF] relative shadow-2xs group-hover:border-[#5F4A8B]/40 transition-colors">
-                          <TemplatePreview
-                            id={t.id}
-                            name={t.name}
-                            category="resume"
-                            defaultTheme={t.defaultTheme}
-                            previewUrl={`/templates/previews/${t.id}.svg`}
+                        <div className="w-full aspect-[794/1123] mb-2.5 rounded-lg overflow-hidden border border-[#E6E1EC] bg-[#FFFFFF] relative shadow-2xs group-hover:border-[#174C3C]/45 transition-colors">
+                          <DrawerTemplateThumbnail
+                            templateId={t.id}
+                            themeId={t.defaultTheme || currentThemeId}
+                            font={t.renderPreset?.defaultFont || currentFont}
+                            spacing={t.renderPreset?.spacing || "compact"}
+                            industryLabel={`${t.industry} ${t.categoryLabel}`}
                           />
                         </div>
 

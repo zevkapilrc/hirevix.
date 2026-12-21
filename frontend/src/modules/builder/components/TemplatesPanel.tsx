@@ -204,7 +204,7 @@ export function TemplatesPanel({ onClose, embedded = false }: TemplatesPanelProp
             onClick={() => setActiveCategory(cat.id)}
             className={`px-2 py-1 rounded-md text-[10.5px] font-semibold whitespace-nowrap transition-colors cursor-pointer border ${
               activeCategory === cat.id
-                ? "bg-[#5F4A8B] text-white border-[#5F4A8B]"
+                ? "bg-[#174C3C] text-white border-[#174C3C]"
                 : "bg-white text-[#7E778B] border-[#E6E1EC] hover:text-[#28252D]"
             }`}
           >
@@ -277,8 +277,8 @@ export function TemplatesPanel({ onClose, embedded = false }: TemplatesPanelProp
                   <div
                     className={`relative w-full aspect-[794/1123] overflow-hidden rounded-lg bg-[#FFFFFF] border transition-all duration-150 ${
                       isSelected
-                        ? "border-[#5F4A8B] ring-2 ring-[#5F4A8B]/20 shadow-xs"
-                        : "border-[#E6E1EC] group-hover:border-[#5F4A8B]/50"
+                        ? "border-[#174C3C] ring-2 ring-[#174C3C]/20 shadow-xs"
+                        : "border-[#E6E1EC] group-hover:border-[#174C3C]/50"
                     }`}
                   >
                     <ResponsiveTemplateThumbnail
@@ -326,7 +326,7 @@ export function TemplatesPanel({ onClose, embedded = false }: TemplatesPanelProp
                     </button>
 
                     {isSelected && (
-                      <div className="absolute top-1.5 right-1.5 bg-[#5F4A8B] text-white p-0.5 rounded-full shadow-xs z-10">
+                      <div className="absolute top-1.5 right-1.5 bg-[#174C3C] text-white p-0.5 rounded-full shadow-xs z-10">
                         <Check className="w-2.5 h-2.5 stroke-[3]" />
                       </div>
                     )}
@@ -336,7 +336,7 @@ export function TemplatesPanel({ onClose, embedded = false }: TemplatesPanelProp
                     <div className="flex items-center justify-between gap-1">
                       <span
                         className={`text-[10.5px] truncate ${
-                          isSelected ? "font-bold text-[#5F4A8B]" : "font-semibold text-[#28252D]"
+                          isSelected ? "font-bold text-[#174C3C]" : "font-semibold text-[#28252D]"
                         }`}
                       >
                         {tpl.name}

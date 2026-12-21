@@ -85,13 +85,13 @@ export function MobileBottomActionBar({
         <div
           className={`px-3 py-1 rounded-full transition-all ${
             activeMode === "customize"
-              ? "bg-[#5F4A8B] text-white shadow-xs"
+              ? "bg-[#174C3C] text-white shadow-xs"
               : "bg-transparent text-[#7E778B]"
           }`}
         >
           <Palette className="w-[18px] h-[18px]" />
         </div>
-        <span className={`text-[10px] mt-0.5 tracking-tight ${activeMode === "customize" ? "font-bold text-[#28252D]" : "font-semibold"}`}>
+        <span className={`text-[10px] mt-0.5 tracking-tight ${activeMode === "customize" ? "font-bold text-[#174C3C]" : "font-semibold"}`}>
           Design
         </span>
       </button>

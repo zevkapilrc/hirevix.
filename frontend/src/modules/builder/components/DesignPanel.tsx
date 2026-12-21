@@ -34,6 +34,7 @@ import {
   computeEffectiveShowWatermark,
 } from "../hooks/useStudioEntitlement";
 import QRPaymentModal from "@/src/components/payment/QRPaymentModal";
+import { HirevixStudioWatermarkWordmark } from "./HirevixStudioWatermarkWordmark";
 
 interface DesignPanelProps {
   onClose?: () => void;
@@ -915,14 +916,7 @@ export function DesignPanel({ onClose, embedded = false }: DesignPanelProps) {
             <span className="text-[9.5px] font-medium text-[#7E778B]">
               2+ pages: Page X of Y (left)
             </span>
-            <span className="inline-flex items-center gap-1 opacity-50 select-none">
-              <span className="font-bold tracking-[-0.02em] text-[#18181B] text-[10px]">
-                hirevix<span className="text-[#174C3C]">.</span>
-              </span>
-              <span className="px-1 py-[1px] rounded bg-[#18181B] text-white text-[7px] font-bold tracking-[0.14em] uppercase leading-none">
-                STUDIO
-              </span>
-            </span>
+            <HirevixStudioWatermarkWordmark size="preview" />
           </div>
 
           {!isPro && (

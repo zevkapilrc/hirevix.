@@ -303,18 +303,16 @@ export function LiveDocumentPreview({
     >
       {/* ── Slim Canvas Control Strip (Visible on Mobile Preview or when hideToolbar is false) ── */}
       <div className={`${hideToolbar ? "flex sm:hidden" : "flex"} min-h-10 px-2.5 sm:px-4 py-1 bg-[#F7F5F2] border-b border-[#E6E1EC] items-center justify-between gap-2 shrink-0 z-10 overflow-x-auto no-scrollbar`}>
-        {/* Left: Permanent A4 Indicator & Page Navigation */}
+        {/* Left: Permanent A4 Indicator & Page Navigation (multi-page only) */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink-0">
-          <div className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-[10px] font-bold text-[#5F4A8B] shrink-0">
-            A4 • 210×297mm
-          </div>
-
-          <span
-            data-testid="preview-page-count-badge"
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-[#E6E1EC] text-[10px] font-bold text-[#28252D] whitespace-nowrap"
-          >
-            <span>{totalPages === 1 ? "A4 • 1P" : `A4 • ${totalPages}P`}</span>
-          </span>
+          {totalPages > 1 && (
+            <span
+              data-testid="preview-page-count-badge"
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-[#E6E1EC] text-[10px] font-bold text-[#28252D] whitespace-nowrap"
+            >
+              <span>{`A4 • ${totalPages}P`}</span>
+            </span>
+          )}
 
           {totalPages > 1 && (
             <div
@@ -688,12 +686,14 @@ export function LiveDocumentPreview({
                   </button>
                 )}
                 <div className="w-6 h-px bg-[#E6E1EC] mx-auto my-0.5" />
-                <div
-                  className="w-8 h-7 rounded-md bg-[#F7F5F2] text-[#575163] font-bold text-[10px] flex items-center justify-center"
-                  title="Page Count"
-                >
-                  1/{totalPages}
-                </div>
+                {totalPages > 1 && (
+                  <div
+                    className="w-8 h-7 rounded-md bg-[#F7F5F2] text-[#575163] font-bold text-[10px] flex items-center justify-center"
+                    title="Page Count"
+                  >
+                    1/{totalPages}
+                  </div>
+                )}
                 {qualityScore !== undefined && (
                   <div
                     className="w-8 h-7 rounded-md bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6] font-extrabold text-[10px] flex items-center justify-center"

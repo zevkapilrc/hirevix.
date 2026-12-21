@@ -14,6 +14,7 @@ import { findResumeTemplateById } from "../registry/template-registry";
 import { sanitizeBackgroundForEntitlement } from "../registry/background-library";
 import { useTemplateEngineStore } from "../store/useTemplateEngineStore";
 import { BackgroundSvgLayer } from "./BackgroundSvgLayer";
+import { HirevixStudioWatermarkWordmark } from "@/src/modules/builder/components/HirevixStudioWatermarkWordmark";
 import {
   useStudioEntitlement,
   computeEffectiveShowWatermark,
@@ -743,14 +744,6 @@ export function ResumeTemplateRenderer({
           </div>
         )}
 
-        {/* Page 1 Continuation Hint (When multi-page) */}
-        {!isLastPage && (
-          <div className="mt-6 pt-3 border-t border-dashed border-gray-200 flex items-center justify-between text-[10px] text-gray-400 font-medium select-none print:hidden">
-            <span>Page {pageNumber} of {totalPages}</span>
-            <span className="text-[#6941F5] font-bold">Continued on Page {pageNumber + 1} &rarr;</span>
-          </div>
-        )}
-
         {/* Digital Signature (Rendered on final page) */}
         {isLastPage && signatureType === "typed" && signatureUrl && (
           <div className="mt-8 pt-4 border-t border-gray-100 flex flex-col items-end">
@@ -772,30 +765,12 @@ export function ResumeTemplateRenderer({
         <footer
           data-testid={effectiveShowWatermark ? "resume-watermark-footer" : "resume-page-number-footer"}
           data-watermark-locked={!isPro ? "true" : "false"}
-          className="relative z-10 mt-4 pt-2 border-t border-[#E5E7EB]/85 flex items-center justify-between text-[9.5px] tracking-[0.06em] text-[#64748B] select-none shrink-0"
+          className="relative z-10 mt-3 pt-1 flex items-center justify-between text-[9.5px] tracking-[0.06em] text-[#64748B] select-none shrink-0"
         >
           <span className="font-medium text-[#64748B]">
             {totalPages > 1 ? `Page ${pageNumber} of ${totalPages}` : ""}
           </span>
-          {effectiveShowWatermark && (
-            <span
-              data-testid="resume-watermark-text"
-              className="inline-flex items-center gap-1.5 opacity-50 select-none"
-              aria-label={resolvedWatermarkText}
-            >
-              <img
-                src="/images/brand/hirevix-mark-dark.png"
-                alt="Hirevix Studio"
-                className="w-3.5 h-3.5 object-contain shrink-0"
-              />
-              <span className="font-bold tracking-[-0.02em] text-[#18181B] text-[10px]">
-                hirevix<span className="text-[#174C3C]">.</span>
-              </span>
-              <span className="px-1 py-[1px] rounded bg-[#18181B] text-white text-[7px] font-bold tracking-[0.14em] uppercase leading-none">
-                STUDIO
-              </span>
-            </span>
-          )}
+          {effectiveShowWatermark && <HirevixStudioWatermarkWordmark size="footer" />}
         </footer>
       )}
     </div>
