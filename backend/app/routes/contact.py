@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from ..database import get_db
 from ..services.contact_service import ContactService
 from ..core.admin_jwt import decode_jwt
+from ..core.entitlements import resolve_user_from_request
 
 router = APIRouter()
 
@@ -26,14 +27,20 @@ class ContactSubmitRequest(BaseModel):
     website: Optional[str] = Field(None, description="Alternative anti-bot honeypot field")
 
 
-def extract_optional_user_id(request: Request) -> Optional[int]:
+def extract_optional_user_id(request: Request, db: Session) -> Optional[int]:
     """
-    Safely inspect Authorization header for candidate user JWT if present.
+    Safely resolve authenticated user ID from Firebase ID token or backend JWT.
     Allows both authenticated candidates and unauthenticated visitors to submit.
     """
     auth_header = request.headers.get("Authorization")
     if not auth_header or not auth_header.startswith("Bearer "):
         return None
+    try:
+        user = resolve_user_from_request(db, authorization=auth_header)
+        if user and getattr(user, "id", None):
+            return int(user.id)
+    except Exception:
+        pass
     token = auth_header.split(" ", 1)[1].strip()
     try:
         payload = decode_jwt(token)
@@ -63,7 +70,7 @@ async def submit_contact_form(
         client_ip = forwarded.split(",")[0].strip()
         
     user_agent = request.headers.get("User-Agent", "")
-    user_id = extract_optional_user_id(request)
+    user_id = extract_optional_user_id(request, db)
 
     # Honeypot shield
     honeypot_val = payload.honeypot or payload.website

@@ -1926,19 +1926,142 @@ async def delete_admin(
 
 # ── 9. SUPPORT DESK & BROADCASTS ──
 
+def _notify_contact_resolution(
+    db: Session,
+    contact_req: ContactRequest,
+    admin_email: str,
+    reply_text: Optional[str] = None,
+) -> None:
+    """Dispatch in-app notification and email when an admin resolves/fixes a Contact Us complaint."""
+    try:
+        from ..services.notification_service import NotificationService
+        from ..models.user import User
+
+        target_user = None
+        if contact_req.user_id:
+            target_user = db.query(User).filter(User.id == contact_req.user_id).first()
+        if not target_user and contact_req.email:
+            target_user = db.query(User).filter(User.email == contact_req.email.strip().lower()).first()
+
+        user_ids = []
+        if target_user:
+            if getattr(target_user, "firebase_uid", None):
+                user_ids.append(str(target_user.firebase_uid))
+            user_ids.append(str(target_user.id))
+
+        note_snippet = f" Note: {reply_text.strip()}" if reply_text and reply_text.strip() else ""
+        msg = (
+            f"Your support request ({contact_req.reference_id}: {contact_req.subject}) "
+            f"has been resolved by our team.{note_snippet}"
+        )
+        for uid in dict.fromkeys(user_ids):
+            NotificationService.create_and_dispatch(
+                db=db,
+                user_id=uid,
+                category="SYSTEM",
+                event_type="SUPPORT_TICKET_RESOLVED",
+                title=f"Support Ticket {contact_req.reference_id} Resolved",
+                message=msg,
+                action_url="/notifications",
+                priority="HIGH",
+                channels=["IN_APP"],
+                source_event_id=f"contact_resolved_{contact_req.reference_id}_{uid}",
+                related_entity_type="contact_request",
+                related_entity_id=str(contact_req.id),
+                bypass_quiet_hours=True,
+            )
+    except Exception as notif_err:
+        print(f"[Contact Notification Warning]: {notif_err}")
+
+    try:
+        import httpx
+        resend_key = (os.getenv("RESEND_API_KEY") or "").strip()
+        if resend_key and contact_req.email:
+            email_from = os.getenv("EMAIL_FROM", "Hirevix Support <onboarding@resend.dev>")
+            note_html = (
+                f"<p><strong>Admin Update:</strong> {reply_text.strip()}</p>"
+                if reply_text and reply_text.strip()
+                else ""
+            )
+            httpx.post(
+                "https://api.resend.com/emails",
+                headers={"Authorization": f"Bearer {resend_key}", "Content-Type": "application/json"},
+                json={
+                    "from": email_from,
+                    "to": [contact_req.email],
+                    "subject": f"[{contact_req.reference_id}] Your Hirevix Support Request is Resolved",
+                    "html": (
+                        f"<p>Hi {contact_req.full_name},</p>"
+                        f"<p>Your inquiry <strong>{contact_req.subject}</strong> "
+                        f"(Reference: <code>{contact_req.reference_id}</code>) has been marked as <strong>{contact_req.status}</strong>.</p>"
+                        f"{note_html}"
+                        f"<p>Thank you for reaching out to Hirevix.</p>"
+                    ),
+                },
+                timeout=8.0,
+            )
+    except Exception as email_err:
+        print(f"[Contact Resolution Email Warning]: {email_err}")
+
+
 @router.get("/support/tickets")
-async def list_support_tickets(admin: AdminUserRecord = Depends(require_permission("platform.announcements.manage"))):
-    """Retrieve candidate help desk and support tickets."""
-    return admin_service.support_tickets
+async def list_support_tickets(
+    admin: AdminUserRecord = Depends(require_permission("platform.announcements.manage")),
+    db: Session = Depends(get_db),
+):
+    """Retrieve candidate help desk and real Contact Us submissions from database."""
+    db_rows = (
+        db.query(ContactRequest)
+        .order_by(ContactRequest.created_at.desc())
+        .limit(200)
+        .all()
+    )
+    real_tickets = [
+        {
+            "id": r.reference_id or str(r.id),
+            "db_id": r.id,
+            "reference_id": r.reference_id,
+            "user_id": r.user_id,
+            "user_name": r.full_name,
+            "user_email": r.email,
+            "category": r.category,
+            "subject": r.subject,
+            "message": r.message,
+            "status": (r.status or "NEW").upper(),
+            "priority": (r.priority or "NORMAL").upper(),
+            "internal_notes": r.internal_notes,
+            "created_at": r.created_at.isoformat() if r.created_at else None,
+        }
+        for r in db_rows
+    ]
+    return real_tickets + list(admin_service.support_tickets)
 
 
 @router.post("/support/tickets/{ticket_id}/reply")
 async def reply_support_ticket(
     ticket_id: str,
     body: ReplyTicketRequest,
-    admin: AdminUserRecord = Depends(require_permission("platform.announcements.manage"))
+    admin: AdminUserRecord = Depends(require_permission("platform.announcements.manage")),
+    db: Session = Depends(get_db),
 ):
-    """Add administrator reply and update ticket resolution status."""
+    """Add administrator reply, update ContactRequest status, and notify user when resolved."""
+    contact_req = ContactService.get_by_id_or_ref(db=db, identifier=ticket_id)
+    if contact_req:
+        next_status = (body.status or "RESOLVED").strip().upper()
+        updated = ContactService.update_request(
+            db=db,
+            req_id=contact_req.id,
+            status_val=next_status,
+            internal_notes=body.reply_text,
+        )
+        if next_status in {"RESOLVED", "CLOSED", "FIXED"}:
+            _notify_contact_resolution(db, updated, admin.email, body.reply_text)
+        return {
+            "success": True,
+            "id": updated.reference_id,
+            "status": updated.status,
+            "reply": body.reply_text,
+        }
     try:
         return admin_service.reply_ticket(ticket_id, body.reply_text, admin.email, body.status)
     except ValueError as e:
@@ -2854,6 +2977,9 @@ async def update_admin_contact_request(
         internal_notes=payload.internal_notes,
         assigned_admin_id=payload.assigned_admin_id,
     )
+
+    if (updated.status or "").upper() in {"RESOLVED", "CLOSED", "FIXED"} and (before_state.get("status") or "").upper() != (updated.status or "").upper():
+        _notify_contact_resolution(db, updated, admin.email, payload.internal_notes)
 
     log_admin_audit(
         db=db,

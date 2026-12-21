@@ -14,11 +14,15 @@ import {
   Mail,
   ShieldCheck,
   Lock,
+  X,
+  Send,
+  CheckCircle2,
 } from "lucide-react";
 import MarketingNavbar from "@/src/navigation/components/MarketingNavbar";
 import HirevixFooter from "@/src/components/layout/HirevixFooter";
 import { HomeHeroBackdrop } from "@/src/components/ui/HeroPatternOverlay";
 import { ScrollReveal } from "@/src/components/ui/ScrollReveal";
+import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
 
 const ECOSYSTEM_MODULES = [
   {
@@ -150,7 +154,54 @@ const ABOUT_FAQS = [
 ];
 
 export default function AboutPage() {
+  const { user } = useFirebaseAuth();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [founderModalOpen, setFounderModalOpen] = useState(false);
+  const [founderName, setFounderName] = useState("");
+  const [founderFromEmail, setFounderFromEmail] = useState("");
+  const [founderSubject, setFounderSubject] = useState("");
+  const [founderMessage, setFounderMessage] = useState("");
+  const [founderSending, setFounderSending] = useState(false);
+  const [founderError, setFounderError] = useState("");
+  const [founderSent, setFounderSent] = useState(false);
+
+  const openFounderModal = () => {
+    setFounderName((prev) => prev || user?.displayName || "");
+    setFounderFromEmail((prev) => prev || user?.email || "");
+    setFounderError("");
+    setFounderSent(false);
+    setFounderModalOpen(true);
+  };
+
+  const handleFounderSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFounderError("");
+    setFounderSending(true);
+    try {
+      const res = await fetch("/api/contact/founder", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          senderName: founderName.trim(),
+          senderEmail: founderFromEmail.trim(),
+          subject: founderSubject.trim(),
+          message: founderMessage.trim(),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setFounderError(data?.error || "Failed to send message. Please try again.");
+        return;
+      }
+      setFounderSent(true);
+      setFounderSubject("");
+      setFounderMessage("");
+    } catch (err: any) {
+      setFounderError(err?.message || "Network error. Please try again.");
+    } finally {
+      setFounderSending(false);
+    }
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F5F2] text-[#28252D] font-sans">
@@ -473,13 +524,14 @@ export default function AboutPage() {
               </div>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-                <a
-                  href="mailto:zevkapilrc@gmail.com"
-                  className="type-button h-11 px-6 rounded-xl bg-[#6D44B8] hover:bg-[#5B34A3] text-white text-sm font-semibold transition inline-flex items-center justify-center gap-2 no-underline shadow-sm"
+                <button
+                  type="button"
+                  onClick={openFounderModal}
+                  className="type-button h-11 px-6 rounded-xl bg-[#174C3C] hover:bg-[#113A2E] text-white text-sm font-semibold transition inline-flex items-center justify-center gap-2 border-none cursor-pointer shadow-sm"
                 >
                   <Mail className="w-4 h-4" />
                   <span>Write to Founder</span>
-                </a>
+                </button>
               </div>
             </div>
           </div>
@@ -565,6 +617,137 @@ export default function AboutPage() {
       </main>
 
       <HirevixFooter />
+
+      {founderModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+          onClick={() => setFounderModalOpen(false)}
+        >
+          <div
+            className="w-full max-w-lg rounded-2xl bg-white border border-[#E6E1EC] shadow-2xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-6 py-4 bg-[#174C3C] text-white">
+              <div>
+                <h3 className="text-base font-bold font-heading m-0">Write to Founder</h3>
+                <p className="text-xs text-white/80 m-0 mt-0.5">Direct message to zevkapilrc@gmail.com</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setFounderModalOpen(false)}
+                aria-label="Close modal"
+                className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10 border-none bg-transparent cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {founderSent ? (
+              <div className="p-6 text-center space-y-4">
+                <div className="w-12 h-12 rounded-full bg-[#ECFDF5] text-[#174C3C] flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-6 h-6" />
+                </div>
+                <div className="space-y-1">
+                  <h4 className="text-base font-bold text-[#28252D] m-0">Message Sent to Founder</h4>
+                  <p className="text-xs text-[#575163] m-0">
+                    Your note was delivered to <span className="font-mono font-semibold">zevkapilrc@gmail.com</span> with your email (<span className="font-mono">{founderFromEmail}</span>) as Reply-To.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setFounderModalOpen(false)}
+                  className="h-10 px-5 rounded-xl bg-[#174C3C] text-white text-xs font-semibold border-none cursor-pointer"
+                >
+                  Done
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleFounderSubmit} className="p-6 space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-semibold text-[#575163] mb-1">From (Your Email)</label>
+                    <input
+                      type="email"
+                      required
+                      value={founderFromEmail}
+                      onChange={(e) => setFounderFromEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="w-full h-10 px-3 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#174C3C]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-[#575163] mb-1">To (Founder)</label>
+                    <input
+                      type="email"
+                      readOnly
+                      value="zevkapilrc@gmail.com"
+                      className="w-full h-10 px-3 rounded-xl border border-[#E6E1EC] bg-[#F7F5F2] text-xs font-mono text-[#575163] focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-semibold text-[#575163] mb-1">Your Name (Optional)</label>
+                  <input
+                    type="text"
+                    value={founderName}
+                    onChange={(e) => setFounderName(e.target.value)}
+                    placeholder="Your name"
+                    className="w-full h-10 px-3 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#174C3C]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-semibold text-[#575163] mb-1">Subject</label>
+                  <input
+                    type="text"
+                    required
+                    minLength={3}
+                    value={founderSubject}
+                    onChange={(e) => setFounderSubject(e.target.value)}
+                    placeholder="Product feedback, partnership, or question"
+                    className="w-full h-10 px-3 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#174C3C]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-semibold text-[#575163] mb-1">Message</label>
+                  <textarea
+                    required
+                    minLength={10}
+                    rows={4}
+                    value={founderMessage}
+                    onChange={(e) => setFounderMessage(e.target.value)}
+                    placeholder="Write your message to the founder..."
+                    className="w-full p-3 rounded-xl border border-[#E6E1EC] text-xs text-[#28252D] focus:outline-none focus:border-[#174C3C] resize-none"
+                  />
+                </div>
+
+                {founderError && (
+                  <p className="text-xs text-red-600 font-medium m-0">{founderError}</p>
+                )}
+
+                <div className="flex items-center justify-between gap-3 pt-1">
+                  <a
+                    href={`mailto:zevkapilrc@gmail.com?subject=${encodeURIComponent(founderSubject || "Message to Hirevix Founder")}`}
+                    className="text-xs font-medium text-[#575163] hover:text-[#174C3C] underline"
+                  >
+                    Open in Mail App
+                  </a>
+                  <button
+                    type="submit"
+                    disabled={founderSending}
+                    className="h-10 px-5 rounded-xl bg-[#174C3C] hover:bg-[#113A2E] text-white text-xs font-semibold inline-flex items-center gap-1.5 border-none cursor-pointer disabled:opacity-60"
+                  >
+                    <Send className="w-3.5 h-3.5" />
+                    <span>{founderSending ? "Sending..." : "Send to Founder"}</span>
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

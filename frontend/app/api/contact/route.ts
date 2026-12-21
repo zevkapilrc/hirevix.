@@ -7,7 +7,9 @@ const supportEmail = "hirevixai@gmail.com"; // Locked internal recipient
 const emailFrom =
   process.env.EMAIL_FROM || "Hirevix Support <onboarding@resend.dev>";
 const BACKEND_API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+  process.env.BACKEND_API_URL ||
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://127.0.0.1:8000";
 
 const TICKET_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
@@ -150,7 +152,7 @@ export async function POST(req: NextRequest) {
       await fetch(`${BACKEND_API_URL}/api/v1/contact`, {
         method: "POST",
         headers: forwardHeaders,
-        signal: AbortSignal.timeout(3000),
+        signal: AbortSignal.timeout(10000),
         body: JSON.stringify({
           fullName: cleanName,
           email: cleanEmail,
