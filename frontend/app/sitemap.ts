@@ -22,6 +22,7 @@ const CANONICAL_PUBLIC_ROUTES: {
 }[] = [
   // ── Home & Commercial ──
   { path: "", priority: 1.0, changeFrequency: "daily" },
+  { path: "/resume", priority: 0.9, changeFrequency: "weekly" },
   { path: "/pricing", priority: 0.95, changeFrequency: "weekly" },
 
   // ── Core Product Features ──
@@ -79,10 +80,12 @@ const CANONICAL_PUBLIC_ROUTES: {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = (
-    process.env.NEXT_PUBLIC_APP_URL || "https://hirevix.com"
+    process.env.NEXT_PUBLIC_APP_URL || "https://hirevix.vercel.app"
   ).replace(/\/$/, "");
+  const lastModified = new Date("2026-12-21T00:00:00Z");
   return CANONICAL_PUBLIC_ROUTES.map((route) => ({
     url: `${baseUrl}${route.path}`,
+    lastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));

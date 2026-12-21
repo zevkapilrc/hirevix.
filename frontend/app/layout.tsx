@@ -13,7 +13,7 @@ import {
   ClientRootOverlays,
 } from "@/src/components/layout/ClientRootOverlays";
 
-const SITE_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://hirevix.com").replace(/\/$/, "");
+const SITE_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://hirevix.vercel.app").replace(/\/$/, "");
 const GOOGLE_SITE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 const BING_SITE_VERIFICATION = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
 
@@ -92,9 +92,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@graph": [
-                { "@type": "Organization", "@id": "https://hirevix.com/#organization", name: "Hirevix", url: "https://hirevix.com/", logo: "https://hirevix.com/logo.png" },
-                { "@type": "WebSite", "@id": "https://hirevix.com/#website", url: "https://hirevix.com/", name: "Hirevix", publisher: { "@id": "https://hirevix.com/#organization" }, inLanguage: "en" },
-                { "@type": "SoftwareApplication", "@id": "https://hirevix.com/#software", name: "Hirevix", url: "https://hirevix.com/", applicationCategory: "BusinessApplication", operatingSystem: "Web", description: "A career platform with resume tools, ATS diagnostics, interview preparation, job discovery, learning resources, and career planning.", publisher: { "@id": "https://hirevix.com/#organization" } }
+                { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Hirevix", url: `${SITE_URL}/`, logo: `${SITE_URL}/logo.png` },
+                { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: "Hirevix", publisher: { "@id": `${SITE_URL}/#organization` }, inLanguage: "en" },
+                { "@type": "SoftwareApplication", "@id": `${SITE_URL}/#software`, name: "Hirevix", url: `${SITE_URL}/`, applicationCategory: "BusinessApplication", operatingSystem: "Web", description: "A career platform with resume tools, ATS diagnostics, interview preparation, job discovery, learning resources, and career planning.", publisher: { "@id": `${SITE_URL}/#organization` } }
               ]
             }).replace(/</g, "\\u003c"),
           }}

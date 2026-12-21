@@ -4,7 +4,11 @@ import type { NextRequest } from "next/server";
 const NOINDEX_ROUTE_PREFIXES = [
   "/admin", "/login", "/signin", "/signup", "/register", "/verify",
   "/forgot-password", "/reset-password", "/onboarding", "/career-onboarding",
-  "/user/login", "/home", "/dashboard", "/applications", "/resume", "/career", "/career-intelligence",
+  "/user/login", "/home", "/dashboard", "/applications",
+  "/resume/builder", "/resume/create", "/resume/customize", "/resume/upload",
+  "/resume/analyze", "/resume/analyzer", "/resume/report", "/resume/my-resumes",
+  "/resume/tailor", "/resume/tailoring",
+  "/career", "/career-intelligence",
   "/career-dna", "/career-radar", "/career-path", "/career-insights",
   "/jobs", "/job-center", "/job-match", "/job-matches", "/job-tailoring",
   "/interview", "/interview-prep", "/learning", "/learning-hub",

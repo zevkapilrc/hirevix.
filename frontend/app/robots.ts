@@ -24,8 +24,17 @@ const DISALLOW_PATHS = [
   "/home",
   "/dashboard",
   "/dashboard/*",
-  "/resume",
-  "/resume/*",
+  "/resume/builder",
+  "/resume/create",
+  "/resume/customize",
+  "/resume/upload",
+  "/resume/analyze",
+  "/resume/analyze/*",
+  "/resume/analyzer",
+  "/resume/report/*",
+  "/resume/my-resumes",
+  "/resume/tailor",
+  "/resume/tailoring",
   "/career",
   "/career/*",
   "/career-intelligence",
@@ -93,7 +102,7 @@ const DISALLOW_PATHS = [
 
 export default function robots(): MetadataRoute.Robots {
   const baseUrl = (
-    process.env.NEXT_PUBLIC_APP_URL || "https://hirevix.com"
+    process.env.NEXT_PUBLIC_APP_URL || "https://hirevix.vercel.app"
   ).replace(/\/$/, "");
 
   return {

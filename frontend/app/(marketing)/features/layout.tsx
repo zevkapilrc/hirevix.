@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import FeaturesLayoutClient from "./FeaturesLayoutClient";
+import { BreadcrumbJsonLd } from "@/src/components/seo/BreadcrumbJsonLd";
 
 export const metadata: Metadata = {
   description: "Explore Hirevix product features for resumes, career planning, job discovery, interviews, skills, and learning.",
@@ -15,5 +16,15 @@ export default function FeaturesLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <FeaturesLayoutClient>{children}</FeaturesLayoutClient>;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Features", path: "/features" },
+        ]}
+      />
+      <FeaturesLayoutClient>{children}</FeaturesLayoutClient>
+    </>
+  );
 }

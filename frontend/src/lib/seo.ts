@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-export const SITE_NAME = "Hirevix.";
+export const SITE_NAME = "Hirevix";
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_APP_URL || "https://hirevix.com"
+  process.env.NEXT_PUBLIC_APP_URL || "https://hirevix.vercel.app"
 ).replace(/\/$/, "");
 
 export const DEFAULT_OG_IMAGE = "/hero_dashboard.png";
