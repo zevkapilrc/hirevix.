@@ -1739,3 +1739,49 @@ MIT License, Copyright (c) vinodjangid07 (Vinod Jangid)
     transition: none;
   }
 }
+
+/* Unified Resume Builder Content Inputs (Inter, crisp borders, #174C3C focus ring) */
+.hirevix-content-inputs label {
+  font-family: var(--font-body-text);
+  font-size: 12px;
+  font-weight: 500;
+  color: #374151;
+  letter-spacing: -0.005em;
+}
+
+.hirevix-content-inputs input[type="text"],
+.hirevix-content-inputs input[type="email"],
+.hirevix-content-inputs input[type="tel"],
+.hirevix-content-inputs input[type="url"],
+.hirevix-content-inputs input[type="month"],
+.hirevix-content-inputs input[type="number"],
+.hirevix-content-inputs select,
+.hirevix-content-inputs textarea {
+  font-family: var(--font-body-text);
+  font-size: 13px;
+  line-height: 1.45;
+  color: #18181B;
+  background-color: #FFFFFF;
+  border: 1px solid #E4E4E7;
+  border-radius: 10px;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.hirevix-content-inputs input::placeholder,
+.hirevix-content-inputs textarea::placeholder {
+  color: #9CA3AF;
+}
+
+.hirevix-content-inputs input:hover:not(:disabled):not(:focus),
+.hirevix-content-inputs select:hover:not(:disabled):not(:focus),
+.hirevix-content-inputs textarea:hover:not(:disabled):not(:focus) {
+  border-color: #A1A1AA;
+}
+
+.hirevix-content-inputs input:focus,
+.hirevix-content-inputs select:focus,
+.hirevix-content-inputs textarea:focus {
+  outline: none;
+  border-color: #174C3C;
+  box-shadow: 0 0 0 3px rgba(23, 76, 60, 0.12);
+}

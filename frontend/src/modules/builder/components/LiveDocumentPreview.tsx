@@ -24,6 +24,8 @@ import {
 import { ResumeData, TemplateFont, TemplateSpacing, TypographyElementKey } from "@/src/modules/templates/types/template-types";
 import { ResumeTemplateRenderer } from "@/src/modules/templates/components/ResumeTemplateRenderer";
 import { CanvasSelectionToolbar } from "./CanvasSelectionToolbar";
+import { PortalSectionToolbar } from "./PortalSectionToolbar";
+import { applySectionFieldTogglesToResumeData } from "../config/sectionSettingsConfig";
 import {
   estimateResumeContentHeight,
   shouldPaginateResume,
@@ -123,8 +125,11 @@ export function LiveDocumentPreview({
     columnLayout,
     leftSections,
     rightSections,
+    sectionFieldToggles,
+    selectedCanvasItem,
     setSelectedCanvasItem,
   } = useTemplateEngineStore();
+  const [anchorElement, setAnchorElement] = useState<HTMLElement | null>(null);
   const [internalZoom, setInternalZoom] = useState<number>(80);
   const [domOverflowDetected, setDomOverflowDetected] = useState<boolean>(false);
   const zoom = isPrintOnly ? 100 : (controlledZoom !== undefined ? controlledZoom : internalZoom);
@@ -163,12 +168,15 @@ export function LiveDocumentPreview({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Compute filtered resume data that omits hidden sections WITHOUT mutating real data
+  // Compute filtered resume data that omits hidden sections & applies section field toggles WITHOUT mutating real data
   const visibleResumeData: ResumeData = useMemo(() => {
     const copy: ResumeData = { ...resumeData };
 
     if (hiddenSections.includes("summary")) {
       copy.summary = "";
+    }
+    if (hiddenSections.includes("objective")) {
+      copy.objective = "";
     }
     if (hiddenSections.includes("experience")) {
       copy.experience = [];
@@ -176,15 +184,19 @@ export function LiveDocumentPreview({
     if (hiddenSections.includes("education")) {
       copy.education = [];
     }
-    if (hiddenSections.includes("technicalSkills") || hiddenSections.includes("softSkills")) {
+    if (
+      hiddenSections.includes("skills") ||
+      hiddenSections.includes("technicalSkills") ||
+      hiddenSections.includes("softSkills")
+    ) {
       const skillsCopy = { ...copy.skills };
-      if (hiddenSections.includes("technicalSkills")) {
+      if (hiddenSections.includes("skills") || hiddenSections.includes("technicalSkills")) {
         skillsCopy.technical = [];
         skillsCopy.frameworks = [];
         skillsCopy.tools = [];
         skillsCopy.languages = [];
       }
-      if (hiddenSections.includes("softSkills")) {
+      if (hiddenSections.includes("skills") || hiddenSections.includes("softSkills")) {
         skillsCopy.soft = [];
       }
       copy.skills = skillsCopy;
@@ -195,7 +207,7 @@ export function LiveDocumentPreview({
     if (hiddenSections.includes("certifications")) {
       copy.certifications = [];
     }
-    if (hiddenSections.includes("internships")) {
+    if (hiddenSections.includes("training") || hiddenSections.includes("internships")) {
       copy.training = [];
     }
     if (hiddenSections.includes("achievements")) {
@@ -204,18 +216,24 @@ export function LiveDocumentPreview({
     if (hiddenSections.includes("publications")) {
       copy.publications = [];
     }
+    if (hiddenSections.includes("awards")) {
+      copy.awards = [];
+    }
     if (hiddenSections.includes("volunteer")) {
       copy.volunteer = [];
     }
     if (hiddenSections.includes("languages")) {
       copy.languages = [];
     }
+    if (hiddenSections.includes("references")) {
+      copy.references = [];
+    }
     if (hiddenSections.includes("customSections")) {
       copy.customSections = [];
     }
 
-    return copy;
-  }, [resumeData, hiddenSections]);
+    return applySectionFieldTogglesToResumeData(copy, sectionFieldToggles);
+  }, [resumeData, hiddenSections, sectionFieldToggles]);
 
   // Permanent A4 Paper Dimensions: 210mm x 297mm (794px x 1123px at 96 DPI)
   const paperDimensions = useMemo(() => {
@@ -459,14 +477,21 @@ export function LiveDocumentPreview({
         }}
         className="flex-1 min-h-0 overflow-auto overscroll-contain px-3 py-3 sm:px-6 md:px-7 sm:py-5 flex flex-col items-center justify-start print:bg-white print:p-0 print:[background-image:none]"
       >
-        {!isPrintOnly && (
-          <CanvasSelectionToolbar
-            onFocusSection={onFocusSection}
-            onOpenAIAssistant={onOpenAIAssistant}
-            onToggleSectionVisibility={onToggleSectionVisibility}
-            onAddSection={onAddSection}
-            onRearrange={onRearrange}
-          />
+        {/* White floating CanvasSelectionToolbar removed — Settings is now merged into the larger purple section pill */}
+        {!isPrintOnly && selectedCanvasItem?.sectionKey && (
+          <style>{`
+            #resume-live-preview-paper [data-canvas-section] {
+              transition: opacity 150ms ease, outline 150ms ease, background-color 150ms ease;
+              opacity: 0.58;
+            }
+            #resume-live-preview-paper [data-canvas-section="${selectedCanvasItem.sectionKey}"] {
+              opacity: 1 !important;
+              background-color: #ffffff;
+              outline: 1.5px solid #6D28D9;
+              outline-offset: 4px;
+              border-radius: 6px;
+            }
+          `}</style>
         )}
         {isRearrangeMode && (
           <div
@@ -501,6 +526,7 @@ export function LiveDocumentPreview({
         <InlineEditProvider
           isInteractive={Boolean(onUpdateResumeData)}
           isRearrangeMode={isRearrangeMode}
+          hiddenSections={hiddenSections}
           resumeData={resumeData}
           onUpdateResumeData={onUpdateResumeData || (() => {})}
           onFocusSection={onFocusSection}
@@ -546,74 +572,59 @@ export function LiveDocumentPreview({
                   volunteer: "Volunteer",
                   customSections: "Custom Section",
                 };
-                if (target.closest("h1")) {
+                if (target.closest("h1") || target.closest("header")) {
+                  setAnchorElement((target.closest("header") as HTMLElement) || secEl || target);
                   setSelectedCanvasItem({
                     kind: "element",
                     id: "nameHeader",
                     elementKey: "nameHeader",
-                    label: "Candidate Name",
+                    label: "Header",
                     sectionKey: "personalInfo",
+                    targetKind: "heading",
                   });
                   return;
                 }
-                if (target.closest("header p:first-of-type")) {
+                if (target.closest("h2") && secKey) {
+                  setAnchorElement((target.closest("h2") as HTMLElement) || secEl);
                   setSelectedCanvasItem({
                     kind: "element",
-                    id: "headline",
-                    elementKey: "headline",
-                    label: "Headline",
-                    sectionKey: "personalInfo",
-                  });
-                  return;
-                }
-                if (target.closest("[data-resume-skills], .skill-pill, .badge-skill")) {
-                  setSelectedCanvasItem({
-                    kind: "element",
-                    id: "skills",
-                    elementKey: "skills",
-                    label: "Skills Style",
-                    sectionKey: secKey || "skills",
-                  });
-                  return;
-                }
-                if (target.closest("h2")) {
-                  setSelectedCanvasItem({
-                    kind: "element",
-                    id: "sectionHeading",
+                    id: secKey,
                     elementKey: "sectionHeading",
-                    label: secKey ? `${SECTION_LABELS[secKey] || secKey} Heading` : "Section Heading",
+                    label: SECTION_LABELS[secKey] || secKey,
                     sectionKey: secKey,
-                  });
-                  return;
-                }
-                if (target.closest("h3")) {
-                  setSelectedCanvasItem({
-                    kind: "element",
-                    id: "jobTitle",
-                    elementKey: "jobTitle",
-                    label: "Role / Entry Title",
-                    sectionKey: secKey,
+                    targetKind: secKey === "languages" ? "language" : "heading",
                   });
                   return;
                 }
                 if (secKey) {
+                  const isBulletOrDesc = Boolean(
+                    target.closest("li") ||
+                      (target.closest("p") && !target.closest("header"))
+                  );
+                  const entryEl =
+                    (target.closest("[data-entry-index]") as HTMLElement | null) ||
+                    (target.closest("li") as HTMLElement | null) ||
+                    secEl;
+                  const idxAttr = entryEl?.getAttribute("data-entry-index");
+                  const parsedIdx = idxAttr ? Number(idxAttr) : 0;
+                  setAnchorElement(entryEl || secEl);
                   setSelectedCanvasItem({
                     kind: "section",
                     id: secKey,
                     sectionKey: secKey,
                     elementKey: "body" as TypographyElementKey,
                     label: SECTION_LABELS[secKey] || secKey,
+                    entryIndex: Number.isFinite(parsedIdx) ? parsedIdx : 0,
+                    targetKind:
+                      secKey === "languages"
+                        ? "language"
+                        : isBulletOrDesc
+                        ? "description"
+                        : ["experience", "education", "projects", "certifications", "achievements"].includes(secKey)
+                        ? "entry"
+                        : "section",
                   });
                   return;
-                }
-                if (target.closest("header")) {
-                  setSelectedCanvasItem({
-                    kind: "section",
-                    id: "personalInfo",
-                    sectionKey: "personalInfo",
-                    elementKey: "nameHeader",
-                    label: "Personal Header",
-                  });
                 }
               }}
               style={{
@@ -623,87 +634,6 @@ export function LiveDocumentPreview({
               }}
               className="transition-transform duration-150 ease-out flex flex-col items-center print:shadow-none print:m-0 print:p-0 print:border-none print:w-full relative shrink-0 select-text"
             >
-              {/* Floating Vertical Document Action Strip */}
-              <div
-                data-html2pdf-ignore="true"
-                className="hidden sm:flex flex-col gap-1 absolute -right-11 top-2 bg-white p-1 rounded-xl shadow-[0_8px_24px_-8px_rgba(40,37,45,0.16)] border border-[#E6E1EC] z-20 print:hidden select-none"
-              >
-                {onToggleExpand && (
-                  <button
-                    type="button"
-                    onClick={onToggleExpand}
-                    className="w-8 h-8 rounded-lg bg-[#FFFFFF] hover:bg-[#E8DFF0] text-[#575163] hover:text-[#28252D] flex items-center justify-center transition-colors cursor-pointer border-none"
-                    title={isExpanded ? "Show side panels" : "Focus mode (hide side panels)"}
-                  >
-                    <Eye className="w-4 h-4" />
-                  </button>
-                )}
-                {onDownloadPDF && (
-                  <button
-                    type="button"
-                    data-testid="studio-download-pdf-btn"
-                    onClick={onDownloadPDF}
-                    disabled={isExportingPDF}
-                    className="w-8 h-8 rounded-lg bg-[#FFFFFF] hover:bg-[#E8DFF0] text-[#28252D] hover:text-[#5F4A8B] flex items-center justify-center transition-colors cursor-pointer border-none"
-                    title="Download PDF"
-                  >
-                    <Download className="w-4 h-4" />
-                  </button>
-                )}
-                {onAddSection && (
-                  <button
-                    type="button"
-                    onClick={onAddSection}
-                    className="w-8 h-8 rounded-lg bg-[#E8DFF0] hover:bg-[#E6E1EC] text-[#5F4A8B] flex items-center justify-center transition-colors cursor-pointer border-none"
-                    title="Add Section to Resume"
-                  >
-                    <Plus className="w-4 h-4" />
-                  </button>
-                )}
-                {(onRearrange || onToggleRearrangeMode) && (
-                  <button
-                    type="button"
-                    data-testid="studio-side-rearrange-btn"
-                    onClick={onRearrange || onToggleRearrangeMode}
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors cursor-pointer border-none ${
-                      isRearrangeMode
-                        ? "bg-[#5F4A8B] text-white"
-                        : "bg-[#FFFFFF] hover:bg-[#E8DFF0] text-[#28252D] hover:text-[#5F4A8B]"
-                    }`}
-                    title="Hold & Drag Sections to Rearrange"
-                  >
-                    <Layers className="w-4 h-4" />
-                  </button>
-                )}
-                {onOpenAI && (
-                  <button
-                    type="button"
-                    onClick={onOpenAI}
-                    className="w-8 h-8 rounded-lg bg-[#FFFFFF] hover:bg-[#E8DFF0] text-[#5F4A8B] flex items-center justify-center transition-colors cursor-pointer border-none"
-                    title="AI Resume Copilot"
-                  >
-                    <Sparkles className="w-4 h-4" />
-                  </button>
-                )}
-                <div className="w-6 h-px bg-[#E6E1EC] mx-auto my-0.5" />
-                {totalPages > 1 && (
-                  <div
-                    className="w-8 h-7 rounded-md bg-[#F7F5F2] text-[#575163] font-bold text-[10px] flex items-center justify-center"
-                    title="Page Count"
-                  >
-                    1/{totalPages}
-                  </div>
-                )}
-                {qualityScore !== undefined && (
-                  <div
-                    className="w-8 h-7 rounded-md bg-[#ECF5F0] text-[#287A55] border border-[#CBE3D6] font-extrabold text-[10px] flex items-center justify-center"
-                    title={`ATS Quality Score: ${qualityScore}/100`}
-                  >
-                    {qualityScore}
-                  </div>
-                )}
-              </div>
-
               {pagesData.map((pageData, index) => {
                 const pageNum = index + 1;
 
@@ -755,6 +685,12 @@ export function LiveDocumentPreview({
               })}
             </div>
           </div>
+          {!isPrintOnly && (
+            <PortalSectionToolbar
+              onToggleSectionVisibility={onToggleSectionVisibility}
+              previewRootRef={containerRef}
+            />
+          )}
         </InlineEditProvider>
       </div>
     </section>

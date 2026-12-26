@@ -845,7 +845,7 @@ export function ElegantTemplate({
                 <InlineEditableText
                   darkSurface
                   value={edu.degree || ""}
-                  placeholder="Degree / Major"
+                  placeholder="Degree"
                   sectionKey="education"
                   onCommit={(val) =>
                     updateResumeData((prev) => ({
@@ -857,6 +857,23 @@ export function ElegantTemplate({
                   }
                   className="font-bold text-white leading-tight block"
                 />
+                {edu.field && (
+                  <InlineEditableText
+                    darkSurface
+                    value={edu.field}
+                    placeholder="Field of Study"
+                    sectionKey="education"
+                    onCommit={(val) =>
+                      updateResumeData((prev) => ({
+                        ...prev,
+                        education: (prev.education || []).map((e, ei) =>
+                          (edu.id ? e.id === edu.id : ei === idx) ? { ...e, field: val } : e
+                        ),
+                      }))
+                    }
+                    className="text-[11px] text-white/80 leading-tight block"
+                  />
+                )}
                 <InlineEditableText
                   darkSurface
                   value={edu.institution || ""}

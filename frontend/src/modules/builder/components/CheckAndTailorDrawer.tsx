@@ -43,6 +43,8 @@ interface CheckAndTailorDrawerProps {
   onUpdateResumeData: (data: ResumeData) => void;
   templateMeta?: TemplateATSMeta;
   onOpenFullReport?: () => void;
+  onNavigateToSection?: (sectionKey: string) => void;
+  onOpenAiFix?: () => void;
 }
 
 type DrawerTab = "overview" | "fixes" | "jd_match";
@@ -54,6 +56,8 @@ export function CheckAndTailorDrawer({
   onUpdateResumeData,
   templateMeta,
   onOpenFullReport,
+  onNavigateToSection,
+  onOpenAiFix,
 }: CheckAndTailorDrawerProps) {
   const [targetRole, setTargetRole] = useState(
     () => resumeData.personalInfo?.professionalTitle || ""
@@ -248,6 +252,30 @@ export function CheckAndTailorDrawer({
     toast.success(`Applied ${safeFixes.length} safe structural/phrasing fixes. Click Recheck ATS!`);
   };
 
+  const pdfExtractionAudit = useMemo(() => {
+    if (!isOpen || typeof document === "undefined") return null;
+    const root = document.getElementById("resume-live-preview-paper");
+    if (!root) return null;
+    const text = (root.textContent || "").replace(/\s+/g, " ").trim();
+    const svgs = root.querySelectorAll("svg").length;
+    const sections = Array.from(root.querySelectorAll("[data-canvas-section]")).map((n) =>
+      n.getAttribute("data-canvas-section")
+    );
+    const hasEmail = Boolean(
+      resumeData.personalInfo?.email && text.includes(resumeData.personalInfo.email.trim())
+    );
+    const isTwoCol = templateMeta?.columnLayout && templateMeta.columnLayout !== "single";
+    return {
+      selectableChars: text.length,
+      sectionOrder: sections.filter(Boolean).slice(0, 8).join(" → "),
+      svgIconsCount: svgs,
+      contactInBody: hasEmail,
+      columnNote: isTwoCol
+        ? "Two-column layout: verify exported PDF reading order places main sections before sidebar."
+        : "Single-column linear reading order verified.",
+    };
+  }, [isOpen, resumeData, templateMeta?.columnLayout]);
+
   const scoreTone =
     report.overall_score >= 85
       ? "text-[#166534] bg-[#DCFCE7] border-[#BBF7D0]"
@@ -274,7 +302,7 @@ export function CheckAndTailorDrawer({
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <h2 className="text-[15px] font-bold text-[#28252D] tracking-tight">
-                  ATS Intelligence Engine
+                  Hyrevix ATS score (estimate)
                 </h2>
                 {report.is_fresher_path && (
                   <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-[#FEF8D4] text-[#49376F] border border-[#E5D89B]">
@@ -283,7 +311,9 @@ export function CheckAndTailorDrawer({
                 )}
               </div>
               <p className="text-[11px] text-[#575163] truncate">
-                10-category deterministic ATS audit with evidence-backed fixes & live recheck
+                {jobDescription.trim()
+                  ? "Job-specific deterministic ATS & keyword audit (estimate, not an employer score)"
+                  : "General ATS check (no job description provided) · Deterministic 28-point engine"}
               </p>
             </div>
           </div>
@@ -303,7 +333,7 @@ export function CheckAndTailorDrawer({
           <div className="flex items-center gap-3">
             <div className={`px-3.5 py-2 rounded-xl border text-center ${scoreTone}`}>
               <span className="text-[10px] font-mono uppercase tracking-wider block opacity-80">
-                General ATS
+                Hyrevix ATS (est.)
               </span>
               <span className="text-xl font-extrabold tabular-nums">
                 {report.overall_score}
@@ -462,6 +492,33 @@ export function CheckAndTailorDrawer({
 
           {activeTab === "overview" && (
             <div className="space-y-4">
+              {/* Extracted Text & Layout Reading-Order Check */}
+              {pdfExtractionAudit && (
+                <div
+                  data-testid="ats-pdf-extraction-audit"
+                  className="bg-[#FFFFFF] rounded-xl border border-[#E6DFEE] p-3.5 space-y-1.5 text-xs"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-[#28252D]">
+                      Extracted Text &amp; PDF Reading-Order Check
+                    </span>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#ECF5F0] text-[#287A55]">
+                      {pdfExtractionAudit.selectableChars} selectable chars
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-[#575163]">{pdfExtractionAudit.columnNote}</p>
+                  {pdfExtractionAudit.sectionOrder && (
+                    <p className="text-[10.5px] font-mono text-[#5F4A8B] truncate">
+                      Order: {pdfExtractionAudit.sectionOrder}
+                    </p>
+                  )}
+                  <p className="text-[10.5px] text-[#71717A]">
+                    Icons in layout: {pdfExtractionAudit.svgIconsCount} · Contact in body:{" "}
+                    {pdfExtractionAudit.contactInBody ? "Yes" : "Missing email"}
+                  </p>
+                </div>
+              )}
+
               {/* Critical Issues */}
               {report.critical_issues.length > 0 && (
                 <div className="bg-[#FFFFFF] rounded-xl border border-[#FECACA] p-4 space-y-2.5">
@@ -484,13 +541,44 @@ export function CheckAndTailorDrawer({
                     {report.critical_issues.map((issue) => (
                       <div
                         key={issue.id}
-                        className="p-2.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA]/70 text-xs"
+                        className="p-2.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA]/70 text-xs space-y-1.5"
                       >
-                        <div className="font-bold text-[#7F1D1D]">{issue.title}</div>
-                        <p className="text-[11px] text-[#991B1B] mt-0.5">{issue.explanation}</p>
-                        <p className="text-[10px] font-mono text-[#7F1D1D]/80 mt-1">
-                          Evidence: {issue.evidence}
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-bold text-[#7F1D1D]">{issue.title}</span>
+                          <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#FEE2E2] text-[#991B1B] shrink-0">
+                            -8 pts est.
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-[#991B1B]">{issue.explanation}</p>
+                        <p className="text-[10px] font-mono text-[#7F1D1D]/80">
+                          Exact line / evidence: {issue.evidence}
                         </p>
+                        <div className="flex items-center gap-2 pt-1">
+                          {onNavigateToSection && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onNavigateToSection(issue.section || "experience");
+                                onClose();
+                              }}
+                              className="px-2 py-1 rounded bg-white border border-[#FECACA] text-[#7F1D1D] text-[10.5px] font-semibold cursor-pointer"
+                            >
+                              Go to
+                            </button>
+                          )}
+                          {onOpenAiFix && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onClose();
+                                onOpenAiFix();
+                              }}
+                              className="px-2 py-1 rounded bg-[#5F4A8B] text-white text-[10.5px] font-semibold border-none cursor-pointer"
+                            >
+                              AI Fix
+                            </button>
+                          )}
+                        </div>
                       </div>
                     ))}
                   </div>

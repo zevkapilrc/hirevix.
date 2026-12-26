@@ -15,7 +15,7 @@ import hashlib
 import os
 from typing import Any, Dict, List, Optional
 
-from fastapi import APIRouter, Body, Depends, File, HTTPException, Query, UploadFile, status
+from fastapi import APIRouter, Body, Depends, File, Form, HTTPException, Query, UploadFile, status
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
@@ -355,6 +355,38 @@ def export_profile_json(
     )
 
 
+@profile_router.post("/merge-preview")
+def preview_profile_merge(
+    payload: Dict[str, Any] = Body(...),
+    current_user: User = Depends(get_current_authenticated_user),
+    db: Session = Depends(get_db),
+):
+    """Returns non-destructive diff, conflict candidates, and deduplication counts."""
+    res = mp_service.preview_profile_merge(db, current_user, payload)
+    return {"status": "ok", "data": res}
+
+
+@profile_router.post("/merge-apply")
+def apply_profile_merge(
+    payload: Dict[str, Any] = Body(...),
+    current_user: User = Depends(get_current_authenticated_user),
+    db: Session = Depends(get_db),
+):
+    """Applies conflict resolutions & deduplicated additions respecting source priority."""
+    res = mp_service.apply_profile_merge(db, current_user, payload)
+    return {"status": "ok", "data": res}
+
+
+@profile_router.delete("/data")
+def delete_all_profile_data(
+    current_user: User = Depends(get_current_authenticated_user),
+    db: Session = Depends(get_db),
+):
+    """Deletes all Master Profile records, Career Profile data, and uploaded resume files."""
+    res = mp_service.delete_all_user_profile_data(db, current_user)
+    return {"status": "ok", "data": res}
+
+
 # ═══════════════════════════════════════════════════════════════════════
 # ONBOARDING ROUTES (/api/v1/onboarding)
 # ═══════════════════════════════════════════════════════════════════════
@@ -434,6 +466,7 @@ def complete_onboarding(
 @onboarding_router.post("/parse-resume")
 async def parse_onboarding_resume(
     file: UploadFile = File(...),
+    consent: bool = Form(True),
     current_user: User = Depends(get_current_authenticated_user),
     db: Session = Depends(get_db),
 ):
@@ -442,6 +475,11 @@ async def parse_onboarding_resume(
     persists a separate uploaded Resume record (never modifying generated resumes),
     and returns extracted preview candidates requiring explicit user confirmation.
     """
+    if not consent:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Explicit user consent is required before parsing and storing your uploaded resume.",
+        )
     filename = file.filename or "resume.pdf"
     ext = os.path.splitext(filename)[1].lower()
     if ext not in ALLOWED_RESUME_EXTENSIONS:

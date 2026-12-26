@@ -54,7 +54,11 @@ export function EducationEditor({ education, onChange }: EducationEditorProps) {
     setExpandedId(duplicated.id);
   };
 
-  const handleUpdateField = (id: string, field: keyof Education, val: any) => {
+  const handleUpdateField = (
+    id: string,
+    field: keyof Education,
+    val: string | string[]
+  ) => {
     onChange(
       education.map((edu) => (edu.id === id ? { ...edu, [field]: val } : edu))
     );
@@ -79,7 +83,7 @@ export function EducationEditor({ education, onChange }: EducationEditorProps) {
         <button
           type="button"
           onClick={handleAddEdu}
-          className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#5F4A8B] hover:bg-[#24352B] text-white text-xs font-semibold transition-all duration-150 cursor-pointer border-none shadow-xs"
+          className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#174C3C] hover:bg-[#123D30] text-white text-xs font-semibold transition-colors cursor-pointer border-none shadow-sm"
         >
           <Plus size={13} strokeWidth={2.5} />
           <span>Add Education</span>
@@ -193,85 +197,101 @@ export function EducationEditor({ education, onChange }: EducationEditorProps) {
                 </div>
 
                 {isExpanded && (
-                  <div className="p-3.5 space-y-3 border-t border-[#E6E1EC]/80 bg-[#FFFFFF]">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      <div>
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#7E778B] mb-1">
-                          Degree <span className="text-[#5F4A8B] font-bold">*</span>
-                        </label>
-                        <input
-                          type="text"
-                          value={edu.degree || ""}
-                          onChange={(e) => handleUpdateField(edu.id, "degree", e.target.value)}
-                          placeholder="e.g. Bachelor of Science"
-                          className="w-full h-9 px-3 text-xs rounded-xl bg-[#F7FAF9] focus:bg-[#FFFFFF] border border-[#E6E1EC] focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/10 text-[#28252D] outline-none transition-all placeholder:text-[#94A3B8] font-medium"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#7E778B] mb-1">
-                          Field of Study
-                        </label>
-                        <input
-                          type="text"
-                          value={edu.field || ""}
-                          onChange={(e) => handleUpdateField(edu.id, "field", e.target.value)}
-                          placeholder="e.g. Computer Science"
-                          className="w-full h-9 px-3 text-xs rounded-xl bg-[#F7FAF9] focus:bg-[#FFFFFF] border border-[#E6E1EC] focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/10 text-[#28252D] outline-none transition-all placeholder:text-[#94A3B8] font-medium"
-                        />
-                      </div>
-                    </div>
-
+                  <div className="p-3.5 space-y-3 border-t border-[#E4E4E7] bg-white">
                     <div>
-                      <label className="block text-[10px] font-bold uppercase tracking-wider text-[#7E778B] mb-1">
-                        Institution / University <span className="text-[#5F4A8B] font-bold">*</span>
+                      <label className="block text-[12px] font-medium text-[#374151] mb-1">
+                        Degree <span className="text-[#174C3C] font-semibold">*</span>
                       </label>
                       <input
                         type="text"
-                        value={edu.institution || ""}
-                        onChange={(e) => handleUpdateField(edu.id, "institution", e.target.value)}
-                        placeholder="e.g. Stanford University"
-                        className="w-full h-9 px-3 text-xs rounded-xl bg-[#F7FAF9] focus:bg-[#FFFFFF] border border-[#E6E1EC] focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/10 text-[#28252D] outline-none transition-all placeholder:text-[#94A3B8] font-medium"
+                        data-testid={`edu-degree-${edu.id}`}
+                        value={edu.degree || ""}
+                        onChange={(e) => handleUpdateField(edu.id, "degree", e.target.value)}
+                        placeholder="e.g. Bachelor of Technology (B.Tech)"
+                        className="w-full h-9 px-3 text-[13px] rounded-[10px] bg-white border border-[#E4E4E7] focus:border-[#174C3C] text-[#18181B] outline-none transition-all placeholder:text-[#9CA3AF]"
                       />
                     </div>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                      <div className="col-span-2 sm:col-span-1">
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#7E778B] mb-1">
-                          Location
+                    <div>
+                      <label className="block text-[12px] font-medium text-[#374151] mb-1">
+                        Field of Study / Major
+                      </label>
+                      <input
+                        type="text"
+                        data-testid={`edu-field-${edu.id}`}
+                        value={edu.field || ""}
+                        onChange={(e) => handleUpdateField(edu.id, "field", e.target.value)}
+                        placeholder="e.g. Computer Science & Engineering"
+                        className="w-full h-9 px-3 text-[13px] rounded-[10px] bg-white border border-[#E4E4E7] focus:border-[#174C3C] text-[#18181B] outline-none transition-all placeholder:text-[#9CA3AF]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[12px] font-medium text-[#374151] mb-1">
+                        Institution / University <span className="text-[#174C3C] font-semibold">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        data-testid={`edu-institution-${edu.id}`}
+                        value={edu.institution || ""}
+                        onChange={(e) => handleUpdateField(edu.id, "institution", e.target.value)}
+                        placeholder="e.g. Anna University / NIT Trichy"
+                        className="w-full h-9 px-3 text-[13px] rounded-[10px] bg-white border border-[#E4E4E7] focus:border-[#174C3C] text-[#18181B] outline-none transition-all placeholder:text-[#9CA3AF]"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div>
+                        <label className="block text-[12px] font-medium text-[#374151] mb-1">
+                          Start Year
                         </label>
                         <input
                           type="text"
-                          value={edu.location || ""}
-                          onChange={(e) => handleUpdateField(edu.id, "location", e.target.value)}
-                          placeholder="Stanford, CA"
-                          className="w-full h-9 px-3 text-xs rounded-xl bg-[#F7FAF9] focus:bg-[#FFFFFF] border border-[#E6E1EC] focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/10 text-[#28252D] outline-none transition-all placeholder:text-[#94A3B8] font-medium"
+                          value={edu.startDate || ""}
+                          onChange={(e) => handleUpdateField(edu.id, "startDate", e.target.value)}
+                          placeholder="e.g. 2020"
+                          className="w-full h-9 px-3 text-[13px] rounded-[10px] bg-white border border-[#E4E4E7] focus:border-[#174C3C] text-[#18181B] outline-none transition-all placeholder:text-[#9CA3AF]"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#7E778B] mb-1">
+                        <label className="block text-[12px] font-medium text-[#374151] mb-1">
                           Grad Year
                         </label>
                         <input
                           type="text"
                           value={edu.endDate || ""}
                           onChange={(e) => handleUpdateField(edu.id, "endDate", e.target.value)}
-                          placeholder="2024"
-                          className="w-full h-9 px-3 text-xs rounded-xl bg-[#F7FAF9] focus:bg-[#FFFFFF] border border-[#E6E1EC] focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/10 text-[#28252D] outline-none transition-all placeholder:text-[#94A3B8] font-medium"
+                          placeholder="e.g. 2024"
+                          className="w-full h-9 px-3 text-[13px] rounded-[10px] bg-white border border-[#E4E4E7] focus:border-[#174C3C] text-[#18181B] outline-none transition-all placeholder:text-[#9CA3AF]"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div>
+                        <label className="block text-[12px] font-medium text-[#374151] mb-1">
+                          Location
+                        </label>
+                        <input
+                          type="text"
+                          value={edu.location || ""}
+                          onChange={(e) => handleUpdateField(edu.id, "location", e.target.value)}
+                          placeholder="e.g. Chennai, IN"
+                          className="w-full h-9 px-3 text-[13px] rounded-[10px] bg-white border border-[#E4E4E7] focus:border-[#174C3C] text-[#18181B] outline-none transition-all placeholder:text-[#9CA3AF]"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#7E778B] mb-1">
-                          GPA / Honors
+                        <label className="block text-[12px] font-medium text-[#374151] mb-1">
+                          GPA / Grade
                         </label>
                         <input
                           type="text"
                           value={edu.grade || ""}
                           onChange={(e) => handleUpdateField(edu.id, "grade", e.target.value)}
-                          placeholder="3.9 / 4.0"
-                          className="w-full h-9 px-3 text-xs rounded-xl bg-[#F7FAF9] focus:bg-[#FFFFFF] border border-[#E6E1EC] focus:border-[#5F4A8B] focus:ring-2 focus:ring-[#5F4A8B]/10 text-[#28252D] outline-none transition-all placeholder:text-[#94A3B8] font-medium"
+                          placeholder="e.g. 8.9 / 10"
+                          className="w-full h-9 px-3 text-[13px] rounded-[10px] bg-white border border-[#E4E4E7] focus:border-[#174C3C] text-[#18181B] outline-none transition-all placeholder:text-[#9CA3AF]"
                         />
                       </div>
                     </div>

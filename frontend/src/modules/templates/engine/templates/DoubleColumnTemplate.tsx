@@ -79,6 +79,7 @@ export function DoubleColumnTemplate({
   const {
     isInteractive,
     isRearrangeMode,
+    hiddenSections: ctxHiddenSections,
     updateResumeData,
     onFocusSection,
     onOpenAIAssistant,
@@ -91,10 +92,20 @@ export function DoubleColumnTemplate({
   const showEmpty = isInteractive && isFirstPage;
   const accentColor = theme.primary || "#2563EB";
 
-  const activeLeft =
+  const hiddenSet = new Set(isInteractive ? ctxHiddenSections || [] : []);
+
+  const baseLeft =
     leftSections && leftSections.length > 0 ? leftSections : DEFAULT_LEFT_SECTIONS;
-  const activeRight =
+  const activeRightRaw =
     rightSections && rightSections.length > 0 ? rightSections : DEFAULT_RIGHT_SECTIONS;
+  const assignedSet = new Set([...baseLeft, ...activeRightRaw]);
+  const missingCanonical = [...DEFAULT_LEFT_SECTIONS, ...DEFAULT_RIGHT_SECTIONS].filter(
+    (id) => !assignedSet.has(id)
+  );
+  const activeLeft = (missingCanonical.length > 0 ? [...baseLeft, ...missingCanonical] : baseLeft).filter(
+    (id) => !hiddenSet.has(id)
+  );
+  const activeRight = activeRightRaw.filter((id) => !hiddenSet.has(id));
 
   const isSingle = columnLayout === "single";
   const isRightPrimary = columnLayout === "two-col-right" && !isSingle;
@@ -832,7 +843,7 @@ export function DoubleColumnTemplate({
               >
                 <InlineEditableText
                   value={edu.degree || ""}
-                  placeholder="Degree and Field of Study"
+                  placeholder="Degree"
                   sectionKey="education"
                   onCommit={(val) =>
                     updateResumeData((prev) => ({
@@ -844,6 +855,22 @@ export function DoubleColumnTemplate({
                   }
                   className="font-bold text-[#0F172A] block"
                 />
+                {edu.field && (
+                  <InlineEditableText
+                    value={edu.field}
+                    placeholder="Field of Study"
+                    sectionKey="education"
+                    onCommit={(val) =>
+                      updateResumeData((prev) => ({
+                        ...prev,
+                        education: (prev.education || []).map((e, ei) =>
+                          (edu.id ? e.id === edu.id : ei === idx) ? { ...e, field: val } : e
+                        ),
+                      }))
+                    }
+                    className="text-[10.5px] font-medium text-[#334155] block"
+                  />
+                )}
                 <InlineEditableText
                   value={edu.institution || ""}
                   placeholder="School or University"

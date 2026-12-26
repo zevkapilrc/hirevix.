@@ -14,6 +14,7 @@ import {
 import { ResumeStudioWorkspace } from "@/src/modules/builder/ResumeStudioWorkspace";
 import { LatticeLoader } from "@/src/components/ui/LatticeLoader";
 import { masterProfileClient } from "@/src/lib/profile/masterProfileClient";
+import { ProfileMergeReviewModal } from "@/src/components/profile/ProfileMergeReviewModal";
 import type { ResumeData } from "@/src/modules/templates/types/template-types";
 import toast from "react-hot-toast";
 
@@ -122,6 +123,66 @@ function ResumeBuilderPageContent() {
   const [syncingProfile, setSyncingProfile] = useState(false);
   const [savingVersion, setSavingVersion] = useState(false);
   const [activeAnalysisId, setActiveAnalysisId] = useState<string | null>(analysisIdQueryParam);
+  const [builderMergeOpen, setBuilderMergeOpen] = useState(false);
+
+  const isTailoredResume = Boolean(
+    searchParams.get("jobId") ||
+      searchParams.get("jd") ||
+      (typeof window !== "undefined" && localStorage.getItem("hirevix_tailored_job_id"))
+  );
+
+  const builderIncomingPayload = {
+    full_name: resumeData.personalInfo?.fullName || "",
+    email: resumeData.personalInfo?.email || "",
+    phone: resumeData.personalInfo?.phone || "",
+    headline: resumeData.personalInfo?.professionalTitle || "",
+    professional_summary: resumeData.summary || "",
+    linkedin_url: resumeData.personalInfo?.linkedin || "",
+    github_url: resumeData.personalInfo?.github || "",
+    portfolio_url: resumeData.personalInfo?.portfolio || "",
+    education: (resumeData.education || []).map((e) => ({
+      institution: e.institution,
+      degree: e.degree,
+      specialization: e.field,
+      start_year: e.startDate,
+      graduation_year: e.endDate,
+      grade: e.gpa,
+    })),
+    experience: (resumeData.experience || []).map((ex) => ({
+      company_name: ex.company,
+      job_title: ex.position,
+      location: ex.location,
+      start_date: ex.startDate,
+      end_date: ex.endDate,
+      currently_working: ex.current,
+      bullets: ex.bullets,
+    })),
+    projects: (resumeData.projects || []).map((pr) => ({
+      project_name: pr.name,
+      description: pr.description,
+      technologies: pr.techStack,
+      project_url: pr.liveUrl,
+      repository_url: pr.repoUrl,
+    })),
+    skills: [
+      ...(resumeData.skills?.technical || []),
+      ...(resumeData.skills?.tools || []),
+      ...(resumeData.skills?.soft || []),
+    ].map((s) => ({ skill_name: s })),
+    certifications: (resumeData.certifications || []).map((c) => ({
+      certification_name: c.name,
+      issuing_organization: c.issuer,
+      issue_date: c.date,
+      credential_url: c.credentialUrl,
+    })),
+    languages: (resumeData.languages || []).map((l) => ({
+      language: l.name,
+      proficiency: l.level,
+    })),
+    achievements: (resumeData.achievements || []).map((a) =>
+      typeof a === "string" ? { title: a } : { title: a.title, description: a.description, date: a.date }
+    ),
+  };
 
   useEffect(() => {
     if (analysisIdQueryParam) {
@@ -213,6 +274,9 @@ function ResumeBuilderPageContent() {
         localStorage.setItem("hirevix_analyzed_resume_data", JSON.stringify(resumeData));
       }
       toast.success(`Saved "${label}" cleanly (Original upload preserved).`);
+      if (!isTailoredResume) {
+        setBuilderMergeOpen(true);
+      }
     } catch {
       toast.error("Could not save resume version.");
     } finally {
@@ -237,7 +301,7 @@ function ResumeBuilderPageContent() {
       {pendingSyncProj && (
         <div className="bg-[#FAF8F5] border-b border-[#E6E1EC] px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
           <span className="text-[#28252D] font-medium text-[11px] sm:text-xs">
-            Master Profile sync: apply latest identity, education, skills &amp; experience? (Original upload is never overwritten)
+            Update this resume using my latest profile (identity, education, skills &amp; experience)?
           </span>
           <div className="flex items-center gap-2">
             <button
@@ -252,6 +316,13 @@ function ResumeBuilderPageContent() {
             </button>
             <button
               type="button"
+              onClick={() => setBuilderMergeOpen(true)}
+              className="type-button inline-flex items-center gap-1 rounded-lg border border-[#E6E1EC] bg-white text-[#28252D] px-2.5 py-1 text-[11px] cursor-pointer"
+            >
+              Push Builder Edits to Profile
+            </button>
+            <button
+              type="button"
               onClick={() => setPendingSyncProj(null)}
               className="inline-flex items-center gap-1 text-[#7E778B] hover:text-[#28252D] text-[11px] cursor-pointer bg-transparent border-none"
             >
@@ -260,6 +331,21 @@ function ResumeBuilderPageContent() {
           </div>
         </div>
       )}
+      <ProfileMergeReviewModal
+        open={builderMergeOpen}
+        source="builder"
+        incomingData={builderIncomingPayload}
+        isTailored={isTailoredResume}
+        title="Sync Builder Changes to Career Profile"
+        onClose={() => setBuilderMergeOpen(false)}
+        onApplied={(_, appliedFields) => {
+          toast.success(
+            appliedFields.length
+              ? `Synced ${appliedFields.length} section(s) to your Career Profile.`
+              : "Career Profile kept unchanged."
+          );
+        }}
+      />
       {/* ── LIVE RESUME BUILDER WORKSPACE (FULL VIEWPORT STUDIO) ── */}
       <main className="flex-1 flex flex-col min-h-0 h-full overflow-hidden relative">
         <ResumeStudioWorkspace

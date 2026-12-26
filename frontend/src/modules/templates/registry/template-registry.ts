@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Centralized Resume Template Registry - Hirevix. V4.0
  * 15 Real Data-Driven Templates with High ATS Compliance and Diverse Layouts.
  */
@@ -160,7 +160,7 @@ const RAW_RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] = [
       headingCase: "uppercase",
       dividerStyle: "left-bar",
       skillsStyle: "underline",
-      languageStyle: "bars",
+      languageStyle: "text",
       headerAlignment: "left",
       spacing: "normal",
       backgroundPattern: "plain",
@@ -514,16 +514,16 @@ const RAW_RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] = [
     tagline: "Modern executive and product manager resume pairing career achievements with categorized skills.",
     renderPreset: {
       baseRenderer: "modern",
-      defaultFont: "Manrope",
-      columnLayout: "two-col-left",
+      defaultFont: "Inter",
+      columnLayout: "single",
       columnRatio: "60-40",
       headingCase: "uppercase",
       dividerStyle: "accent",
-      skillsStyle: "pills",
-      languageStyle: "bars",
+      skillsStyle: "compact",
+      languageStyle: "text",
       headerAlignment: "left",
       spacing: "normal",
-      backgroundPattern: "cool-grey",
+      backgroundPattern: "plain",
     },
   },
 
@@ -677,10 +677,10 @@ const RAW_RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] = [
     ["corporate-executive", "Corporate Executive", "Executive", "Enterprise Leadership", "executive", "executive", "crest", true, 98, "Georgia", "burgundy", "single", "center", "accent", "compact", "relaxed"],
     ["graduate-starter", "Graduate Starter", "Early Career", "University & New Grad", "student", "modern", "ivy-league", false, 99, "Inter", "forest-green", "single", "left", "left-bar", "pills", "normal"],
     ["college-student", "College Student", "Academic & Campus", "Higher Education", "student", "classic", "ivy-league", false, 99, "Open Sans", "cobalt", "single", "center", "subtle", "compact", "compact"],
-    ["fresher-resume", "Fresher Resume", "Entry Level", "IT & Operations", "entry", "modern", "single-column", false, 98, "Plus Jakarta Sans", "purple", "single", "left", "left-bar", "pills", "normal"],
+    ["fresher-resume", "Fresher / Campus", "Entry Level", "IT & Operations", "entry", "modern", "single-column", false, 98, "Inter", "navy", "single", "left", "left-bar", "compact", "normal"],
     ["internship-resume", "Internship Resume", "Internship", "Tech & Finance", "student", "minimal", "classic", false, 99, "Roboto", "teal", "single", "left", "subtle", "compact", "compact"],
-    ["software-engineer", "Software Engineer", "Engineering", "Software & SaaS", "mid", "technical", "high-performer", false, 98, "Geist", "cobalt", "two-col-left", "left", "left-bar", "pills", "compact"],
-    ["ai-engineer", "AI Engineer", "Artificial Intelligence", "AI & Research Labs", "mid", "modern", "high-performer", true, 97, "Space Grotesk", "purple", "two-col-left", "left", "accent", "pills", "normal"],
+    ["software-engineer", "Software Engineer", "Engineering", "Software & SaaS", "mid", "technical", "high-performer", false, 98, "Inter", "cobalt", "single", "left", "left-bar", "compact", "compact"],
+    ["ai-engineer", "Data & AI", "Artificial Intelligence", "AI & Research Labs", "mid", "modern", "high-performer", false, 97, "Inter", "navy", "single", "left", "accent", "compact", "normal"],
     ["machine-learning-engineer", "Machine Learning Engineer", "AI & ML", "Deep Tech & ML", "senior", "technical", "double-column", true, 97, "Inter", "teal", "two-col-left", "left", "left-bar", "pills", "compact"],
     ["data-scientist", "Data Scientist", "Data Science", "Analytics & AI", "mid", "modern", "polished", true, 96, "DM Sans", "purple", "two-col-right", "left", "accent", "underline", "normal"],
     ["data-analyst", "Data Analyst", "Analytics", "BI & Finance", "entry", "modern", "double-column", false, 98, "Lato", "royal-blue", "two-col-left", "left", "subtle", "pills", "normal"],
@@ -694,7 +694,7 @@ const RAW_RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] = [
     ["graphic-designer", "Graphic Designer", "Visual Design", "Brand & Media", "entry", "creative", "stylish", true, 90, "Outfit", "crimson", "two-col-left", "center", "none", "pills", "relaxed"],
     ["product-manager", "Product Manager", "Product", "SaaS & Consumer Tech", "senior", "executive", "crest", true, 98, "Plus Jakarta Sans", "purple", "single", "left", "left-bar", "underline", "normal"],
     ["project-manager", "Project Manager", "Delivery", "Enterprise & PMP", "mid", "classic", "double-column", false, 98, "Open Sans", "navy", "two-col-left", "left", "subtle", "underline", "normal"],
-    ["business-analyst", "Business Analyst", "Strategy & BA", "Consulting & FinTech", "mid", "modern", "double-column", false, 98, "Lato", "royal-blue", "two-col-left", "left", "left-bar", "compact", "normal"],
+    ["business-analyst", "Business Analyst", "Strategy & BA", "Consulting & FinTech", "mid", "modern", "classic", false, 98, "Lato", "royal-blue", "single", "left", "left-bar", "compact", "normal"],
     ["marketing-specialist", "Marketing Specialist", "Marketing", "Growth & Brand", "entry", "modern", "modern", false, 95, "DM Sans", "orange", "two-col-left", "left", "accent", "pills", "normal"],
     ["digital-marketer", "Digital Marketer", "Performance", "E-Commerce & SaaS", "mid", "creative", "contemporary", true, 94, "Plus Jakarta Sans", "teal", "two-col-right", "left", "accent", "pills", "normal"],
     ["sales-professional", "Sales Professional", "Revenue & GTM", "Enterprise Sales", "mid", "executive", "timeline", true, 96, "Inter", "brown", "two-col-left", "left", "left-bar", "underline", "normal"],
@@ -711,6 +711,24 @@ const RAW_RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] = [
     ["modern-professional", "Modern Professional", "Editorial", "Tech & Product", "mid", "modern", "modern", false, 97, "Plus Jakarta Sans", "purple", "two-col-left", "left", "accent", "pills", "normal"],
     ["creative-portfolio-resume", "Creative Portfolio Resume", "Creative Studio", "Media & Architecture", "mid", "creative", "creative", true, 91, "Sora", "brown", "two-col-right", "center", "none", "pills", "relaxed"],
     ["technical-project-focused-resume", "Technical Project-Focused Resume", "Engineering Projects", "Early & Mid Engineering", "entry", "technical", "high-performer", false, 98, "Geist", "cobalt", "two-col-left", "left", "left-bar", "pills", "compact"],
+    // Overleaf-inspired Academic & Research CVs
+    ["phd-candidate-cv", "PhD Candidate CV", "Academic & Research", "Doctoral Programs & Labs", "academic", "academic", "ivy-league", false, 100, "EB Garamond", "black", "single", "center", "solid", "compact", "relaxed"],
+    ["postdoctoral-cv", "Postdoctoral CV", "Academic & Research", "Universities & Research Institutes", "academic", "academic", "classic", false, 100, "Merriweather", "navy", "single", "left", "solid", "compact", "relaxed"],
+    ["university-faculty-cv", "University Faculty CV", "Academic & Research", "Higher Education & Tenure", "academic", "academic", "ivy-league", true, 100, "Georgia", "burgundy", "single", "center", "solid", "compact", "relaxed"],
+    ["publications-cv", "Publications CV", "Academic & Research", "Journals & Conferences", "academic", "academic", "imprint", false, 100, "Source Serif", "charcoal", "single", "left", "subtle", "compact", "normal"],
+    ["teaching-cv", "Teaching CV", "Academic & Research", "Education & Lecturing", "academic", "academic", "single-column", false, 99, "Lato", "forest-green", "single", "left", "left-bar", "underline", "normal"],
+    ["fellowship-application-cv", "Fellowship Application CV", "Academic & Research", "Grants & Fellowships", "academic", "academic", "crest", true, 99, "PT Serif", "navy", "single", "center", "accent", "compact", "relaxed"],
+    ["scholarship-cv", "Scholarship CV", "Academic & Research", "Academic Awards & Aid", "student", "academic", "ivy-league", false, 99, "EB Garamond", "slate", "single", "left", "subtle", "compact", "normal"],
+    // Corporate, Legal, Banking & Consulting
+    ["banking-professional", "Banking Professional", "Corporate & Finance", "Investment Banking & Advisory", "senior", "classic", "classic", true, 100, "Georgia", "navy", "single", "center", "solid", "compact", "compact"],
+    ["legal-professional", "Legal Professional", "Corporate & Legal", "Law Firms & Counsel", "senior", "classic", "ivy-league", true, 100, "Times New Roman", "charcoal", "single", "center", "solid", "compact", "normal"],
+    ["management-consulting", "Management Consulting", "Corporate & Consulting", "Strategy & Advisory", "mid", "minimal", "single-column", true, 99, "Inter", "navy", "single", "left", "accent", "underline", "compact"],
+    // Student & Specialized Layouts
+    ["campus-placement", "Campus Placement", "Student & Entry-Level", "University Placements", "student", "modern", "single-column", false, 99, "Inter", "cobalt", "single", "left", "left-bar", "pills", "compact"],
+    ["hybrid-resume", "Hybrid Resume", "Specialized Layout", "Multi-Industry", "mid", "modern", "double-column", false, 97, "Source Sans 3", "slate", "two-col-balanced", "left", "accent", "pills", "normal"],
+    ["functional-resume", "Functional Resume", "Specialized Layout", "Skills-First & Pivots", "entry", "minimal", "polished", false, 96, "Lato", "teal", "two-col-left", "left", "subtle", "pills", "normal"],
+    ["chronological-resume", "Chronological Resume", "Specialized Layout", "Career Progression", "senior", "classic", "timeline", false, 98, "Rubik", "navy", "single", "left", "left-bar", "underline", "normal"],
+    ["swiss-editorial", "Swiss Editorial", "Modern & Minimalist", "Design, Media & Product", "mid", "minimal", "contemporary", true, 96, "Inter", "black", "two-col-right", "left", "solid", "compact", "relaxed"],
   ].map(([id, name, categoryLabel, industry, experienceLevel, designStyle, baseRenderer, isPremium, atsScore, defaultFont, defaultTheme, columnLayout, headerAlignment, dividerStyle, skillsStyle, spacing], idx): TemplateMetadata => ({
     id: id as string,
     slug: id as string,
@@ -756,6 +774,55 @@ export const RESUME_TEMPLATES_REGISTRY: TemplateMetadata[] =
 
 export function findResumeTemplateById(templateId: string): TemplateMetadata | undefined {
   return RESUME_TEMPLATES_REGISTRY.find((t) => t.id === templateId || t.slug === templateId);
+}
+
+export const CURATED_12_TEMPLATE_SPECS: {
+  id: string;
+  displayName: string;
+  filters: ("fresher" | "tech" | "business" | "academic")[];
+}[] = [
+  { id: "classic", displayName: "Classic", filters: ["business"] },
+  { id: "modern", displayName: "Modern", filters: ["tech", "business"] },
+  { id: "minimal-professional", displayName: "Minimal", filters: ["business", "fresher"] },
+  { id: "corporate-executive", displayName: "Executive", filters: ["business"] },
+  { id: "fresher-resume", displayName: "Fresher / Campus", filters: ["fresher"] },
+  { id: "software-engineer", displayName: "Software Engineer", filters: ["tech"] },
+  { id: "ai-engineer", displayName: "Data & AI", filters: ["tech"] },
+  { id: "business-analyst", displayName: "Business Analyst", filters: ["business"] },
+  { id: "ivy-league", displayName: "Elegant Serif", filters: ["academic", "business"] },
+  { id: "one-page-resume", displayName: "Compact One-Page", filters: ["tech", "fresher"] },
+  { id: "academic-cv", displayName: "Academic (LaTeX style)", filters: ["academic"] },
+  { id: "double-column", displayName: "Clean Two-Column", filters: ["tech", "business"] },
+];
+
+export const CURATED_12_TEMPLATE_IDS = new Set(
+  CURATED_12_TEMPLATE_SPECS.map((s) => s.id)
+);
+
+export type CuratedTemplateMetadata = TemplateMetadata & {
+  curatedFilters: ("fresher" | "tech" | "business" | "academic")[];
+};
+
+export function getCurated12Templates(): CuratedTemplateMetadata[] {
+  const out: CuratedTemplateMetadata[] = [];
+  for (const spec of CURATED_12_TEMPLATE_SPECS) {
+    const base = findResumeTemplateById(spec.id);
+    if (!base) continue;
+    out.push({
+      ...base,
+      name: spec.displayName,
+      supportsPhoto: false,
+      curatedFilters: spec.filters,
+      renderPreset: base.renderPreset
+        ? {
+            ...base.renderPreset,
+            languageStyle: "text",
+            backgroundPattern: "plain",
+          }
+        : undefined,
+    });
+  }
+  return out;
 }
 
 export function getTemplateAtsBadgeMeta(tpl: TemplateMetadata): {

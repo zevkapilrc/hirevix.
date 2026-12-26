@@ -50,15 +50,31 @@ import { cn } from "@/lib/utils";
 import { useCareerProfileStore } from "@/src/store/useCareerProfileStore";
 import { ProgressiveProfileBanner } from "@/src/components/profile/ProgressiveProfileBanner";
 
-const SCAN_STEPS: Array<{ id: string; label: string; detail: string }> = [
-  { id: "uploading", label: "Uploading resume", detail: "Streaming multipart file to secure Hirevix intake" },
-  { id: "validating", label: "Validating document", detail: "Checking signature, MIME consistency, and page bounds" },
-  { id: "extracting_text", label: "Extracting text", detail: "Docling / PyMuPDF layout parsing with OCR fallback" },
-  { id: "detecting_sections", label: "Detecting resume sections", detail: "Identifying Experience, Education, Skills & Projects" },
-  { id: "extracting_skills_experience", label: "Extracting skills and experience", detail: "Disambiguating skills taxonomy & non-overlapping tenure" },
-  { id: "running_ats", label: "Running ATS analysis", detail: "Computing 28 deterministic parser & impact diagnostics" },
-  { id: "generating_ai", label: "Generating AI recommendations", detail: "Compiling evidence-grounded coaching without fabrication" },
-  { id: "saving_report", label: "Saving analysis report", detail: "Persisting report snapshot for studio and history access" },
+const SCAN_STEPS: Array<{ id: string; keys: string[]; label: string; detail: string }> = [
+  {
+    id: "parsing",
+    keys: ["uploading", "validating", "extracting_text", "detecting_sections"],
+    label: "Parsing",
+    detail: "Validating PDF/DOCX, extracting text layer & detecting sections",
+  },
+  {
+    id: "experience",
+    keys: ["extracting_skills_experience"],
+    label: "Experience",
+    detail: "Parsing work history, dates, bullets & measurable outcomes",
+  },
+  {
+    id: "skills",
+    keys: ["running_ats"],
+    label: "Skills",
+    detail: "Mapping skill taxonomy & running deterministic ATS checks",
+  },
+  {
+    id: "recommendations",
+    keys: ["generating_ai", "saving_report"],
+    label: "Recommendations",
+    detail: "Compiling evidence-quoted fixes & saving your report",
+  },
 ];
 
 const AUDIT_PILLARS = [
@@ -271,15 +287,15 @@ export default function ResumeAnalyzePage() {
 
   const validateFile = (candidate: File): string | null => {
     if (candidate.size === 0) {
-      return "The selected file is empty (0 bytes). Please choose a valid resume document.";
+      return "The selected file is empty (0 bytes). Please choose a valid PDF or DOCX resume.";
     }
-    if (candidate.size > 15 * 1024 * 1024) {
-      return "The uploaded file exceeds the 15 MB maximum size limit. Please upload a smaller file.";
+    if (candidate.size > 2 * 1024 * 1024) {
+      return "File exceeds the 2 MB maximum size limit. Please compress your PDF/DOCX or export a smaller file.";
     }
-    const validExtensions = [".pdf", ".docx", ".doc", ".txt", ".png", ".jpg", ".jpeg", ".webp"];
+    const validExtensions = [".pdf", ".docx"];
     const hasValidExt = validExtensions.some((ext) => candidate.name.toLowerCase().endsWith(ext));
     if (!hasValidExt) {
-      return "Unsupported file format. Accepted formats: PDF, DOCX, DOC, TXT, PNG, JPG, or WEBP.";
+      return "Unsupported file format. Please upload a PDF (.pdf) or Word document (.docx).";
     }
     return null;
   };
@@ -539,7 +555,7 @@ export default function ResumeAnalyzePage() {
                           </span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          {[".pdf", ".docx", ".doc", ".txt"].map((ext) => (
+                          {[".pdf", ".docx"].map((ext) => (
                             <span
                               key={ext}
                               className="type-tech-label px-2 py-0.5 rounded-md bg-white border border-[#E6E1EC] text-[10.5px] text-[#575163]"
@@ -609,7 +625,7 @@ export default function ResumeAnalyzePage() {
                           </div>
 
                           <span className="type-tech-label text-[11px] text-[#7E778B]">
-                            Up to 15 MB · Full-Document Parse
+                            PDF or DOCX · Max 2 MB
                           </span>
                         </div>
 
@@ -618,7 +634,7 @@ export default function ResumeAnalyzePage() {
                           ref={fileInputRef}
                           type="file"
                           data-testid="resume-upload-file-input"
-                          accept=".pdf,.docx,.doc,.txt,.png,.jpg,.jpeg,.webp"
+                          accept=".pdf,.docx"
                           onChange={(e) => {
                             const picked = e.target.files?.[0];
                             if (picked) {
@@ -1270,39 +1286,67 @@ export default function ResumeAnalyzePage() {
               {/* Right: High-Contrast Verification Step Console */}
               <div className="lg:col-span-7 text-left space-y-6">
                 <div className="space-y-2.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="type-tech-label inline-flex items-center gap-2 rounded-full border border-[#7966A0]/45 bg-[#5F4A8B]/65 px-3.5 py-1 text-[11px] uppercase tracking-wider text-[#FEF8D4]">
-                      Reviewing Resume · Step {activeStepIndex + 1} / {SCAN_STEPS.length}
-                    </span>
-                    <span className="type-dashboard-number text-sm text-[#E8DFF0]">
-                      {Math.round(((activeStepIndex + 1) / SCAN_STEPS.length) * 100)}% Complete
-                    </span>
-                  </div>
+                  {(() => {
+                    const mappedStepIndex =
+                      activeStepIndex <= 3
+                        ? 0
+                        : activeStepIndex === 4
+                          ? 1
+                          : activeStepIndex === 5
+                            ? 2
+                            : 3;
+                    const progressPct = Math.round(((mappedStepIndex + 1) / SCAN_STEPS.length) * 100);
+                    return (
+                      <>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="type-tech-label inline-flex items-center gap-2 rounded-full border border-[#7966A0]/45 bg-[#5F4A8B]/65 px-3.5 py-1 text-[11px] uppercase tracking-wider text-[#FEF8D4]">
+                            Reviewing Resume · Step {mappedStepIndex + 1} / {SCAN_STEPS.length}
+                          </span>
+                          <span className="type-dashboard-number text-sm text-[#E8DFF0]">
+                            {progressPct}% Complete
+                          </span>
+                        </div>
 
-                  <h2 className="type-page-heading font-heading text-2xl sm:text-4xl text-white m-0 leading-tight">
-                    Reviewing your resume <span className="text-[#E8DFF0]">step by step.</span>
-                  </h2>
-                  <p className="type-body text-sm text-[#CFC7DC] m-0 leading-relaxed max-w-xl">
-                    Checking layout, contact details, sections, experience clarity, and ATS compatibility.
-                  </p>
+                        <h2 className="type-page-heading font-heading text-2xl sm:text-4xl text-white m-0 leading-tight">
+                          Reviewing your resume <span className="text-[#E8DFF0]">step by step.</span>
+                        </h2>
+                        <p className="type-body text-sm text-[#CFC7DC] m-0 leading-relaxed max-w-xl">
+                          Checking parsing, experience, skills, and generating evidence-grounded recommendations.
+                        </p>
 
-                  {/* Crisp Progress Track */}
-                  <div className="mt-4 h-2 w-full rounded-full bg-white/10 overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#5F4A8B] via-[#10B981] to-[#E8DFF0] transition-all duration-500"
-                      style={{
-                        width: `${Math.round(((activeStepIndex + 1) / SCAN_STEPS.length) * 100)}%`,
-                      }}
-                    />
-                  </div>
+                        {/* Crisp Progress Track */}
+                        <div className="mt-4 h-2 w-full rounded-full bg-white/10 overflow-hidden">
+                          <div
+                            className="h-full rounded-full bg-gradient-to-r from-[#5F4A8B] via-[#10B981] to-[#E8DFF0] transition-all duration-500"
+                            style={{ width: `${progressPct}%` }}
+                          />
+                        </div>
+                      </>
+                    );
+                  })()}
                 </div>
 
                 <div className="space-y-3">
                   {SCAN_STEPS.map((step, idx) => {
-                    const liveStage = backendStages?.find((s) => s.key === step.id);
-                    const isDone = liveStage ? liveStage.status === "completed" : idx < activeStepIndex;
-                    const isCurrent = liveStage ? liveStage.status === "running" : idx === activeStepIndex;
-                    const liveDetail = liveStage?.detail || step.detail;
+                    const matchedStages = backendStages?.filter((s) => step.keys.includes(s.key)) || [];
+                    const hasAllCompleted =
+                      matchedStages.length > 0 && matchedStages.every((s) => s.status === "completed");
+                    const hasRunning = matchedStages.some((s) => s.status === "running");
+                    const mappedStepIndex =
+                      activeStepIndex <= 3
+                        ? 0
+                        : activeStepIndex === 4
+                          ? 1
+                          : activeStepIndex === 5
+                            ? 2
+                            : 3;
+                    const isDone = matchedStages.length > 0 ? hasAllCompleted : idx < mappedStepIndex;
+                    const isCurrent =
+                      matchedStages.length > 0 ? hasRunning && !hasAllCompleted : idx === mappedStepIndex;
+                    const liveDetail =
+                      matchedStages.find((s) => s.status === "running")?.detail ||
+                      matchedStages[matchedStages.length - 1]?.detail ||
+                      step.detail;
 
                     return (
                       <div

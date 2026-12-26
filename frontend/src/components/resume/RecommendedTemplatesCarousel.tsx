@@ -59,6 +59,7 @@ function ScaledTemplateThumb({
           templateId={templateId}
           themeId={themeId}
           ignoreTransientPreview={true}
+          isThumbnail={true}
         />
       </div>
     </div>
@@ -73,7 +74,7 @@ export function RecommendedTemplatesCarousel({
   const { setTemplateId, setThemeId } = useTemplateEngineStore();
 
   // Top 4 curated ATS-certified templates guaranteed to exist in the registry
-  const preferredIds = ["double-column", "ivy-league", "crest", "minimal"];
+  const preferredIds = ["double-column", "ivy-league", "crest", "single-column"];
   const picked = preferredIds
     .map((id) => RESUME_TEMPLATES_REGISTRY.find((t) => t.id === id))
     .filter(Boolean);

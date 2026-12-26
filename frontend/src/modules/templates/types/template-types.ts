@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Unified Resume Data Model & Template Engine Types - Hirevix. V4.0
  * Fully normalized, data-driven, ATS-compliant structure.
  */
@@ -331,12 +331,58 @@ export interface CanvasFreeElement {
   fontSizePx?: number;
 }
 
+export interface SectionFieldToggles {
+  showTitle?: boolean;
+  showDescription?: boolean;
+  showBullets?: boolean;
+  showDate?: boolean;
+  showLocation?: boolean;
+  showIcons?: boolean;
+  showCompany?: boolean;
+  showCompanyLink?: boolean;
+  showDegree?: boolean;
+  showGpa?: boolean;
+  showCoursework?: boolean;
+  showTechStack?: boolean;
+  showLiveLink?: boolean;
+  showRepoLink?: boolean;
+  showCategoryNames?: boolean;
+  showProficiency?: boolean;
+  skillsLayout?: "chips" | "comma" | "list" | "bars";
+  showIssuer?: boolean;
+  showCredentialLink?: boolean;
+  showAuthors?: boolean;
+  showPublisher?: boolean;
+  showLink?: boolean;
+  showLevel?: boolean;
+  languageStyle?: "text" | "dots" | "bars";
+  interestsLayout?: "chips" | "list";
+  showOrganization?: boolean;
+  showEmail?: boolean;
+  showPhone?: boolean;
+  showLinks?: boolean;
+  showPhoto?: boolean;
+  photoShape?: "circle" | "rounded" | "square";
+  showAvailableOnRequest?: boolean;
+  showSubtitle?: boolean;
+  // Legacy keys kept for backward compatibility
+  title?: boolean;
+  description?: boolean;
+  icons?: boolean;
+  date?: boolean;
+  location?: boolean;
+  proficiency?: boolean;
+  slider?: boolean;
+}
+
 export interface CanvasSelection {
   kind: "section" | "element" | "photo" | "customBlock";
   id: string;
   label: string;
   sectionKey?: string;
   elementKey?: TypographyElementKey;
+  entryIndex?: number;
+  targetKind?: "section" | "entry" | "heading" | "language" | "description" | "photo" | "customBlock";
 }
 
 export interface CustomBackgroundConfig {
@@ -369,12 +415,14 @@ export interface DesignPreset {
 export type TemplateSpacing = "compact" | "normal" | "relaxed";
 export type PageMargins = "narrow" | "balanced" | "wide";
 export type FontSizeScale = "small" | "medium" | "standard" | "large";
+export type DesignFontSizeStep = "XS" | "S" | "M" | "L" | "XL";
+export type SignaturePosition = "left" | "center" | "right";
 export type LineHeightScale = "condensed" | "normal" | "spacious";
 export type ColumnLayoutVariant = "single" | "two-col-left" | "two-col-balanced" | "two-col-right";
 export type HeadingCaseVariant = "uppercase" | "titlecase";
 export type DividerStyleVariant = "left-bar" | "accent" | "subtle" | "solid" | "none";
 export type SkillsStyleVariant = "underline" | "pills" | "compact";
-export type LanguageStyleVariant = "bars" | "dots" | "text";
+export type LanguageStyleVariant = "bars" | "dots" | "pills" | "stars" | "text";
 export type HeaderAlignVariant = "left" | "center" | "right";
 export type ColumnRatioVariant = "60-40" | "65-35" | "70-30";
 export type BackgroundPatternId =
@@ -420,6 +468,25 @@ export interface DesignSystemSettings {
   showWatermark: boolean;
   signatureUrl?: string;
   signatureType: "none" | "drawn" | "typed" | "uploaded";
+}
+
+export interface DesignSettings {
+  marginLevel: number; // 1..9 -> 8..24mm
+  marginMm: number; // 8..24mm
+  sectionSpacing: number; // 1..7
+  accentColor: string;
+  fontFamily: TemplateFont;
+  fontSizeStep: DesignFontSizeStep; // XS..XL
+  bodyFontSizePt: number; // 9..12pt
+  lineHeight: number; // 1.1..1.7
+  columnLayout: ColumnLayoutVariant;
+  backgroundPattern: BackgroundPatternId;
+  atsSafeMode: boolean;
+  signatureType: "none" | "drawn" | "typed" | "uploaded";
+  signatureUrl?: string;
+  signatureWidthPx: number;
+  signaturePosition: SignaturePosition;
+  showBranding: boolean;
 }
 
 export type SectionId =

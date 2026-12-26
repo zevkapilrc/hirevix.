@@ -164,24 +164,25 @@ export function IvyLeagueTemplate({ data, theme, font, spacing, headingCase = "u
           </section>
         )}
 
-        {/* 7. Certifications & Languages */}
-        {(hasCertifications(data.certifications) || hasLanguages(data.languages)) && (
+        {/* 7. Certifications */}
+        {hasCertifications(data.certifications) && (
           <section className="space-y-1 text-xs font-serif">
             <h2 className="text-xs font-serif font-bold uppercase tracking-wider pb-0.5 mb-1.5 border-b border-[#120D2B]">
-              Certifications & Languages
+              Certifications
             </h2>
-            {hasCertifications(data.certifications) && (
-              <div>
-                <strong>Certifications: </strong>
-                {data.certifications.map((c) => `${c.name} (${c.issuer})`).join("; ")}
-              </div>
-            )}
-            {hasLanguages(data.languages) && (
-              <div>
-                <strong>Languages: </strong>
-                {data.languages!.join(", ")}
-              </div>
-            )}
+            <div>
+              {data.certifications.map((c) => `${c.name} (${c.issuer})`).join("; ")}
+            </div>
+          </section>
+        )}
+
+        {/* 8. Languages */}
+        {hasLanguages(data.languages) && (
+          <section className="space-y-1 text-xs font-serif">
+            <h2 className="text-xs font-serif font-bold uppercase tracking-wider pb-0.5 mb-1.5 border-b border-[#120D2B]">
+              Languages
+            </h2>
+            <div>{data.languages!.join(", ")}</div>
           </section>
         )}
 

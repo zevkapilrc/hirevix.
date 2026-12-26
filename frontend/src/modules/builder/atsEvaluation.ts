@@ -209,30 +209,28 @@ export function evaluateBuilderATSReport(
   const fixes: ATSFixProposal[] = [];
 
   // 1. Document Parsing Compatibility (0..10)
+  // Deterministic content/structure baseline — design choices (layout, font, background)
+  // are surfaced as advisory notes only and must never alter the ATS score.
   const colLayout = options.columnLayout || "single";
   const fontLower = (options.font || "Inter").toLowerCase();
   const bgPat = options.backgroundPattern || "plain";
   const atsSafe = Boolean(options.atsSafeMode);
 
-  let c1 = 10.0;
+  const c1 = 10.0;
   const c1Notes: string[] = [];
   if (colLayout !== "single") {
-    c1 -= 1.0;
-    c1Notes.push(`Layout '${colLayout}' multi-column reading order`);
+    c1Notes.push(`Layout '${colLayout}' multi-column reading order (advisory)`);
   } else {
     c1Notes.push("Single-column linear DOM structure");
   }
   if (!ATS_SAFE_FONTS.has(fontLower)) {
-    c1 -= 1.5;
-    c1Notes.push(`Custom font '${options.font}' fallback caution`);
+    c1Notes.push(`Custom font '${options.font}' fallback note (advisory)`);
   } else {
     c1Notes.push(`ATS-compatible font (${options.font || "Inter"})`);
   }
   if (!atsSafe && bgPat !== "plain") {
-    c1 -= 1.0;
-    c1Notes.push(`Background pattern '${bgPat}' active without ATS-Safe Paper lock`);
+    c1Notes.push(`Background pattern '${bgPat}' active (advisory)`);
   }
-  c1 = Math.max(0, Math.round(c1 * 10) / 10);
 
   // 2. Resume Structure (0..10)
   let c2 = 0;

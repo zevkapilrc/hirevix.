@@ -13,9 +13,9 @@ import {
   Sparkles,
 } from "lucide-react";
 import {
-  RESUME_TEMPLATES_REGISTRY,
+  CURATED_12_TEMPLATE_IDS,
+  getCurated12Templates,
   findResumeTemplateById,
-  getTemplateAtsBadgeMeta,
 } from "@/src/modules/templates/registry/template-registry";
 import { useTemplateEngineStore } from "@/src/modules/templates/store/useTemplateEngineStore";
 import {
@@ -24,7 +24,7 @@ import {
   TemplateMetadata,
 } from "@/src/modules/templates/types/template-types";
 import { ResumeTemplateRenderer } from "@/src/modules/templates/components/ResumeTemplateRenderer";
-import { buildPrefilledResumeData } from "@/src/modules/templates/utils/usePersonalizedResumeData";
+import { getGallerySampleResume } from "@/src/modules/templates/utils/sampleResumeData";
 
 interface TemplatesPanelProps {
   onClose?: () => void;
@@ -33,14 +33,44 @@ interface TemplatesPanelProps {
 
 const CATEGORIES = [
   { id: "all", label: "All" },
-  { id: "ats_first", label: "ATS-First" },
-  { id: "modern", label: "Modern" },
-  { id: "executive", label: "Executive" },
-  { id: "technical", label: "Tech" },
-  { id: "creative", label: "Creative" },
+  { id: "fresher", label: "Fresher" },
+  { id: "tech", label: "Tech" },
+  { id: "business", label: "Business" },
   { id: "academic", label: "Academic" },
-  { id: "saved", label: "Saved ★" },
 ];
+
+class TemplateCardErrorBoundary extends React.Component<
+  { templateId: string; children: React.ReactNode },
+  { hasError: boolean }
+> {
+  constructor(props: { templateId: string; children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError(): { hasError: boolean } {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error): void {
+    console.error(`[TemplatesPanel] Failed to render template "${this.props.templateId}":`, error);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div
+          data-testid={`template-error-${this.props.templateId}`}
+          className="w-full h-full flex flex-col items-center justify-center bg-[#FEF2F2] text-[#991B1B] p-2 text-center text-[10px] font-medium"
+        >
+          <span>Preview error</span>
+          <span className="font-mono text-[9px] mt-0.5 opacity-80">{this.props.templateId}</span>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 function ResponsiveTemplateThumbnail({
   data,
@@ -52,10 +82,12 @@ function ResponsiveTemplateThumbnail({
   tpl: TemplateMetadata;
   fallbackThemeId: string;
   fallbackFont: TemplateFont;
+  scrollRootRef?: React.RefObject<HTMLDivElement | null>;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0.17);
+  const [scale, setScale] = useState(0.19);
 
+  // Measure actual card width for accurate full-A4 scaling
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -74,27 +106,35 @@ function ResponsiveTemplateThumbnail({
   }, []);
 
   return (
-    <div ref={containerRef} className="relative w-full h-full overflow-hidden bg-white">
-      <div
-        className="absolute top-0 left-0 origin-top-left pointer-events-none select-none"
-        style={{
-          width: "794px",
-          minHeight: "1123px",
-          transform: `scale(${scale})`,
-          transformOrigin: "top left",
-        }}
-      >
-        <ResumeTemplateRenderer
-          data={data}
-          templateId={tpl.id}
-          themeId={tpl.defaultTheme || fallbackThemeId}
-          font={tpl.renderPreset?.defaultFont || fallbackFont}
-          spacing={tpl.renderPreset?.spacing || "compact"}
-          scale={1}
-          isThumbnail={true}
-          className="border-none shadow-none rounded-none"
-        />
-      </div>
+    <div
+      ref={containerRef}
+      data-testid={`template-thumb-inner-${tpl.id}`}
+      data-thumb-rendered="true"
+      className="relative w-full h-full overflow-hidden bg-white"
+    >
+      <TemplateCardErrorBoundary templateId={tpl.id}>
+        <div
+          className="absolute top-0 left-0 origin-top-left pointer-events-none select-none"
+          style={{
+            width: "794px",
+            height: "1123px",
+            transform: `scale(${scale}) translateZ(0)`,
+            transformOrigin: "top left",
+            willChange: "transform",
+          }}
+        >
+          <ResumeTemplateRenderer
+            data={data}
+            templateId={tpl.id}
+            themeId={tpl.defaultTheme || fallbackThemeId}
+            font={tpl.renderPreset?.defaultFont || fallbackFont}
+            spacing={tpl.renderPreset?.spacing || "compact"}
+            scale={1}
+            isThumbnail={true}
+            className="border-none shadow-none rounded-none"
+          />
+        </div>
+      </TemplateCardErrorBoundary>
     </div>
   );
 }
@@ -113,53 +153,84 @@ export function TemplatesPanel({ onClose, embedded = false }: TemplatesPanelProp
 
   const [activeCategory, setActiveCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [atsValidatedOnly, setAtsValidatedOnly] = useState(false);
+  const [layoutFilter, setLayoutFilter] = useState<"all" | "single" | "two-col">("all");
+  const [sortBy, setSortBy] = useState<"recommended" | "alpha">("recommended");
   const [previewModalTpl, setPreviewModalTpl] = useState<TemplateMetadata | null>(null);
+  const [previewDataMode, setPreviewDataMode] = useState<"sample" | "mine">("sample");
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  const curatedTemplates = useMemo(() => getCurated12Templates(), []);
+  const isLegacyHiddenTemplate = !CURATED_12_TEMPLATE_IDS.has(templateId);
 
   const recentTemplates = useMemo(
     () =>
       recentlyUsedTemplateIds
-        .map((id) => findResumeTemplateById(id))
+        .filter((id) => CURATED_12_TEMPLATE_IDS.has(id))
+        .map((id) => curatedTemplates.find((c) => c.id === id) || findResumeTemplateById(id))
         .filter((t): t is TemplateMetadata => Boolean(t))
         .slice(0, 4),
-    [recentlyUsedTemplateIds]
+    [recentlyUsedTemplateIds, curatedTemplates]
   );
 
   const filteredTemplates = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return RESUME_TEMPLATES_REGISTRY.filter((t) => {
-      if (atsValidatedOnly && t.atsClassification !== "ats_first") {
+    const list = curatedTemplates.filter((t) => {
+      if (layoutFilter === "single" && t.renderPreset?.columnLayout !== "single") {
         return false;
       }
-      if (activeCategory === "saved") {
-        if (!favoriteTemplateIds.includes(t.id)) return false;
-      } else if (activeCategory === "ats_first") {
-        if (t.atsClassification !== "ats_first") return false;
-      } else if (activeCategory !== "all") {
-        const matchesCat =
-          t.category === activeCategory ||
-          t.designStyle === activeCategory ||
-          Boolean(t.categories && t.categories.includes(activeCategory));
-        if (!matchesCat) return false;
+      if (layoutFilter === "two-col" && t.renderPreset?.columnLayout === "single") {
+        return false;
+      }
+      if (activeCategory !== "all") {
+        if (!t.curatedFilters.includes(activeCategory as "fresher" | "tech" | "business" | "academic")) {
+          return false;
+        }
       }
 
       if (!q) return true;
       const haystack = `${t.name} ${t.categoryLabel} ${t.industry} ${t.recommendedFor} ${t.layoutType} ${(t.tags || []).join(" ")}`.toLowerCase();
       return haystack.includes(q);
     });
-  }, [activeCategory, searchQuery, atsValidatedOnly, favoriteTemplateIds]);
+
+    if (sortBy === "alpha") {
+      return [...list].sort((a, b) => a.name.localeCompare(b.name));
+    }
+    return list;
+  }, [curatedTemplates, activeCategory, searchQuery, layoutFilter, sortBy]);
 
   const content = (
     <>
+      {embedded && (
+        <div className="hidden md:flex h-11 px-3.5 border-b border-[#E4E4E7] bg-white items-center justify-between shrink-0">
+          <div className="flex items-center gap-2">
+            <span className="text-sm font-semibold text-[#18181B]">Templates</span>
+            <span className="px-2 py-0.5 rounded-full bg-[#F4F4F5] text-[#52525B] text-xs font-medium tabular-nums">
+              {curatedTemplates.length}
+            </span>
+          </div>
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-8 h-8 rounded-lg text-[#71717A] hover:text-[#18181B] hover:bg-[#F4F4F5] transition-colors cursor-pointer border-none bg-transparent inline-flex items-center justify-center"
+              title="Collapse panel"
+              aria-label="Close panel"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+      )}
+
       {/* ── Search + ATS-First Quick Toggle ── */}
-      <div className="px-2.5 pt-2 pb-1.5 bg-[#FFFFFF] border-b border-[#EFEAF4] space-y-1.5 shrink-0">
+      <div className="px-3 pt-2.5 pb-2 bg-[#FFFFFF] border-b border-[#E4E4E7] space-y-2 shrink-0">
         <div className="relative flex items-center">
           <Search className="w-3.5 h-3.5 text-[#7E778B] absolute left-2.5 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search role, style, or layout (55 templates)..."
+            placeholder={`Search ${curatedTemplates.length} ATS-safe templates...`}
             aria-label="Search resume templates"
             className="w-full pl-7 pr-7 py-1.5 rounded-lg border border-[#E2DAE9] bg-[#FAF8FC] text-[11px] text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
           />
@@ -176,27 +247,61 @@ export function TemplatesPanel({ onClose, embedded = false }: TemplatesPanelProp
         </div>
 
         <div className="flex items-center justify-between gap-2">
-          <button
-            type="button"
-            onClick={() => setAtsValidatedOnly((v) => !v)}
-            className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-bold border transition-colors cursor-pointer ${
-              atsValidatedOnly
-                ? "bg-[#ECF5F0] text-[#287A55] border-[#A7D7BD]"
-                : "bg-[#FAF8FC] text-[#575163] border-[#E6DFEE] hover:text-[#28252D]"
-            }`}
-          >
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#ECF5F0] text-[#287A55] border border-[#A7D7BD]">
             <ShieldCheck className="w-3 h-3" />
-            <span>ATS-First Only</span>
-          </button>
+            <span>ATS-friendly</span>
+          </span>
 
           <span className="text-[10px] font-mono text-[#7E778B]">
-            {filteredTemplates.length}/{RESUME_TEMPLATES_REGISTRY.length}
+            {filteredTemplates.length}/{curatedTemplates.length}
           </span>
         </div>
+
+        {/* Filter Controls: Layout & Sort */}
+        <div className="grid grid-cols-2 gap-1.5">
+          <select
+            data-testid="template-filter-layout"
+            aria-label="Filter by layout"
+            value={layoutFilter}
+            onChange={(e) => setLayoutFilter(e.target.value as "all" | "single" | "two-col")}
+            className="h-7 px-1.5 rounded-md border border-[#E6DFEE] bg-white text-[10px] font-medium text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
+          >
+            <option value="all">All Layouts</option>
+            <option value="single">Single Column</option>
+            <option value="two-col">Two Column</option>
+          </select>
+
+          <select
+            data-testid="template-sort-by"
+            aria-label="Sort templates"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as "recommended" | "alpha")}
+            className="h-7 px-1.5 rounded-md border border-[#E6DFEE] bg-white text-[10px] font-medium text-[#28252D] focus:outline-none focus:border-[#5F4A8B]"
+          >
+            <option value="recommended">Recommended</option>
+            <option value="alpha">A → Z</option>
+          </select>
+        </div>
+
+        {isLegacyHiddenTemplate && (
+          <div
+            data-testid="legacy-template-switch-banner"
+            className="p-2 rounded-lg bg-[#FEF8D4] border border-[#E5D89B] flex items-center justify-between gap-2 text-[10.5px] text-[#49376F]"
+          >
+            <span>Using a legacy template.</span>
+            <button
+              type="button"
+              onClick={() => setTemplateId("classic")}
+              className="px-2 py-0.5 rounded bg-[#5F4A8B] text-white font-semibold border-none cursor-pointer shrink-0"
+            >
+              Switch template
+            </button>
+          </div>
+        )}
       </div>
 
-      {/* ── Compact Category Filter Pills ── */}
-      <div className="px-2.5 py-1.5 border-b border-[#E6E1EC] flex gap-1 overflow-x-auto scrollbar-none shrink-0 bg-white">
+      {/* ── Wrapped Category Filter Chips (no horizontal scrollbar) ── */}
+      <div className="px-2.5 py-2 border-b border-[#E6E1EC] flex flex-wrap gap-1.5 shrink-0 bg-white">
         {CATEGORIES.map((cat) => (
           <button
             key={cat.id}
@@ -204,8 +309,8 @@ export function TemplatesPanel({ onClose, embedded = false }: TemplatesPanelProp
             onClick={() => setActiveCategory(cat.id)}
             className={`px-2 py-1 rounded-md text-[10.5px] font-semibold whitespace-nowrap transition-colors cursor-pointer border ${
               activeCategory === cat.id
-                ? "bg-[#174C3C] text-white border-[#174C3C]"
-                : "bg-white text-[#7E778B] border-[#E6E1EC] hover:text-[#28252D]"
+                ? "bg-[#6D28D9] text-white border-[#6D28D9]"
+                : "bg-white text-[#71717A] border-[#E4E4E7] hover:text-[#18181B]"
             }`}
           >
             {cat.label}
@@ -215,6 +320,7 @@ export function TemplatesPanel({ onClose, embedded = false }: TemplatesPanelProp
 
       {/* ── Scrollable Gallery ── */}
       <div
+        ref={scrollContainerRef}
         data-lenis-prevent="true"
         data-testid="templates-panel-scroll"
         className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-2.5 pb-6 space-y-3"
@@ -258,14 +364,6 @@ export function TemplatesPanel({ onClose, embedded = false }: TemplatesPanelProp
             {filteredTemplates.map((tpl) => {
               const isSelected = templateId === tpl.id;
               const isFav = favoriteTemplateIds.includes(tpl.id);
-              const badge = getTemplateAtsBadgeMeta(tpl);
-
-              const badgeClass =
-                badge.tone === "emerald"
-                  ? "bg-[#ECF5F0] text-[#287A55]"
-                  : badge.tone === "purple"
-                  ? "bg-[#F2ECF9] text-[#5F4A8B]"
-                  : "bg-[#FEF8D4] text-[#92621A]";
 
               return (
                 <div
@@ -277,19 +375,16 @@ export function TemplatesPanel({ onClose, embedded = false }: TemplatesPanelProp
                   <div
                     className={`relative w-full aspect-[794/1123] overflow-hidden rounded-lg bg-[#FFFFFF] border transition-all duration-150 ${
                       isSelected
-                        ? "border-[#174C3C] ring-2 ring-[#174C3C]/20 shadow-xs"
-                        : "border-[#E6E1EC] group-hover:border-[#174C3C]/50"
+                        ? "border-[#174C3C] ring-2 ring-[#174C3C]/25 shadow-sm"
+                        : "border-[#E4E4E7] group-hover:border-[#174C3C]/50"
                     }`}
                   >
                     <ResponsiveTemplateThumbnail
-                      data={buildPrefilledResumeData(
-                        resumeData,
-                        tpl.id,
-                        `${tpl.industry} ${tpl.categoryLabel}`
-                      )}
+                      data={getGallerySampleResume(Boolean(tpl.supportsPhoto), tpl.id)}
                       tpl={tpl}
                       fallbackThemeId={themeId}
                       fallbackFont={font}
+                      scrollRootRef={scrollContainerRef}
                     />
 
                     {/* Top Left: Favorite Toggle */}
@@ -326,7 +421,7 @@ export function TemplatesPanel({ onClose, embedded = false }: TemplatesPanelProp
                     </button>
 
                     {isSelected && (
-                      <div className="absolute top-1.5 right-1.5 bg-[#174C3C] text-white p-0.5 rounded-full shadow-xs z-10">
+                      <div className="absolute top-1.5 right-1.5 bg-[#6D28D9] text-white p-0.5 rounded-full shadow-xs z-10">
                         <Check className="w-2.5 h-2.5 stroke-[3]" />
                       </div>
                     )}
@@ -336,17 +431,17 @@ export function TemplatesPanel({ onClose, embedded = false }: TemplatesPanelProp
                     <div className="flex items-center justify-between gap-1">
                       <span
                         className={`text-[10.5px] truncate ${
-                          isSelected ? "font-bold text-[#174C3C]" : "font-semibold text-[#28252D]"
+                          isSelected ? "font-bold text-[#6D28D9]" : "font-semibold text-[#18181B]"
                         }`}
                       >
                         {tpl.name}
                       </span>
-                      <span className={`shrink-0 px-1 py-0.2 rounded text-[8px] font-bold ${badgeClass}`}>
-                        {badge.shortLabel}
+                      <span className="shrink-0 px-1 py-0.2 rounded text-[8px] font-bold bg-[#ECF5F0] text-[#287A55]">
+                        ATS-friendly
                       </span>
                     </div>
                     <div className="text-[9px] text-[#7E778B] truncate">
-                      {tpl.categoryLabel} · {tpl.atsValidationSummary?.parsingCompatibilityScore ?? tpl.atsScore}%
+                      {tpl.categoryLabel}
                     </div>
                   </div>
                 </div>
@@ -373,29 +468,57 @@ export function TemplatesPanel({ onClose, embedded = false }: TemplatesPanelProp
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
                   <h3 className="text-sm font-bold text-[#28252D]">{previewModalTpl.name}</h3>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#F2ECF9] text-[#5F4A8B]">
-                    {getTemplateAtsBadgeMeta(previewModalTpl).label} · {previewModalTpl.atsScore}/100 Parse Compatibility
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#ECF5F0] text-[#287A55]">
+                    ATS-friendly
                   </span>
                 </div>
                 <p className="text-[11px] text-[#575163] mt-0.5">{previewModalTpl.tagline}</p>
               </div>
-              <button
-                type="button"
-                onClick={() => setPreviewModalTpl(null)}
-                aria-label="Close template preview"
-                className="p-1.5 rounded-lg text-[#575163] hover:text-[#28252D] hover:bg-[#E8DFF0]/60 cursor-pointer border-none bg-transparent"
-              >
-                <X className="w-4 h-4" />
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                <div className="inline-flex rounded-lg border border-[#E4E4E7] bg-white p-0.5">
+                  <button
+                    type="button"
+                    data-testid="preview-mode-sample"
+                    onClick={() => setPreviewDataMode("sample")}
+                    className={`px-2.5 py-1 rounded-md text-[11px] font-medium border-none cursor-pointer ${
+                      previewDataMode === "sample"
+                        ? "bg-[#174C3C] text-white"
+                        : "bg-transparent text-[#52525B]"
+                    }`}
+                  >
+                    Sample
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="preview-mode-mine"
+                    onClick={() => setPreviewDataMode("mine")}
+                    className={`px-2.5 py-1 rounded-md text-[11px] font-medium border-none cursor-pointer ${
+                      previewDataMode === "mine"
+                        ? "bg-[#174C3C] text-white"
+                        : "bg-transparent text-[#52525B]"
+                    }`}
+                  >
+                    My data
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPreviewModalTpl(null)}
+                  aria-label="Close template preview"
+                  className="p-1.5 rounded-lg text-[#575163] hover:text-[#28252D] hover:bg-[#E8DFF0]/60 cursor-pointer border-none bg-transparent"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
             </div>
 
             <div className="flex-1 overflow-auto bg-[#F4F3F6] p-4 flex justify-center">
               <ResumeTemplateRenderer
-                data={buildPrefilledResumeData(
-                  resumeData,
-                  previewModalTpl.id,
-                  `${previewModalTpl.industry} ${previewModalTpl.categoryLabel}`
-                )}
+                data={
+                  previewDataMode === "mine"
+                    ? resumeData
+                    : getGallerySampleResume(Boolean(previewModalTpl.supportsPhoto), previewModalTpl.id)
+                }
                 templateId={previewModalTpl.id}
                 themeId={previewModalTpl.defaultTheme || themeId}
                 font={previewModalTpl.renderPreset?.defaultFont || font}

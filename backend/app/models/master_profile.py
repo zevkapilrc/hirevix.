@@ -60,6 +60,11 @@ class UserMasterProfile(Base):
     onboarding_completed_at = Column(DateTime, nullable=True)
     profile_completion_percentage = Column(Float, default=0.0, nullable=False)
 
+    # Additional Structured Sections & Field-Level Provenance
+    languages = Column(JSON, default=list, nullable=True)  # [{language, proficiency, source, updated_at}]
+    achievements = Column(JSON, default=list, nullable=True)  # [{title, description, date, source, updated_at}]
+    field_metadata = Column(JSON, default=dict, nullable=True)  # {field_key: {source, updated_at, priority}}
+
     # Sync & Optimistic Concurrency
     version = Column(Integer, default=1, nullable=False)
     last_synced_at = Column(DateTime, nullable=True)

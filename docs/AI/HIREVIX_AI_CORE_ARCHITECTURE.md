@@ -33,7 +33,7 @@ Frontend UI / Next.js API Routes (/api/* -> aiCoreClient.ts)
 | Core Gateway | `gateway.py` | Central pipeline orchestrating dedupe, cache, routing, execution, validation retry, dual verification, and telemetry |
 | Providers | `providers.py` | `GeminiAdapter` (text/JSON/multimodal PDF & image), `GroqAdapter`, `AIProviderManager` circuit breakers, SSL context builder |
 | Model Router | `router.py` | Selects `(provider, model)` chain dynamically from task complexity, context length, multimodal requirements, health, quota & Admin overrides |
-| Task Registry | `task_registry.py` | Authoritative catalog of all AI tasks (`helix_copilot`, `resume_reasoning`, `interview_evaluation`, `job_tailoring`, `profile_ai_assistant`, etc.) |
+| Task Registry | `task_registry.py` | Authoritative catalog of all AI tasks (`helix_copilot`, `profile_ai_assistant`, `resume_reasoning`, `resume_polish_field` [Groq → Gemini], `builder_ats_jd_match` [Gemini → Groq], etc.) |
 | Validator | `validator.py` | Multi-stage JSON recovery (`repair_and_parse_json`), Pydantic/key checks, fabricated metric detection, one-shot repair prompt |
 | Verifier | `verification_engine.py` | Cross-provider **Dual Verification** and evidence-anchored **Consensus** reconciliation |
 | Context Manager | `context_manager.py` | Strictly `user_id`-isolated, token-budgeted context assembly across Master User Profile (`get_feature_projection("copilot")`), Resume, CareerProfile, Jobs, Interviews, Learning, Helix |

@@ -1,13 +1,14 @@
 "use client";
 
 import React, { createContext, useContext, useState, useRef, useEffect } from "react";
-import { GripVertical, ArrowUp, ArrowDown, ArrowLeftRight, EyeOff } from "lucide-react";
 import { ResumeData } from "@/src/modules/templates/types/template-types";
+import { useTemplateEngineStore } from "@/src/modules/templates/store/useTemplateEngineStore";
 import { AIStudioMode } from "./AIStudioAssistantModal";
 
 export interface InlineEditContextValue {
   isInteractive: boolean;
   isRearrangeMode?: boolean;
+  hiddenSections?: string[];
   resumeData?: ResumeData;
   updateResumeData: (updater: (prev: ResumeData) => ResumeData) => void;
   onFocusSection?: (sectionKey: string) => void;
@@ -32,6 +33,7 @@ export function InlineEditProvider({
   children,
   isInteractive = true,
   isRearrangeMode = false,
+  hiddenSections = [],
   resumeData,
   onUpdateResumeData,
   onFocusSection,
@@ -43,6 +45,7 @@ export function InlineEditProvider({
   children: React.ReactNode;
   isInteractive?: boolean;
   isRearrangeMode?: boolean;
+  hiddenSections?: string[];
   resumeData?: ResumeData;
   onUpdateResumeData: (updater: (prev: ResumeData) => ResumeData) => void;
   onFocusSection?: (sectionKey: string) => void;
@@ -61,6 +64,7 @@ export function InlineEditProvider({
       value={{
         isInteractive,
         isRearrangeMode,
+        hiddenSections,
         resumeData,
         updateResumeData: onUpdateResumeData,
         onFocusSection,
@@ -93,9 +97,6 @@ export function RearrangeableSection({
   sectionKey,
   column,
   index,
-  totalInColumn,
-  isSingleColumn = false,
-  label,
   children,
 }: RearrangeableSectionProps) {
   const {
@@ -103,12 +104,68 @@ export function RearrangeableSection({
     isRearrangeMode,
     onMoveSectionBetweenColumns,
     onReorderSectionInColumn,
-    onToggleSectionVisibility,
   } = useInlineEdit();
   const [isDragOver, setIsDragOver] = useState(false);
+  const [longPressReady, setLongPressReady] = useState(false);
+  const holdTimerRef = React.useRef<number | null>(null);
+  const { selectedCanvasItem } = useTemplateEngineStore();
+  const isSelectedSection = selectedCanvasItem?.sectionKey === sectionKey;
 
-  if (!isInteractive || !isRearrangeMode) {
+  if (!isInteractive) {
     return <>{children}</>;
+  }
+
+  const canDragOnSheet = isRearrangeMode || isSelectedSection;
+
+  const handlePointerDown = () => {
+    if (!isSelectedSection || isRearrangeMode) return;
+    if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current);
+    holdTimerRef.current = window.setTimeout(() => {
+      setLongPressReady(true);
+    }, 200);
+  };
+
+  const clearHold = () => {
+    if (holdTimerRef.current) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
+    setLongPressReady(false);
+  };
+
+  if (!canDragOnSheet) {
+    return (
+      <div
+        onDragOver={(e) => {
+          if (e.dataTransfer.types.includes("application/x-hirevix-section")) {
+            e.preventDefault();
+            setIsDragOver(true);
+          }
+        }}
+        onDragLeave={() => setIsDragOver(false)}
+        onDrop={(e) => {
+          setIsDragOver(false);
+          const raw = e.dataTransfer.getData("application/x-hirevix-section");
+          if (!raw) return;
+          e.preventDefault();
+          e.stopPropagation();
+          try {
+            const source = JSON.parse(raw) as { sectionKey: string; column: "left" | "right"; index: number };
+            if (source.sectionKey === sectionKey) return;
+            if (source.column === column && onReorderSectionInColumn) {
+              onReorderSectionInColumn(column, source.index, index);
+            } else if (onMoveSectionBetweenColumns) {
+              onMoveSectionBetweenColumns(source.sectionKey, column, index);
+            }
+          } catch {
+            // ignore
+          }
+        }}
+        className={isDragOver ? "ring-2 ring-[#6D28D9] rounded-md bg-[#F5F3FF]/50 transition-all" : undefined}
+      >
+        {children}
+      </div>
+    );
   }
 
   const handleDragStart = (e: React.DragEvent) => {
@@ -149,80 +206,25 @@ export function RearrangeableSection({
   return (
     <div
       draggable
+      onPointerDown={handlePointerDown}
+      onPointerUp={clearHold}
+      onPointerCancel={clearHold}
       onDragStart={handleDragStart}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
-      onDrop={handleDrop}
+      onDrop={(e) => {
+        clearHold();
+        handleDrop(e);
+      }}
       data-rearrange-section={sectionKey}
       className={`relative group/rearrange rounded-md transition-all cursor-grab active:cursor-grabbing p-1.5 -m-1.5 ${
         isDragOver
-          ? "ring-2 ring-[#2563EB] bg-blue-50/70"
-          : "ring-1 ring-dashed ring-[#2563EB]/45 hover:ring-[#2563EB] hover:bg-blue-50/25"
+          ? "ring-2 ring-[#6D28D9] bg-[#F5F3FF]/70"
+          : longPressReady
+          ? "ring-2 ring-[#6D28D9] bg-[#F5F3FF]/30 shadow-sm"
+          : "ring-1 ring-dashed ring-[#6D28D9]/55 hover:ring-[#6D28D9] hover:bg-[#F5F3FF]/25"
       }`}
     >
-      {/* Floating Section Rearrange Bar */}
-      <div
-        data-html2pdf-ignore="true"
-        className="flex items-center gap-0.5 absolute -top-2.5 right-1 z-30 bg-[#5F4A8B] text-white px-1.5 py-0.5 rounded-full shadow-md text-[9.5px] font-semibold select-none print:hidden"
-      >
-        <GripVertical className="w-3 h-3 text-[#575163]" />
-        <span className="px-1 text-[#28252D] max-w-[90px] truncate">{label}</span>
-
-        <button
-          type="button"
-          disabled={index === 0}
-          onClick={(e) => {
-            e.stopPropagation();
-            onReorderSectionInColumn?.(column, index, index - 1);
-          }}
-          className="p-0.5 hover:text-sky-300 disabled:opacity-30 bg-transparent border-none text-white cursor-pointer"
-          title="Move up"
-        >
-          <ArrowUp className="w-2.5 h-2.5" />
-        </button>
-
-        <button
-          type="button"
-          disabled={index >= totalInColumn - 1}
-          onClick={(e) => {
-            e.stopPropagation();
-            onReorderSectionInColumn?.(column, index, index + 1);
-          }}
-          className="p-0.5 hover:text-sky-300 disabled:opacity-30 bg-transparent border-none text-white cursor-pointer"
-          title="Move down"
-        >
-          <ArrowDown className="w-2.5 h-2.5" />
-        </button>
-
-        {!isSingleColumn && onMoveSectionBetweenColumns && (
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onMoveSectionBetweenColumns(sectionKey, column === "left" ? "right" : "left");
-            }}
-            className="p-0.5 hover:text-amber-300 bg-transparent border-none text-white cursor-pointer"
-            title={column === "left" ? "Move section to Right column" : "Move section to Left column"}
-          >
-            <ArrowLeftRight className="w-2.5 h-2.5" />
-          </button>
-        )}
-
-        {onToggleSectionVisibility && (
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onToggleSectionVisibility(sectionKey);
-            }}
-            className="p-0.5 hover:text-rose-300 bg-transparent border-none text-white cursor-pointer"
-            title="Hide section"
-          >
-            <EyeOff className="w-2.5 h-2.5" />
-          </button>
-        )}
-      </div>
-
       {children}
     </div>
   );

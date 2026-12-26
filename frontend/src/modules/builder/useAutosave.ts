@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { AutosaveStatus } from "./types";
-import { ResumeData } from "@/src/modules/templates/types/template-types";
+import { DesignSettings, ResumeData } from "@/src/modules/templates/types/template-types";
 
 interface UseAutosaveProps {
   resumeData: ResumeData;
@@ -11,6 +11,7 @@ interface UseAutosaveProps {
   docTitle: string;
   font?: string;
   spacing?: string;
+  designSettings?: DesignSettings;
   initialResumeId?: string | null;
 }
 
@@ -42,12 +43,15 @@ export function useAutosave({
   docTitle,
   font = "Inter",
   spacing = "normal",
+  designSettings,
   initialResumeId = null,
 }: UseAutosaveProps) {
   const [status, setStatus] = useState<AutosaveStatus>("saved");
   const [lastSaved, setLastSaved] = useState<Date | null>(new Date());
   const [resumeId, setResumeId] = useState<string | null>(initialResumeId);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const retryTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const retryCountRef = useRef(0);
   const isInitialMount = useRef(true);
   const sequenceRef = useRef(0);
 
@@ -96,9 +100,16 @@ export function useAutosave({
           font,
           spacing,
           docTitle,
+          designSettings,
           lastSavedAt: new Date().toISOString(),
         })
       );
+      if (designSettings) {
+        localStorage.setItem(
+          `hirevix_resume_design_${resumeId || "default"}`,
+          JSON.stringify(designSettings)
+        );
+      }
     } catch (e) {
       console.warn("Local storage write error:", e);
     }
@@ -118,6 +129,7 @@ export function useAutosave({
         theme_id: themeId,
         font: font,
         spacing: spacing,
+        design_settings: designSettings,
         resume_data: resumeData,
         version_number: 1,
       };
@@ -134,6 +146,7 @@ export function useAutosave({
       }
 
       if (res.ok) {
+        retryCountRef.current = 0;
         const json = await res.json();
         if (json.resume_id) {
           setResumeId(json.resume_id);
@@ -148,12 +161,19 @@ export function useAutosave({
     } catch (err) {
       if (currentSeq === sequenceRef.current) {
         console.warn("Server autosave failed, falling back to local storage:", err);
-        // We have already saved to localStorage, so mark as offline
         setStatus("offline");
         setLastSaved(new Date());
+        // Schedule bounded retry on transient network failure
+        if (retryCountRef.current < 2) {
+          retryCountRef.current += 1;
+          if (retryTimerRef.current) clearTimeout(retryTimerRef.current);
+          retryTimerRef.current = setTimeout(() => {
+            persistData();
+          }, retryCountRef.current * 2500);
+        }
       }
     }
-  }, [resumeData, templateId, themeId, font, spacing, docTitle, resumeId]);
+  }, [resumeData, templateId, themeId, font, spacing, docTitle, designSettings, resumeId]);
 
   // Synchronous localStorage backup on every change + debounced backend persistence
   useEffect(() => {
@@ -174,9 +194,16 @@ export function useAutosave({
             font,
             spacing,
             docTitle,
+            designSettings,
             lastSavedAt: new Date().toISOString(),
           })
         );
+        if (designSettings) {
+          localStorage.setItem(
+            `hirevix_resume_design_${resumeId || "default"}`,
+            JSON.stringify(designSettings)
+          );
+        }
       }
     } catch {
       // ignore quota errors
@@ -194,8 +221,9 @@ export function useAutosave({
 
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
+      if (retryTimerRef.current) clearTimeout(retryTimerRef.current);
     };
-  }, [resumeData, templateId, themeId, font, spacing, docTitle, persistData]);
+  }, [resumeData, templateId, themeId, font, spacing, docTitle, designSettings, resumeId, persistData]);
 
   return {
     status,

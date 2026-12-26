@@ -12,7 +12,7 @@ import {
 } from "../registry/font-library";
 import { findResumeTemplateById } from "../registry/template-registry";
 import { sanitizeBackgroundForEntitlement } from "../registry/background-library";
-import { useTemplateEngineStore } from "../store/useTemplateEngineStore";
+import { useTemplateEngineStore, DEFAULT_SECTIONS } from "../store/useTemplateEngineStore";
 import { BackgroundSvgLayer } from "./BackgroundSvgLayer";
 import { HirevixStudioWatermarkWordmark } from "@/src/modules/builder/components/HirevixStudioWatermarkWordmark";
 import {
@@ -94,9 +94,11 @@ export function ResumeTemplateRenderer({
     margins = "balanced",
     marginLevel = 3,
     fontSize = "standard",
+    bodyFontSizePt = 10.5,
     fontWeight = 400,
     lineHeight = "normal",
     lineHeightLevel,
+    lineHeightValue = 1.4,
     letterSpacing = "normal",
     paragraphSpacing = "normal",
     typographyMode = "global",
@@ -114,10 +116,13 @@ export function ResumeTemplateRenderer({
     previewBackgroundPattern,
     leftSections,
     rightSections,
+    sectionFieldToggles = {},
     customColor,
     showWatermark = true,
     signatureUrl,
     signatureType = "none",
+    signatureWidthPx = 140,
+    signaturePosition = "right",
     selectedCanvasItem,
     setSelectedCanvasItem,
     customCanvasElements = [],
@@ -131,6 +136,20 @@ export function ResumeTemplateRenderer({
   const rootRef = useRef<HTMLDivElement | null>(null);
 
   const matchedTemplate = useMemo(() => findResumeTemplateById(templateId), [templateId]);
+
+  // Enforce ATS-safe no-photo rule when template disables photos
+  const effectiveData = useMemo(() => {
+    if (matchedTemplate && matchedTemplate.supportsPhoto === false && data.personalInfo?.profileImage) {
+      return {
+        ...data,
+        personalInfo: {
+          ...data.personalInfo,
+          profileImage: undefined,
+        },
+      };
+    }
+    return data;
+  }, [data, matchedTemplate]);
 
   useEffect(() => {
     if (isThumbnail || !rootRef.current) return;
@@ -148,21 +167,46 @@ export function ResumeTemplateRenderer({
       [/publicat|research/i, "publications"],
       [/volunteer|communit/i, "volunteer"],
     ];
-    const sections = rootRef.current.querySelectorAll("section");
+    const combinedOrder = [
+      ...leftSections,
+      ...rightSections.filter((k) => !leftSections.includes(k)),
+    ];
+    const root = rootRef.current;
+    const hdr = root.querySelector("header:not(.resume-continuation-header)");
+    if (hdr && !hdr.getAttribute("data-canvas-section")) {
+      hdr.setAttribute("data-canvas-section", "personalInfo");
+    }
+    const sections = root.querySelectorAll("section");
+    const parents = new Set<HTMLElement>();
     sections.forEach((sec) => {
-      const explicit = sec.getAttribute("data-rearrange-section");
-      if (explicit) {
-        sec.setAttribute("data-canvas-section", explicit);
-        return;
-      }
-      const h = sec.querySelector("h2, h3");
-      const heading = (h?.textContent || "").trim();
-      if (!heading) return;
-      for (const [regex, key] of SECTION_TEXT_MAP) {
-        if (regex.test(heading)) {
-          sec.setAttribute("data-canvas-section", key);
-          break;
+      let resolvedKey = sec.getAttribute("data-rearrange-section");
+      if (!resolvedKey) {
+        const h = sec.querySelector("h2, h3");
+        const heading = (h?.textContent || "").trim();
+        if (heading) {
+          for (const [regex, key] of SECTION_TEXT_MAP) {
+            if (regex.test(heading)) {
+              resolvedKey = key;
+              break;
+            }
+          }
         }
+      }
+      if (resolvedKey) {
+        sec.setAttribute("data-canvas-section", resolvedKey);
+        const orderIdx = combinedOrder.indexOf(resolvedKey);
+        if (orderIdx >= 0) {
+          (sec as HTMLElement).style.order = String(orderIdx);
+          if (sec.parentElement) parents.add(sec.parentElement);
+        }
+      }
+    });
+    // Ensure non-DoubleColumn containers with multiple sections use flex-col so CSS order applies cleanly
+    parents.forEach((p) => {
+      const style = window.getComputedStyle(p);
+      if (style.display === "block" && p.querySelectorAll(":scope > section").length > 1) {
+        p.style.display = "flex";
+        p.style.flexDirection = "column";
       }
     });
   });
@@ -213,42 +257,54 @@ export function ResumeTemplateRenderer({
 
   // Dynamic font sizing multiplier (applied cleanly across px & Tailwind classes via --rf)
   const rfScale = useMemo(() => {
+    if (typeof bodyFontSizePt === "number" && bodyFontSizePt >= 9 && bodyFontSizePt <= 12) {
+      return Number((bodyFontSizePt / 10.5).toFixed(4));
+    }
     if (fontSize === "small") return 0.85;
     if (fontSize === "medium") return 0.94;
     if (fontSize === "large") return 1.18;
     return 1.04;
-  }, [fontSize]);
+  }, [bodyFontSizePt, fontSize]);
 
-  const fontSizeStyle = `${12 * rfScale}px`;
+  const fontSizeStyle = `${typeof bodyFontSizePt === "number" ? bodyFontSizePt : 10.5}pt`;
 
-  // Dynamic line height (1..5 precision or enum fallback)
+  // Dynamic line height (1.1..1.7 precision or level/enum fallback)
   const lineHeightVal = useMemo(() => {
+    if (typeof lineHeightValue === "number" && lineHeightValue >= 1.1 && lineHeightValue <= 1.7) {
+      return lineHeightValue;
+    }
     if (typeof lineHeightLevel === "number") {
-      const map: Record<number, number> = { 1: 1.2, 2: 1.32, 3: 1.44, 4: 1.56, 5: 1.68 };
-      return map[lineHeightLevel] || 1.44;
+      const map: Record<number, number> = { 1: 1.15, 2: 1.3, 3: 1.4, 4: 1.55, 5: 1.7 };
+      return map[lineHeightLevel] || 1.4;
     }
     if (lineHeight === "condensed") return 1.25;
     if (lineHeight === "spacious") return 1.65;
-    return 1.45;
-  }, [lineHeight, lineHeightLevel]);
+    return 1.4;
+  }, [lineHeight, lineHeightLevel, lineHeightValue]);
 
-  // Numeric margin level padding (1..6)
+  // Numeric margin level padding (1..9 mapped to 8..24mm)
   const marginPaddingPx = useMemo(() => {
-    const map: Record<number, string> = {
-      1: "18px",
-      2: "22px",
-      3: "28px",
-      4: "34px",
-      5: "40px",
-      6: "46px",
-    };
-    return map[marginLevel] || (margins === "narrow" ? "20px" : margins === "wide" ? "42px" : "30px");
+    if (typeof marginLevel === "number" && marginLevel >= 1 && marginLevel <= 9) {
+      return `${6 + Math.round(marginLevel) * 2}mm`;
+    }
+    return margins === "narrow" ? "10mm" : margins === "wide" ? "20mm" : "14mm";
   }, [marginLevel, margins]);
 
   // Render Component Mapping for all 55+ Templates (15 Base Engines + 40 Preset Templates)
   const renderTemplateComponent = () => {
+    const effectiveLeftSections = isThumbnail
+      ? [...DEFAULT_SECTIONS.left]
+      : leftSections && leftSections.length > 0
+      ? leftSections
+      : [...DEFAULT_SECTIONS.left];
+    const effectiveRightSections = isThumbnail
+      ? [...DEFAULT_SECTIONS.right]
+      : rightSections && rightSections.length > 0
+      ? rightSections
+      : [...DEFAULT_SECTIONS.right];
+
     const props = {
-      data,
+      data: effectiveData,
       theme,
       font: effectiveFont,
       spacing: effectiveSpacing,
@@ -260,8 +316,9 @@ export function ResumeTemplateRenderer({
       skillsStyle: effectiveSkillsStyle,
       languageStyle: effectiveLanguageStyle,
       headerAlignment: effectiveHeaderAlignment,
-      leftSections,
-      rightSections,
+      leftSections: effectiveLeftSections,
+      rightSections: effectiveRightSections,
+      isThumbnail,
     };
 
     const resolvedKey = preset?.baseRenderer || templateId;
@@ -367,6 +424,8 @@ export function ResumeTemplateRenderer({
   if (isThumbnail) {
     return (
       <div
+        data-resume-paper="true"
+        data-no-animate="true"
         style={{
           width: `${Math.round(794 * scale)}px`,
           height: `${Math.round(1123 * scale)}px`,
@@ -378,11 +437,12 @@ export function ResumeTemplateRenderer({
             width: "794px",
             minHeight: "1123px",
             padding: "28px",
-            transform: `scale(${scale})`,
-            transformOrigin: "top left",
+            ...(scale !== 1
+              ? { transform: `scale(${scale})`, transformOrigin: "top left" }
+              : {}),
             fontFamily: fontFamilyStyle,
           }}
-          className={`relative overflow-hidden bg-white text-[#171717] ${spc.fontSizeClass}`}
+          className={`relative bg-white text-[#171717] ${spc.fontSizeClass}`}
         >
           <BackgroundSvgLayer pattern={effectiveThumbnailBg} primaryColor={theme.primary} />
           <div className="relative z-10">{renderTemplateComponent()}</div>
@@ -546,6 +606,29 @@ export function ResumeTemplateRenderer({
           padding: 6px 8px;
         }`
           )
+          .join("\n")}
+        ${Object.entries(sectionFieldToggles || {})
+          .map(([secKey, cfg]) => {
+            if (!cfg) return "";
+            const rules: string[] = [];
+            if (secKey !== "personalInfo" && cfg.showTitle === false) {
+              rules.push(
+                `.resume-print-page [data-canvas-section="${secKey}"] > h2:first-child, .resume-print-page [data-canvas-section="${secKey}"] > h3:first-child { display: none !important; }`
+              );
+            }
+            if (cfg.showIcons === false) {
+              rules.push(
+                `.resume-print-page [data-canvas-section="${secKey}"] svg { display: none !important; }`
+              );
+            }
+            if (secKey === "personalInfo" && cfg.photoShape === "rounded") {
+              rules.push(`.resume-print-page [data-canvas-photo="true"] { border-radius: 12px !important; }`);
+            } else if (secKey === "personalInfo" && cfg.photoShape === "square") {
+              rules.push(`.resume-print-page [data-canvas-photo="true"] { border-radius: 2px !important; }`);
+            }
+            return rules.join("\n");
+          })
+          .filter(Boolean)
           .join("\n")}
         @media screen {
           .resume-print-page section[data-canvas-section]:hover {
@@ -744,16 +827,37 @@ export function ResumeTemplateRenderer({
           </div>
         )}
 
-        {/* Digital Signature (Rendered on final page) */}
-        {isLastPage && signatureType === "typed" && signatureUrl && (
-          <div className="mt-8 pt-4 border-t border-gray-100 flex flex-col items-end">
-            <span
-              className="text-2xl text-gray-800 italic"
-              style={{ fontFamily: "'Dancing Script', 'Caveat', cursive, serif" }}
-            >
-              {signatureUrl}
-            </span>
-            <span className="text-[9px] uppercase tracking-wider text-gray-400 mt-0.5">
+        {/* Digital Signature (Rendered on final page for typed, drawn, or uploaded PNG) */}
+        {isLastPage && signatureType !== "none" && signatureUrl && (
+          <div
+            data-testid="resume-signature-block"
+            className={`mt-8 pt-4 border-t border-gray-100 flex flex-col ${
+              signaturePosition === "left"
+                ? "items-start"
+                : signaturePosition === "center"
+                  ? "items-center"
+                  : "items-end"
+            }`}
+          >
+            {signatureType === "typed" ? (
+              <span
+                className="text-2xl text-gray-800 italic leading-tight"
+                style={{
+                  fontFamily: "'Dancing Script', 'Caveat', cursive, serif",
+                  maxWidth: `${signatureWidthPx}px`,
+                }}
+              >
+                {signatureUrl}
+              </span>
+            ) : (
+              <img
+                src={signatureUrl}
+                alt="Candidate signature"
+                style={{ width: `${signatureWidthPx}px`, maxHeight: "72px" }}
+                className="object-contain"
+              />
+            )}
+            <span className="text-[9px] uppercase tracking-wider text-gray-400 mt-1">
               Verified Candidate Signature
             </span>
           </div>

@@ -8,7 +8,8 @@ import {
   SkillsStyleVariant, LanguageStyleVariant, HeaderAlignVariant, ColumnRatioVariant,
   FontWeightNumber, TypographyMode, TypographyElementKey,
   ElementTypographyConfig, AdvancedTypographyMap, CustomBackgroundConfig,
-  CanvasFreeElement, CanvasSelection
+  CanvasFreeElement, CanvasSelection, SectionFieldToggles,
+  DesignFontSizeStep, SignaturePosition, DesignSettings
 } from "../types/template-types";
 import { normalizeBackgroundPatternId } from "../registry/background-library";
 import {
@@ -18,6 +19,16 @@ import {
   DESIGN_PRESETS,
 } from "../registry/font-library";
 import { findResumeTemplateById } from "../registry/template-registry";
+import {
+  ResumeLayoutState,
+  LayoutColumnId,
+  createInitialLayoutState,
+  syncLegacyFromLayout,
+  moveSectionInLayout,
+  addPageToLayout,
+  removeEmptyPagesFromLayout,
+  resetLayoutState as resetLayoutHelper,
+} from "../utils/layoutState";
 
 export const DEFAULT_LEFT_SECTIONS: string[] = [
   "summary",
@@ -28,6 +39,16 @@ export const DEFAULT_LEFT_SECTIONS: string[] = [
   "customSections",
 ];
 
+export const FRESHER_DEFAULT_ORDER: SectionId[] = [
+  "summary",
+  "education",
+  "skills",
+  "projects",
+  "experience",
+  "achievements",
+  "languages",
+];
+
 export const DEFAULT_RIGHT_SECTIONS: string[] = [
   "achievements",
   "skills",
@@ -36,6 +57,11 @@ export const DEFAULT_RIGHT_SECTIONS: string[] = [
   "certifications",
   "languages",
 ];
+
+export const DEFAULT_SECTIONS = {
+  left: DEFAULT_LEFT_SECTIONS,
+  right: DEFAULT_RIGHT_SECTIONS,
+} as const;
 
 interface TemplateEngineStore {
   resumeData: ResumeData;
@@ -55,9 +81,12 @@ interface TemplateEngineStore {
   marginLevel: number;
   spacingLevel: number;
   fontSize: FontSizeScale;
+  fontSizeStep: DesignFontSizeStep;
+  bodyFontSizePt: number;
   fontWeight: FontWeightNumber;
   lineHeight: LineHeightScale;
   lineHeightLevel: number;
+  lineHeightValue: number;
   letterSpacing: "tight" | "normal" | "wide";
   paragraphSpacing: "compact" | "normal" | "relaxed";
   typographyMode: TypographyMode;
@@ -83,7 +112,10 @@ interface TemplateEngineStore {
   showWatermark: boolean;
   signatureUrl?: string;
   signatureType: "none" | "drawn" | "typed" | "uploaded";
+  signatureWidthPx: number;
+  signaturePosition: SignaturePosition;
   selectedCanvasItem: CanvasSelection | null;
+  sectionFieldToggles: Record<string, SectionFieldToggles>;
   photoSizePx: number;
   customCanvasElements: CanvasFreeElement[];
 
@@ -115,9 +147,11 @@ interface TemplateEngineStore {
   setMarginLevel: (level: number) => void;
   setSpacingLevel: (level: number) => void;
   setFontSize: (fontSize: FontSizeScale) => void;
+  setFontSizeStep: (step: DesignFontSizeStep) => void;
   setFontWeight: (weight: FontWeightNumber) => void;
   setLineHeight: (lineHeight: LineHeightScale) => void;
   setLineHeightLevel: (level: number) => void;
+  setLineHeightValue: (val: number) => void;
   setLetterSpacing: (spacing: "tight" | "normal" | "wide") => void;
   setParagraphSpacing: (spacing: "compact" | "normal" | "relaxed") => void;
   setTypographyMode: (mode: TypographyMode) => void;
@@ -143,13 +177,30 @@ interface TemplateEngineStore {
   setShowWatermark: (show: boolean) => void;
   setSignatureUrl: (url?: string) => void;
   setSignatureType: (type: "none" | "drawn" | "typed" | "uploaded") => void;
+  setSignatureWidthPx: (px: number) => void;
+  setSignaturePosition: (pos: SignaturePosition) => void;
+  updateDesignSettings: (patch: Partial<DesignSettings>) => void;
   setSelectedCanvasItem: (item: CanvasSelection | null) => void;
+  setSectionFieldToggle: (sectionKey: string, field: keyof SectionFieldToggles, value: boolean) => void;
   setPhotoSizePx: (sizePx: number) => void;
   setSectionBackground: (sectionKey: string, bgColor?: string) => void;
   addCanvasElement: (el: Omit<CanvasFreeElement, "id">) => string;
   updateCanvasElement: (id: string, patch: Partial<CanvasFreeElement>) => void;
   duplicateCanvasElement: (id: string) => void;
   deleteCanvasElement: (id: string) => void;
+
+  // Unified Single Layout State: pages -> columns -> ordered section IDs
+  layoutState: ResumeLayoutState;
+  setLayoutState: (layout: ResumeLayoutState) => void;
+  moveSectionInLayoutState: (
+    sectionId: string,
+    targetPageIndex: number,
+    targetColumnId: LayoutColumnId,
+    targetIndex?: number
+  ) => void;
+  addLayoutPage: () => void;
+  removeEmptyLayoutPages: () => void;
+  resetLayoutState: () => void;
 
   // Flexible On-Sheet Section Placement Actions
   setLeftSections: (sections: string[]) => void;
@@ -174,6 +225,7 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
       sectionOrder: ["summary", "experience", "projects", "skills", "education", "certifications"],
       leftSections: DEFAULT_LEFT_SECTIONS,
       rightSections: DEFAULT_RIGHT_SECTIONS,
+      layoutState: createInitialLayoutState(DEFAULT_LEFT_SECTIONS, DEFAULT_RIGHT_SECTIONS),
       favoriteTemplateIds: ["double-column", "elegant", "classic-ats"],
       recentlyUsedTemplateIds: ["double-column"],
       isCustomizerOpen: false,
@@ -183,9 +235,12 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
       marginLevel: 3,
       spacingLevel: 3,
       fontSize: "standard",
+      fontSizeStep: "M",
+      bodyFontSizePt: 10.5,
       fontWeight: 400,
       lineHeight: "normal",
       lineHeightLevel: 2,
+      lineHeightValue: 1.4,
       letterSpacing: "normal",
       paragraphSpacing: "normal",
       typographyMode: "global",
@@ -211,7 +266,10 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
       showWatermark: true,
       signatureUrl: undefined,
       signatureType: "none",
+      signatureWidthPx: 140,
+      signaturePosition: "right",
       selectedCanvasItem: null,
+      sectionFieldToggles: {},
       photoSizePx: 72,
       customCanvasElements: [],
 
@@ -221,18 +279,42 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
           marginLevel: margins === "narrow" ? 1 : margins === "wide" ? 5 : 3,
         }),
       setMarginLevel: (level) => {
-        const clamped = Math.max(1, Math.min(6, level));
+        const clamped = Math.max(1, Math.min(9, Math.round(level)));
         const margins: PageMargins =
-          clamped <= 2 ? "narrow" : clamped >= 5 ? "wide" : "balanced";
+          clamped <= 3 ? "narrow" : clamped >= 7 ? "wide" : "balanced";
         set({ marginLevel: clamped, margins });
       },
       setSpacingLevel: (level) => {
-        const clamped = Math.max(1, Math.min(6, level));
+        const clamped = Math.max(1, Math.min(7, Math.round(level)));
         const spacing: TemplateSpacing =
-          clamped <= 2 ? "compact" : clamped >= 5 ? "relaxed" : "normal";
+          clamped <= 2 ? "compact" : clamped >= 6 ? "relaxed" : "normal";
         set({ spacingLevel: clamped, spacing });
       },
-      setFontSize: (fontSize) => set({ fontSize }),
+      setFontSize: (fontSize) => {
+        const stepMap: Record<FontSizeScale, { step: DesignFontSizeStep; pt: number }> = {
+          small: { step: "XS", pt: 9 },
+          medium: { step: "S", pt: 9.75 },
+          standard: { step: "M", pt: 10.5 },
+          large: { step: "XL", pt: 12 },
+        };
+        const mapped = stepMap[fontSize] || { step: "M", pt: 10.5 };
+        set({ fontSize, fontSizeStep: mapped.step, bodyFontSizePt: mapped.pt });
+      },
+      setFontSizeStep: (fontSizeStep) => {
+        const map: Record<DesignFontSizeStep, { pt: number; legacy: FontSizeScale }> = {
+          XS: { pt: 9, legacy: "small" },
+          S: { pt: 9.75, legacy: "medium" },
+          M: { pt: 10.5, legacy: "standard" },
+          L: { pt: 11.25, legacy: "large" },
+          XL: { pt: 12, legacy: "large" },
+        };
+        const entry = map[fontSizeStep] || map.M;
+        set({
+          fontSizeStep,
+          bodyFontSizePt: entry.pt,
+          fontSize: entry.legacy,
+        });
+      },
       setFontWeight: (fontWeight) =>
         set((state) => ({ fontWeight: clampWeightToFont(state.font, fontWeight) })),
       setLineHeight: (lineHeight) =>
@@ -243,9 +325,22 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
         }),
       setLineHeightLevel: (level) => {
         const clamped = Math.max(1, Math.min(5, level));
+        const valMap: Record<number, number> = { 1: 1.15, 2: 1.3, 3: 1.4, 4: 1.55, 5: 1.7 };
         const lineHeight: LineHeightScale =
           clamped <= 2 ? "condensed" : clamped >= 4 ? "spacious" : "normal";
-        set({ lineHeightLevel: clamped, lineHeight });
+        set({
+          lineHeightLevel: clamped,
+          lineHeight,
+          lineHeightValue: valMap[clamped] || 1.4,
+        });
+      },
+      setLineHeightValue: (val) => {
+        const clamped = Math.round(Math.max(1.1, Math.min(1.7, val)) * 100) / 100;
+        const lineHeight: LineHeightScale =
+          clamped <= 1.25 ? "condensed" : clamped >= 1.55 ? "spacious" : "normal";
+        const lineHeightLevel =
+          clamped <= 1.2 ? 1 : clamped <= 1.32 ? 2 : clamped <= 1.48 ? 3 : clamped <= 1.6 ? 4 : 5;
+        set({ lineHeightValue: clamped, lineHeight, lineHeightLevel });
       },
       setLetterSpacing: (letterSpacing) => set({ letterSpacing }),
       setParagraphSpacing: (paragraphSpacing) => set({ paragraphSpacing }),
@@ -450,7 +545,74 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
       setShowWatermark: (showWatermark) => set({ showWatermark: Boolean(showWatermark) }),
       setSignatureUrl: (signatureUrl) => set({ signatureUrl }),
       setSignatureType: (signatureType) => set({ signatureType }),
+      setSignatureWidthPx: (px) =>
+        set({ signatureWidthPx: Math.max(80, Math.min(280, Math.round(px))) }),
+      setSignaturePosition: (signaturePosition) => set({ signaturePosition }),
+      updateDesignSettings: (patch) =>
+        set((state) => {
+          const next: Partial<TemplateEngineStore> = {};
+          if (patch.marginLevel !== undefined) {
+            const lvl = Math.max(1, Math.min(9, Math.round(patch.marginLevel)));
+            next.marginLevel = lvl;
+            next.margins = lvl <= 3 ? "narrow" : lvl >= 7 ? "wide" : "balanced";
+          }
+          if (patch.sectionSpacing !== undefined) {
+            const lvl = Math.max(1, Math.min(7, Math.round(patch.sectionSpacing)));
+            next.spacingLevel = lvl;
+            next.spacing = lvl <= 2 ? "compact" : lvl >= 6 ? "relaxed" : "normal";
+          }
+          if (patch.accentColor !== undefined) {
+            next.customColor = patch.accentColor;
+          }
+          if (patch.fontFamily !== undefined) {
+            next.font = normalizeTemplateFont(patch.fontFamily);
+          }
+          if (patch.fontSizeStep !== undefined) {
+            const stepMap: Record<DesignFontSizeStep, { pt: number; legacy: FontSizeScale }> = {
+              XS: { pt: 9, legacy: "small" },
+              S: { pt: 9.75, legacy: "medium" },
+              M: { pt: 10.5, legacy: "standard" },
+              L: { pt: 11.25, legacy: "large" },
+              XL: { pt: 12, legacy: "large" },
+            };
+            const mapped = stepMap[patch.fontSizeStep] || stepMap.M;
+            next.fontSizeStep = patch.fontSizeStep;
+            next.bodyFontSizePt = mapped.pt;
+            next.fontSize = mapped.legacy;
+          }
+          if (patch.bodyFontSizePt !== undefined) {
+            next.bodyFontSizePt = Math.max(9, Math.min(12, patch.bodyFontSizePt));
+          }
+          if (patch.lineHeight !== undefined) {
+            const lh = Math.round(Math.max(1.1, Math.min(1.7, patch.lineHeight)) * 100) / 100;
+            next.lineHeightValue = lh;
+            next.lineHeight = lh <= 1.25 ? "condensed" : lh >= 1.55 ? "spacious" : "normal";
+          }
+          if (patch.columnLayout !== undefined) next.columnLayout = patch.columnLayout;
+          if (patch.backgroundPattern !== undefined) {
+            next.backgroundPattern = normalizeBackgroundPatternId(patch.backgroundPattern);
+          }
+          if (patch.atsSafeMode !== undefined) next.atsSafeMode = patch.atsSafeMode;
+          if (patch.signatureType !== undefined) next.signatureType = patch.signatureType;
+          if (patch.signatureUrl !== undefined) next.signatureUrl = patch.signatureUrl;
+          if (patch.signatureWidthPx !== undefined) {
+            next.signatureWidthPx = Math.max(80, Math.min(280, Math.round(patch.signatureWidthPx)));
+          }
+          if (patch.signaturePosition !== undefined) next.signaturePosition = patch.signaturePosition;
+          if (patch.showBranding !== undefined) next.showWatermark = Boolean(patch.showBranding);
+          return next;
+        }),
       setSelectedCanvasItem: (selectedCanvasItem) => set({ selectedCanvasItem }),
+      setSectionFieldToggle: (sectionKey, field, value) =>
+        set((state) => ({
+          sectionFieldToggles: {
+            ...state.sectionFieldToggles,
+            [sectionKey]: {
+              ...(state.sectionFieldToggles?.[sectionKey] || {}),
+              [field]: value,
+            },
+          },
+        })),
       setPhotoSizePx: (sizePx) =>
         set((state) => {
           const clamped = Math.max(48, Math.min(120, Math.round(sizePx)));
@@ -518,21 +680,85 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
             state.selectedCanvasItem?.id === id ? null : state.selectedCanvasItem,
         })),
 
-      setLeftSections: (leftSections) => set({ leftSections }),
-      setRightSections: (rightSections) => set({ rightSections }),
+      setLayoutState: (layoutState) => {
+        const legacy = syncLegacyFromLayout(layoutState);
+        set({
+          layoutState,
+          leftSections: legacy.leftSections,
+          rightSections: legacy.rightSections,
+          sectionOrder: legacy.sectionOrder as SectionId[],
+        });
+      },
+      moveSectionInLayoutState: (sectionId, targetPageIndex, targetColumnId, targetIndex) =>
+        set((state) => {
+          const next = moveSectionInLayout(
+            state.layoutState,
+            sectionId,
+            targetPageIndex,
+            targetColumnId,
+            targetIndex
+          );
+          const legacy = syncLegacyFromLayout(next);
+          return {
+            layoutState: next,
+            leftSections: legacy.leftSections,
+            rightSections: legacy.rightSections,
+            sectionOrder: legacy.sectionOrder as SectionId[],
+          };
+        }),
+      addLayoutPage: () =>
+        set((state) => ({
+          layoutState: addPageToLayout(state.layoutState),
+        })),
+      removeEmptyLayoutPages: () =>
+        set((state) => {
+          const next = removeEmptyPagesFromLayout(state.layoutState);
+          const legacy = syncLegacyFromLayout(next);
+          return {
+            layoutState: next,
+            leftSections: legacy.leftSections,
+            rightSections: legacy.rightSections,
+            sectionOrder: legacy.sectionOrder as SectionId[],
+          };
+        }),
+      resetLayoutState: () => {
+        const next = resetLayoutHelper(DEFAULT_LEFT_SECTIONS, DEFAULT_RIGHT_SECTIONS);
+        const legacy = syncLegacyFromLayout(next);
+        set({
+          layoutState: next,
+          leftSections: legacy.leftSections,
+          rightSections: legacy.rightSections,
+          sectionOrder: legacy.sectionOrder as SectionId[],
+        });
+      },
+
+      setLeftSections: (leftSections) =>
+        set((state) => ({
+          leftSections,
+          layoutState: createInitialLayoutState(leftSections, state.rightSections || DEFAULT_RIGHT_SECTIONS),
+        })),
+      setRightSections: (rightSections) =>
+        set((state) => ({
+          rightSections,
+          layoutState: createInitialLayoutState(state.leftSections || DEFAULT_LEFT_SECTIONS, rightSections),
+        })),
 
       moveSectionBetweenColumns: (sectionKey, targetCol, targetIndex) =>
         set((state) => {
-          const cleanLeft = (state.leftSections || DEFAULT_LEFT_SECTIONS).filter((s) => s !== sectionKey);
-          const cleanRight = (state.rightSections || DEFAULT_RIGHT_SECTIONS).filter((s) => s !== sectionKey);
-          if (targetCol === "left") {
-            const idx = targetIndex !== undefined ? Math.max(0, Math.min(targetIndex, cleanLeft.length)) : cleanLeft.length;
-            cleanLeft.splice(idx, 0, sectionKey);
-          } else {
-            const idx = targetIndex !== undefined ? Math.max(0, Math.min(targetIndex, cleanRight.length)) : cleanRight.length;
-            cleanRight.splice(idx, 0, sectionKey);
-          }
-          return { leftSections: cleanLeft, rightSections: cleanRight };
+          const next = moveSectionInLayout(
+            state.layoutState || createInitialLayoutState(state.leftSections, state.rightSections),
+            sectionKey,
+            0,
+            targetCol,
+            targetIndex
+          );
+          const legacy = syncLegacyFromLayout(next);
+          return {
+            layoutState: next,
+            leftSections: legacy.leftSections,
+            rightSections: legacy.rightSections,
+            sectionOrder: legacy.sectionOrder as SectionId[],
+          };
         }),
 
       reorderSectionInColumn: (col, fromIndex, toIndex) =>
@@ -560,9 +786,12 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
           spacingLevel: 3,
           font: "Inter",
           fontSize: "standard",
+          fontSizeStep: "M",
+          bodyFontSizePt: 10.5,
           fontWeight: 400,
           lineHeight: "normal",
           lineHeightLevel: 2,
+          lineHeightValue: 1.4,
           letterSpacing: "normal",
           paragraphSpacing: "normal",
           typographyMode: "global",
@@ -585,6 +814,8 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
           showWatermark: true,
           signatureUrl: undefined,
           signatureType: "none",
+          signatureWidthPx: 140,
+          signaturePosition: "right",
           selectedCanvasItem: null,
           photoSizePx: 72,
           customCanvasElements: [],
@@ -791,6 +1022,8 @@ export const useTemplateEngineStore = create<TemplateEngineStore>()(
           customBackgroundConfig: {},
           signatureUrl: undefined,
           signatureType: "none",
+          signatureWidthPx: 140,
+          signaturePosition: "right",
           selectedCanvasItem: null,
           photoSizePx: 72,
           customCanvasElements: [],

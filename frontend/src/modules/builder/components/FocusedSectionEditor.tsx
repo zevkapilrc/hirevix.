@@ -212,7 +212,13 @@ export function FocusedSectionEditor({
   };
 
   return (
-    <div className={`flex-1 flex flex-col h-full overflow-hidden bg-[#F7FAF9] ${className}`}>
+    <div
+      className={
+        hideHeader
+          ? `flex flex-col h-auto overflow-visible bg-[#FAFAFA] ${className}`
+          : `flex-1 flex flex-col h-full overflow-hidden bg-[#F7FAF9] ${className}`
+      }
+    >
       {!hideHeader && (
         <div className="h-11 px-4 border-b border-[#E6E1EC] bg-[#FFFFFF] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -246,7 +252,11 @@ export function FocusedSectionEditor({
       {/* ── Section Editor Form Container ── */}
       <div
         data-lenis-prevent="true"
-        className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-2.5 sm:p-3 pb-20 md:pb-5 space-y-2.5 max-w-2xl"
+        className={
+          hideHeader
+            ? "p-3 space-y-2.5 max-w-2xl overflow-visible"
+            : "flex-1 min-h-0 overflow-y-auto overscroll-contain p-2.5 sm:p-3 pb-20 md:pb-5 space-y-2.5 max-w-2xl"
+        }
       >
         {activeSection === "personalInfo" && (
           <PersonalInfoEditor

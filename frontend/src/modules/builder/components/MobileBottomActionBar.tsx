@@ -1,126 +1,68 @@
 "use client";
 
 import React from "react";
-import { FileEdit, Eye, Palette, Sparkles, ShieldCheck } from "lucide-react";
+import { Eye, FileText, Palette, LayoutTemplate, Sparkles, ShieldCheck } from "lucide-react";
 
-export type MobileStudioMode = "edit" | "preview" | "customize";
+export type MobileStudioMode = "preview" | "content" | "design" | "templates" | "ai" | "check";
 
 interface MobileBottomActionBarProps {
   activeMode: MobileStudioMode;
   onSelectMode: (mode: MobileStudioMode) => void;
-  onOpenAI: () => void;
   qualityScore: number;
-  onOpenQuality: () => void;
   className?: string;
 }
 
 export function MobileBottomActionBar({
   activeMode,
   onSelectMode,
-  onOpenAI,
   qualityScore,
-  onOpenQuality,
   className = "",
 }: MobileBottomActionBarProps) {
+  const items: {
+    id: MobileStudioMode;
+    label: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }[] = [
+    { id: "preview", label: "Preview", icon: Eye },
+    { id: "content", label: "Content", icon: FileText },
+    { id: "design", label: "Design", icon: Palette },
+    { id: "templates", label: "Templates", icon: LayoutTemplate },
+    { id: "ai", label: "AI", icon: Sparkles },
+    { id: "check", label: `Check ${qualityScore}`, icon: ShieldCheck },
+  ];
+
   return (
     <nav
-      aria-label="Mobile Studio Navigation"
-      className={`md:hidden fixed bottom-0 left-0 right-0 min-h-[52px] pb-[env(safe-area-inset-bottom)] bg-[#FFFFFF]/95 backdrop-blur-md border-t border-[#E5E7EB] px-1.5 flex items-center justify-around z-40 shadow-[0_-4px_16px_rgba(20,31,25,0.06)] select-none ${className}`}
+      aria-label="Mobile Resume Builder Navigation"
+      data-testid="mobile-bottom-nav"
+      className={`md:hidden fixed bottom-0 left-0 right-0 min-h-[56px] pb-[env(safe-area-inset-bottom)] bg-[#FFFFFF]/95 backdrop-blur-md border-t border-[#E4E4E7] px-1 flex items-center justify-around z-40 select-none ${className}`}
     >
-      {/* ── Mode 1: Preview (Default Mobile Workspace) ── */}
-      <button
-        type="button"
-        data-testid="mobile-tab-preview"
-        onClick={() => onSelectMode("preview")}
-        className={`flex flex-col items-center justify-center flex-1 py-1 transition-all cursor-pointer border-none bg-transparent ${
-          activeMode === "preview" ? "text-[#174C3C]" : "text-[#7E778B] hover:text-[#28252D]"
-        }`}
-      >
-        <div
-          className={`px-2.5 py-0.5 rounded-full transition-all ${
-            activeMode === "preview"
-              ? "bg-[#174C3C] text-white shadow-xs"
-              : "bg-transparent text-[#7E778B]"
-          }`}
-        >
-          <Eye className="w-4 h-4" />
-        </div>
-        <span className={`text-[9.5px] mt-0.5 tracking-tight ${activeMode === "preview" ? "font-bold text-[#174C3C]" : "font-semibold"}`}>
-          Preview
-        </span>
-      </button>
-
-      {/* ── Mode 2: Edit ── */}
-      <button
-        type="button"
-        data-testid="mobile-tab-edit"
-        onClick={() => onSelectMode("edit")}
-        className={`flex flex-col items-center justify-center flex-1 py-1 transition-all cursor-pointer border-none bg-transparent ${
-          activeMode === "edit" ? "text-[#174C3C]" : "text-[#7E778B] hover:text-[#28252D]"
-        }`}
-      >
-        <div
-          className={`px-2.5 py-0.5 rounded-full transition-all ${
-            activeMode === "edit"
-              ? "bg-[#174C3C] text-white shadow-xs"
-              : "bg-transparent text-[#7E778B]"
-          }`}
-        >
-          <FileEdit className="w-4 h-4" />
-        </div>
-        <span className={`text-[9.5px] mt-0.5 tracking-tight ${activeMode === "edit" ? "font-bold text-[#174C3C]" : "font-semibold"}`}>
-          Edit
-        </span>
-      </button>
-
-      {/* ── Mode 3: Customize / Design ── */}
-      <button
-        type="button"
-        data-testid="mobile-tab-customize"
-        onClick={() => onSelectMode("customize")}
-        className={`flex flex-col items-center justify-center flex-1 py-1 transition-all cursor-pointer border-none bg-transparent ${
-          activeMode === "customize" ? "text-[#174C3C]" : "text-[#7E778B] hover:text-[#28252D]"
-        }`}
-      >
-        <div
-          className={`px-3 py-1 rounded-full transition-all ${
-            activeMode === "customize"
-              ? "bg-[#174C3C] text-white shadow-xs"
-              : "bg-transparent text-[#7E778B]"
-          }`}
-        >
-          <Palette className="w-[18px] h-[18px]" />
-        </div>
-        <span className={`text-[10px] mt-0.5 tracking-tight ${activeMode === "customize" ? "font-bold text-[#174C3C]" : "font-semibold"}`}>
-          Design
-        </span>
-      </button>
-
-      {/* ── AI Quick Trigger ── */}
-      <button
-        type="button"
-        data-testid="mobile-tab-ai"
-        onClick={onOpenAI}
-        className="flex flex-col items-center justify-center flex-1 py-1.5 text-[#5F4A8B] hover:text-[#28252D] transition-all cursor-pointer border-none bg-transparent"
-      >
-        <div className="px-3 py-1 rounded-full bg-[#F7F5F2] border border-[#E6E1EC]/60">
-          <Sparkles className="w-[18px] h-[18px] text-[#5F4A8B]" />
-        </div>
-        <span className="text-[10px] font-semibold mt-0.5 tracking-tight text-[#5F4A8B]">AI Polish</span>
-      </button>
-
-      {/* ── Quality Peek ── */}
-      <button
-        type="button"
-        data-testid="mobile-tab-quality"
-        onClick={onOpenQuality}
-        className="flex flex-col items-center justify-center flex-1 py-1.5 text-[#287A55] hover:text-[#392A59] transition-all cursor-pointer border-none bg-transparent"
-      >
-        <div className="px-2.5 py-1 rounded-full bg-[#ECF5F0] border border-[#CBE3D6]">
-          <ShieldCheck className="w-[18px] h-[18px] text-[#287A55]" />
-        </div>
-        <span className="text-[10px] font-bold mt-0.5 tracking-tight tabular-nums">{qualityScore}/100</span>
-      </button>
+      {items.map((item) => {
+        const Icon = item.icon;
+        const isActive = activeMode === item.id;
+        return (
+          <button
+            key={item.id}
+            type="button"
+            data-testid={`mobile-tab-${item.id}`}
+            onClick={() => onSelectMode(item.id)}
+            className={`min-h-[44px] min-w-[44px] flex-1 flex flex-col items-center justify-center gap-0.5 py-1 rounded-lg transition-colors duration-150 cursor-pointer border-none bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9] ${
+              isActive ? "text-[#6D28D9]" : "text-[#71717A] hover:text-[#18181B]"
+            }`}
+          >
+            <div
+              className={`px-2.5 py-0.5 rounded-full transition-colors duration-150 ${
+                isActive ? "bg-[#F5F3FF] text-[#6D28D9]" : "bg-transparent"
+              }`}
+            >
+              <Icon className="w-[18px] h-[18px]" />
+            </div>
+            <span className={`text-[10px] leading-none truncate max-w-full ${isActive ? "font-semibold" : "font-medium"}`}>
+              {item.label}
+            </span>
+          </button>
+        );
+      })}
     </nav>
   );
 }

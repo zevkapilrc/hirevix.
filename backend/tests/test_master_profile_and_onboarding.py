@@ -318,6 +318,111 @@ class TestMasterProfileAndOnboarding(unittest.TestCase):
         r_resume_view = self.client.get(f"/api/v1/admin/users/{self.user_a_id}/resume-view", headers=fin_headers)
         self.assertEqual(r_resume_view.status_code, 403)
 
+    def test_07_phase1_provenance_conflict_merge_tailored_guard_and_delete(self):
+        # 1. Manual edit records provenance + languages & achievements
+        r_manual = self.client.put(
+            "/api/v1/profile/personal",
+            headers=self.headers_a,
+            json={
+                "headline": "Senior Backend Engineer",
+                "languages": [
+                    {"language": "English", "proficiency": "Native"},
+                    {"language": "english", "proficiency": "Fluent"},
+                    {"language": "Tamil", "proficiency": "Native"},
+                ],
+                "achievements": [
+                    {"title": "Published Open Source Tool", "date": "2024"},
+                    {"title": "Published Open Source Tool", "date": "2024"},
+                ],
+            },
+        )
+        self.assertEqual(r_manual.status_code, 200)
+        b1 = r_manual.json()["data"]
+        self.assertEqual(len(b1["languages"]), 2)
+        self.assertEqual(len(b1["achievements"]), 1)
+        self.assertEqual(b1["field_metadata"]["headline"]["source"], "manual")
+        self.assertEqual(b1["field_metadata"]["headline"]["priority"], 3)
+
+        # 2. Upload merge preview flags headline conflict & recommends keep_existing
+        r_prev = self.client.post(
+            "/api/v1/profile/merge-preview",
+            headers=self.headers_a,
+            json={
+                "source": "upload",
+                "data": {
+                    "headline": "Junior Web Developer",
+                    "github_url": "https://github.com/alice-phase1",
+                    "skills": [{"skill_name": "Docker"}, {"skill_name": "KubernetesPhase1"}],
+                },
+            },
+        )
+        self.assertEqual(r_prev.status_code, 200)
+        prev = r_prev.json()["data"]
+        self.assertFalse(prev["blocked_by_tailored_guard"])
+        headline_conflict = next((c for c in prev["conflicts"] if c["field"] == "headline"), None)
+        self.assertIsNotNone(headline_conflict)
+        self.assertEqual(headline_conflict["recommended"], "keep_existing")
+        # Docker already exists from test_05 so only KubernetesPhase1 is new
+        new_skill_names = [s["skill_name"] for s in prev["new_items"]["skills"]]
+        self.assertIn("KubernetesPhase1", new_skill_names)
+        self.assertNotIn("Docker", new_skill_names)
+
+        # 3. Apply merge with keep_existing for headline
+        r_apply = self.client.post(
+            "/api/v1/profile/merge-apply",
+            headers=self.headers_a,
+            json={
+                "source": "upload",
+                "data": {
+                    "headline": "Junior Web Developer",
+                    "github_url": "https://github.com/alice-phase1",
+                    "skills": [{"skill_name": "Docker"}, {"skill_name": "KubernetesPhase1"}],
+                },
+                "resolutions": {"headline": "keep_existing"},
+            },
+        )
+        self.assertEqual(r_apply.status_code, 200)
+        applied = r_apply.json()["data"]
+        self.assertEqual(applied["bundle"]["personal"]["headline"], "Senior Backend Engineer")
+        self.assertEqual(applied["bundle"]["personal"]["github_url"], "https://github.com/alice-phase1")
+
+        # 4. Job-tailored resume is blocked without explicit permission
+        r_tailored = self.client.post(
+            "/api/v1/profile/merge-apply",
+            headers=self.headers_a,
+            json={
+                "source": "builder",
+                "is_tailored": True,
+                "allow_tailored_sync": False,
+                "data": {"headline": "Tailored Role Title"},
+            },
+        )
+        self.assertEqual(r_tailored.status_code, 200)
+        self.assertTrue(r_tailored.json()["data"]["blocked_by_tailored_guard"])
+
+        # 5. Export includes languages, achievements & field_metadata
+        r_exp = self.client.get("/api/v1/profile/export", headers=self.headers_a)
+        self.assertEqual(r_exp.status_code, 200)
+        exp_json = r_exp.json()
+        self.assertIn("languages", exp_json)
+        self.assertIn("achievements", exp_json)
+        self.assertIn("field_metadata", exp_json)
+
+        # 6. Upload consent false is rejected
+        r_noconsent = self.client.post(
+            "/api/v1/onboarding/parse-resume",
+            headers=self.headers_b,
+            data={"consent": "false"},
+            files={"file": ("sample.txt", io.BytesIO(b"Test resume"), "text/plain")},
+        )
+        self.assertEqual(r_noconsent.status_code, 400)
+
+        # 7. Delete all data wipes user B's uploaded resume & profile cleanly
+        r_del = self.client.delete("/api/v1/profile/data", headers=self.headers_b)
+        self.assertEqual(r_del.status_code, 200)
+        self.assertTrue(r_del.json()["data"]["deleted"])
+        self.assertGreaterEqual(r_del.json()["data"]["deleted_resumes"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

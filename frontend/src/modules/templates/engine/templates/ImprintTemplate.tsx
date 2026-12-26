@@ -141,24 +141,25 @@ export function ImprintTemplate({ data, theme, font, spacing, headingCase = "upp
           </section>
         )}
 
-        {/* Languages & Certifications */}
-        {(hasCertifications(data.certifications) || hasLanguages(data.languages)) && (
+        {/* Certifications */}
+        {hasCertifications(data.certifications) && (
           <section className="text-xs text-[#2B2B2B] space-y-1">
             <h2 className="text-xs font-bold uppercase tracking-wider pb-1 border-b" style={{ borderColor: `${theme.primary}40`, color: theme.primary }}>
-              Certifications & Languages
+              Certifications
             </h2>
-            {hasCertifications(data.certifications) && (
-              <div>
-                <strong>Certifications: </strong>
-                {data.certifications.map((c) => `${c.name} (${c.issuer})`).join("; ")}
-              </div>
-            )}
-            {hasLanguages(data.languages) && (
-              <div>
-                <strong>Languages: </strong>
-                {data.languages!.join(", ")}
-              </div>
-            )}
+            <div>
+              {data.certifications.map((c) => `${c.name} (${c.issuer})`).join("; ")}
+            </div>
+          </section>
+        )}
+
+        {/* Languages */}
+        {hasLanguages(data.languages) && (
+          <section className="text-xs text-[#2B2B2B] space-y-1">
+            <h2 className="text-xs font-bold uppercase tracking-wider pb-1 border-b" style={{ borderColor: `${theme.primary}40`, color: theme.primary }}>
+              Languages
+            </h2>
+            <div>{data.languages!.join(", ")}</div>
           </section>
         )}
 

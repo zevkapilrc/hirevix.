@@ -44,6 +44,10 @@ import {
   buildTenCategoryAudit,
   NormalizedAnalysisPayload,
 } from "@/src/modules/resume-ai/services/tenCategoryAuditMapper";
+import {
+  computeRealAtsParseRate,
+  groupIntoFourReportCategories,
+} from "@/src/modules/resume-ai/utils/atsParseRate";
 import { cn } from "@/lib/utils";
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
@@ -473,6 +477,25 @@ export function ResumeAnalysisWorkspace({ analysisId }: { analysisId: string }) 
     }
   };
 
+  const parseRateResult = useMemo(
+    () =>
+      liveResumeData
+        ? computeRealAtsParseRate(liveResumeData, payload?.rawText || "")
+        : { parseRate: 0, extractedCount: 0, totalFields: 11, hasGarbledChars: false, checks: [] },
+    [liveResumeData, payload?.rawText]
+  );
+  const fourCategories = useMemo(
+    () => groupIntoFourReportCategories(categories),
+    [categories]
+  );
+  const activeGroupFaq = useMemo(() => {
+    if (!selectedFinding) return fourCategories[0]?.faqs || [];
+    const owner = fourCategories.find((g) =>
+      g.checks.some((c) => c.findings.some((f) => f.id === selectedFinding.id))
+    );
+    return owner?.faqs || [];
+  }, [fourCategories, selectedFinding]);
+
   if (loading) {
     const handleOpenInBuilder = () => {
     const targetData = liveResumeData || originalResumeData;
@@ -538,23 +561,65 @@ export function ResumeAnalysisWorkspace({ analysisId }: { analysisId: string }) 
 
   const displayedResume = compareOriginal && originalResumeData ? originalResumeData : liveResumeData;
 
+  const gaugeRadius = 30;
+  const gaugeCirc = 2 * Math.PI * gaugeRadius;
+  const gaugeOffset = gaugeCirc * (1 - Math.max(0, Math.min(100, payload.atsScore)) / 100);
+
   const renderSidebarContent = (onAfterSelect?: () => void) => (
     <div className="space-y-4">
-      {/* Compact Score & Counts Header */}
+      {/* Compact SVG Score Gauge & Real ATS Parse Rate */}
       <div className="p-4 rounded-2xl bg-[#F4F7F6] border border-[#E6E1EC] space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <div>
+        <div className="flex items-center gap-3.5">
+          <div className="relative w-18 h-18 shrink-0 flex items-center justify-center">
+            <svg className="w-[72px] h-[72px] -rotate-90" viewBox="0 0 72 72" aria-label={`Resume score ${payload.atsScore} out of 100`}>
+              <circle
+                cx="36"
+                cy="36"
+                r={gaugeRadius}
+                fill="none"
+                stroke="#E6E1EC"
+                strokeWidth="6"
+              />
+              <circle
+                cx="36"
+                cy="36"
+                r={gaugeRadius}
+                fill="none"
+                stroke={payload.atsScore >= 75 ? "#174C3C" : payload.atsScore >= 55 ? "#5F4A8B" : "#B45309"}
+                strokeWidth="6"
+                strokeLinecap="round"
+                strokeDasharray={gaugeCirc}
+                strokeDashoffset={gaugeOffset}
+                className="transition-all duration-500"
+              />
+            </svg>
+            <span className="absolute type-dashboard-number text-lg text-[#28252D]">
+              {payload.atsScore}
+            </span>
+          </div>
+          <div className="min-w-0 flex-1 space-y-1">
             <span className="type-tech-label text-[10px] uppercase tracking-wider text-[#7E778B] block">
               Resume Score
             </span>
-            <div className="flex items-baseline gap-1 mt-0.5">
-              <span className="type-dashboard-number text-2xl text-[#28252D]">{payload.atsScore}</span>
-              <span className="type-tech-label text-xs text-[#7E778B]">/100</span>
+            <div className="flex items-center justify-between gap-2 text-xs">
+              <span className="text-[#575163]">ATS Parse Rate</span>
+              <span
+                data-testid="real-ats-parse-rate"
+                className="type-dashboard-number text-[#174C3C]"
+              >
+                {parseRateResult.parseRate}%
+              </span>
             </div>
+            <div className="h-1.5 w-full rounded-full bg-white overflow-hidden border border-[#E6E1EC]">
+              <div
+                className="h-full rounded-full bg-[#174C3C] transition-all duration-300"
+                style={{ width: `${parseRateResult.parseRate}%` }}
+              />
+            </div>
+            <span className="type-tech-label text-[10px] text-[#7E778B] block">
+              {parseRateResult.extractedCount}/{parseRateResult.totalFields} fields extracted
+            </span>
           </div>
-          <span className="type-tech-label px-2.5 py-1 rounded-full bg-[#F7F5F2] border border-[#D9CEE6] text-[#5F4A8B] text-[10px]">
-            {metrics.applied} Applied
-          </span>
         </div>
 
         <div className="grid grid-cols-3 gap-1.5 text-center">
@@ -573,53 +638,35 @@ export function ResumeAnalysisWorkspace({ analysisId }: { analysisId: string }) 
         </div>
       </div>
 
-      {/* 10 Organized Audit Categories */}
-      <div className="space-y-2">
-        {categories.map((cat) => {
-          const isExpanded = expandedCategoryId === cat.id;
-          const sevBadge =
-            cat.severity === "critical"
+      {/* 4 Collapsible Categories: Content, Sections, ATS Essentials, Tailoring */}
+      <div className="space-y-2.5">
+        {fourCategories.map((group) => {
+          const isExpanded = expandedCategoryId === group.id || group.checks.some((c) => c.id === expandedCategoryId);
+          const groupBadge =
+            group.issueCount > 0
               ? "bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]"
-              : cat.severity === "warning"
-              ? "bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]"
-              : "bg-[#F7F5F2] text-[#5F4A8B] border-[#D9CEE6]";
+              : "bg-[#ECFDF5] text-[#174C3C] border-[#A7F3D0]";
 
-          const handleOpenInBuilder = () => {
-    const targetData = liveResumeData || originalResumeData;
-    if (!targetData) {
-      router.push("/resume/builder");
-      return;
-    }
-    const recommendedTpl = recommendTemplateForResume(targetData);
-    useTemplateEngineStore.getState().setResumeData(targetData);
-    useTemplateEngineStore.getState().setTemplateId(recommendedTpl);
-    if (typeof window !== "undefined") {
-      localStorage.setItem("hirevix_analyzed_resume_data", JSON.stringify(targetData));
-      localStorage.setItem("hirevix_active_analysis_id", String(analysisId));
-    }
-    toast.success("Loaded Hirevix Optimized Resume into Resume Builder.");
-    router.push(`/resume/builder?from=analysis&analysisId=${encodeURIComponent(analysisId)}&template=${encodeURIComponent(recommendedTpl)}`);
-  };
-
-  return (
+          return (
             <div
-              key={cat.id}
-              data-testid={`audit-category-${cat.id}`}
+              key={group.id}
+              data-testid={`report-group-${group.id}`}
               className="rounded-xl bg-white border border-[#E6E1EC] overflow-hidden"
             >
               <button
                 type="button"
-                onClick={() => setExpandedCategoryId(isExpanded ? "" : cat.id)}
+                aria-expanded={isExpanded}
+                onClick={() => setExpandedCategoryId(isExpanded ? "" : group.id)}
                 className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left bg-transparent border-none cursor-pointer hover:bg-[#FAF8F5] transition-colors"
               >
                 <div className="min-w-0 flex items-center gap-2">
-                  <span className="type-tech-label text-[10px] text-[#7E778B] shrink-0">{cat.number}</span>
-                  <span className="type-button text-xs font-semibold text-[#28252D] truncate">{cat.title}</span>
+                  <span className="type-button text-xs font-semibold text-[#28252D] truncate">
+                    {group.title}
+                  </span>
                 </div>
-
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <span className={cn("type-tech-label text-[10px] px-1.5 py-0.5 rounded border", sevBadge)}>
-                    {cat.issueCount > 0 ? `${cat.issueCount} issue${cat.issueCount > 1 ? "s" : ""}` : `${cat.score}%`}
+                  <span className={cn("type-tech-label text-[10px] px-1.5 py-0.5 rounded border", groupBadge)}>
+                    {group.issueCount > 0 ? `${group.issueCount} issue${group.issueCount > 1 ? "s" : ""}` : "Pass"}
                   </span>
                   <ChevronDown
                     className={cn("w-3.5 h-3.5 text-[#7E778B] transition-transform", isExpanded && "rotate-180")}
@@ -629,93 +676,90 @@ export function ResumeAnalysisWorkspace({ analysisId }: { analysisId: string }) 
 
               {isExpanded && (
                 <div className="px-3 pb-3 pt-1 space-y-2 border-t border-[#F7F5F2]">
-                  {cat.findings.map((f) => {
-                    const isSelected = selectedFinding?.id === f.id;
-                    const handleOpenInBuilder = () => {
-    const targetData = liveResumeData || originalResumeData;
-    if (!targetData) {
-      router.push("/resume/builder");
-      return;
-    }
-    const recommendedTpl = recommendTemplateForResume(targetData);
-    useTemplateEngineStore.getState().setResumeData(targetData);
-    useTemplateEngineStore.getState().setTemplateId(recommendedTpl);
-    if (typeof window !== "undefined") {
-      localStorage.setItem("hirevix_analyzed_resume_data", JSON.stringify(targetData));
-      localStorage.setItem("hirevix_active_analysis_id", String(analysisId));
-    }
-    toast.success("Loaded Hirevix Optimized Resume into Resume Builder.");
-    router.push(`/resume/builder?from=analysis&analysisId=${encodeURIComponent(analysisId)}&template=${encodeURIComponent(recommendedTpl)}`);
-  };
-
-  return (
-                      <div
-                        key={f.id}
-                        onClick={() => {
-                          setSelectedFindingId(f.id);
-                          setRightPanelOpen(true);
-                          onAfterSelect?.();
-                        }}
-                        role="button"
-                        tabIndex={0}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            setSelectedFindingId(f.id);
-                            setRightPanelOpen(true);
-                            onAfterSelect?.();
-                          }
-                        }}
-                        className={cn(
-                          "p-2.5 rounded-lg border text-left cursor-pointer transition-colors space-y-1.5",
-                          isSelected
-                            ? "bg-[#F7F5F2] border-[#5F4A8B]"
-                            : "bg-[#F9FBFA] border-[#E4ECE8] hover:border-[#5F4A8B]/40"
-                        )}
-                      >
-                        <div className="flex items-start justify-between gap-2">
-                          <span className="type-body text-xs font-medium text-[#28252D] leading-snug">
-                            {f.title}
-                          </span>
-                          {f.status === "applied" ? (
-                            <span className="type-tech-label text-[9.5px] px-1.5 py-0.5 rounded bg-[#5F4A8B] text-white shrink-0">
-                              Applied
-                            </span>
-                          ) : f.status === "rejected" ? (
-                            <span className="type-tech-label text-[9.5px] px-1.5 py-0.5 rounded bg-[#E2E8F0] text-[#475569] shrink-0">
-                              Dismissed
-                            </span>
-                          ) : f.severity === "critical" ? (
-                            <AlertCircle className="w-3.5 h-3.5 text-[#B91C1C] shrink-0 mt-0.5" />
-                          ) : f.severity === "warning" ? (
-                            <AlertTriangle className="w-3.5 h-3.5 text-[#D97706] shrink-0 mt-0.5" />
-                          ) : (
-                            <Lightbulb className="w-3.5 h-3.5 text-[#5F4A8B] shrink-0 mt-0.5" />
-                          )}
-                        </div>
-
-                        {f.status === "open" && f.targetPatch && (
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleApplyFix(f);
-                            }}
-                            className="type-button text-[10.5px] px-2 py-1 rounded bg-[#5F4A8B] text-white hover:bg-[#392A59] border-none cursor-pointer"
-                          >
-                            Apply Fix
-                          </button>
-                        )}
+                  {group.checks.map((check) => (
+                    <div key={check.id} className="space-y-1.5">
+                      <div className="flex items-center justify-between text-[11px] px-1">
+                        <span className="font-semibold text-[#575163]">{check.title}</span>
+                        <span className="type-tech-label text-[10px] text-[#7E778B]">
+                          {check.issueCount > 0 ? `${check.issueCount} issue${check.issueCount > 1 ? "s" : ""}` : `${check.score}%`}
+                        </span>
                       </div>
-                    );
-                  })}
+                      {check.findings.map((f) => {
+                        const isSelected = selectedFinding?.id === f.id;
+                        return (
+                          <div
+                            key={f.id}
+                            onClick={() => {
+                              setSelectedFindingId(f.id);
+                              setRightPanelOpen(true);
+                              onAfterSelect?.();
+                            }}
+                            role="button"
+                            tabIndex={0}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                setSelectedFindingId(f.id);
+                                setRightPanelOpen(true);
+                                onAfterSelect?.();
+                              }
+                            }}
+                            className={cn(
+                              "p-2.5 rounded-lg border text-left cursor-pointer transition-colors space-y-1.5",
+                              isSelected
+                                ? "bg-[#F7F5F2] border-[#5F4A8B]"
+                                : "bg-[#F9FBFA] border-[#E4ECE8] hover:border-[#5F4A8B]/40"
+                            )}
+                          >
+                            <div className="flex items-start justify-between gap-2">
+                              <span className="type-body text-xs font-medium text-[#28252D] leading-snug">
+                                {f.title}
+                              </span>
+                              {f.status === "applied" ? (
+                                <span className="type-tech-label text-[9.5px] px-1.5 py-0.5 rounded bg-[#5F4A8B] text-white shrink-0">
+                                  Applied
+                                </span>
+                              ) : f.status === "rejected" ? (
+                                <span className="type-tech-label text-[9.5px] px-1.5 py-0.5 rounded bg-[#E2E8F0] text-[#475569] shrink-0">
+                                  Dismissed
+                                </span>
+                              ) : f.severity === "critical" ? (
+                                <AlertCircle className="w-3.5 h-3.5 text-[#B91C1C] shrink-0 mt-0.5" />
+                              ) : f.severity === "warning" ? (
+                                <AlertTriangle className="w-3.5 h-3.5 text-[#D97706] shrink-0 mt-0.5" />
+                              ) : (
+                                <Lightbulb className="w-3.5 h-3.5 text-[#5F4A8B] shrink-0 mt-0.5" />
+                              )}
+                            </div>
 
-                  {cat.positiveChecks.map((pos, idx) => (
-                    <div key={idx} className="flex items-start gap-1.5 text-[11px] text-[#575163] px-1 py-0.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#5F4A8B] shrink-0 mt-0.5" />
-                      <span>{pos}</span>
+                            {f.status === "open" && f.targetPatch && (
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleApplyFix(f);
+                                }}
+                                className="type-button text-[10.5px] px-2 py-1 rounded bg-[#5F4A8B] text-white hover:bg-[#392A59] border-none cursor-pointer"
+                              >
+                                Apply Fix
+                              </button>
+                            )}
+                          </div>
+                        );
+                      })}
+                      {check.positiveChecks.map((pos, idx) => (
+                        <div key={idx} className="flex items-start gap-1.5 text-[11px] text-[#575163] px-1 py-0.5">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#174C3C] shrink-0 mt-0.5" />
+                          <span>{pos}</span>
+                        </div>
+                      ))}
                     </div>
                   ))}
+                  {group.checks.length === 0 && (
+                    <div className="px-2 py-1.5 text-[11px] text-[#7E778B]">
+                      All checks in {group.title} are passing.
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -850,6 +894,28 @@ export function ResumeAnalysisWorkspace({ analysisId }: { analysisId: string }) 
             Status: {selectedFinding.status === "applied" ? "Approved & Applied" : "Dismissed"}
           </div>
         )}
+
+        {/* Grounded FAQ for the selected check category */}
+        {activeGroupFaq.length > 0 && (
+          <div className="pt-3 border-t border-[#E6E1EC] space-y-2">
+            <span className="type-tech-label text-[10px] uppercase text-[#7E778B] block">
+              FAQ
+            </span>
+            {activeGroupFaq.map((faq, idx) => (
+              <details
+                key={idx}
+                className="rounded-xl border border-[#E6E1EC] bg-[#FAF8F5] px-3 py-2 text-xs"
+              >
+                <summary className="font-semibold text-[#28252D] cursor-pointer">
+                  {faq.q}
+                </summary>
+                <p className="text-[#575163] leading-relaxed mt-1.5 mb-0">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        )}
       </div>
     );
   };
@@ -962,6 +1028,15 @@ export function ResumeAnalysisWorkspace({ analysisId }: { analysisId: string }) 
             <span>Re-analyze</span>
           </button>
 
+          <Link
+            href="/resume/analyze"
+            data-testid="workspace-new-upload-btn"
+            className="hidden sm:inline-flex h-8 px-3 rounded-lg border border-[#E6E1EC] bg-white hover:bg-[#F4F7F6] text-[#28252D] text-xs font-semibold items-center gap-1.5 no-underline"
+          >
+            <RotateCcw className="w-3.5 h-3.5 text-[#5F4A8B]" />
+            <span>New Upload</span>
+          </Link>
+
           <button
             type="button"
             data-testid="workspace-view-in-builder-btn"
@@ -969,7 +1044,7 @@ export function ResumeAnalysisWorkspace({ analysisId }: { analysisId: string }) 
             className="hidden sm:inline-flex h-8 px-3 rounded-lg bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-semibold items-center gap-1.5 border-none cursor-pointer"
           >
             <FileEdit className="w-3.5 h-3.5" />
-            <span>View in Resume Builder</span>
+            <span>Edit &amp; Fix Resume</span>
           </button>
 
           <button
@@ -1030,6 +1105,7 @@ export function ResumeAnalysisWorkspace({ analysisId }: { analysisId: string }) 
             <div className="flex items-center gap-2">
               <button
                 type="button"
+                data-testid="toggle-original-vs-ats"
                 onClick={() => setCompareOriginal((v) => !v)}
                 className={cn(
                   "type-button h-7 px-2.5 rounded border text-[11px] font-semibold cursor-pointer",
@@ -1038,7 +1114,7 @@ export function ResumeAnalysisWorkspace({ analysisId }: { analysisId: string }) 
                     : "bg-white text-[#575163] border-[#E6E1EC]"
                 )}
               >
-                {compareOriginal ? "Viewing Original" : "Compare Original"}
+                {compareOriginal ? "Original" : "ATS-friendly"}
               </button>
 
               <div className="inline-flex items-center gap-1 text-xs text-[#575163]">

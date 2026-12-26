@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
 import { Checkbox } from "@/src/components/ui/Checkbox";
+import { ProfileMergeReviewModal } from "@/src/components/profile/ProfileMergeReviewModal";
 import {
   masterProfileClient,
   type MasterProfileBundle,
@@ -198,6 +199,11 @@ export function UserProfileWorkspace() {
 
   // Uploaded Resume parsing inside Profile Settings
   const [uploadingResume, setUploadingResume] = useState(false);
+  const [uploadConsent, setUploadConsent] = useState(true);
+  const [mergeModalOpen, setMergeModalOpen] = useState(false);
+  const [pendingMergeData, setPendingMergeData] = useState<Record<string, any> | null>(null);
+  const [deletingAllData, setDeletingAllData] = useState(false);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   // Sync query param switches
   useEffect(() => {
@@ -392,21 +398,54 @@ export function UserProfileWorkspace() {
   const handleResumeUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (!uploadConsent) {
+      showToast("error", "Please confirm upload consent before parsing your resume.");
+      return;
+    }
     setUploadingResume(true);
     try {
-      const parsed = await masterProfileClient.parseOnboardingResume(file);
+      const parsed = await masterProfileClient.parseOnboardingResume(file, undefined, uploadConsent);
       await masterProfileClient.updatePreferences({
         uploaded_resume_id: parsed.uploaded_resume_id,
       });
+      setPendingMergeData({
+        full_name: parsed.preview.full_name,
+        email: parsed.preview.email,
+        phone: parsed.preview.phone,
+        professional_summary: parsed.preview.summary_snippet,
+        skills: parsed.preview.skills,
+      });
+      setMergeModalOpen(true);
       await loadMasterProfile();
       showToast(
         "success",
-        `Uploaded "${parsed.filename}" separately and extracted ${parsed.preview.skills.length} skill candidates.`
+        `Uploaded "${parsed.filename}". Review extracted fields before merging into your Career Profile.`
       );
     } catch (err: any) {
       showToast("error", err?.message || "Failed to upload resume.");
     } finally {
       setUploadingResume(false);
+    }
+  };
+
+  const handleDeleteAllData = async () => {
+    setDeletingAllData(true);
+    try {
+      const res = await masterProfileClient.deleteAllData();
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("hirevix_analyzed_resume_data");
+        localStorage.removeItem("hirevix_active_analysis_id");
+      }
+      setShowDeleteConfirm(false);
+      await loadMasterProfile();
+      showToast(
+        "success",
+        `Deleted your profile data, ${res.deleted_resumes} resume record(s), and ${res.deleted_files} uploaded file(s).`
+      );
+    } catch (err: any) {
+      showToast("error", err?.message || "Failed to delete profile data.");
+    } finally {
+      setDeletingAllData(false);
     }
   };
 
@@ -1560,33 +1599,71 @@ export function UserProfileWorkspace() {
               <p className="type-body text-sm text-[#575163]">
                 Uploaded resumes are stored independently from resumes generated inside Resume Builder so your documents are never silently overwritten.
               </p>
-              <div className="rounded-xl border border-dashed border-[#D9CEE6] bg-[#FAF8F5] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <div className="type-section-heading text-sm text-[#28252D]">
-                    Linked Uploaded Resume ID:{" "}
-                    <span className="type-tech-label text-[#5F4A8B]">
-                      {bundle?.preferences.uploaded_resume_id || "None"}
-                    </span>
+              <div className="rounded-xl border border-dashed border-[#D9CEE6] bg-[#FAF8F5] p-5 sm:p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <div className="type-section-heading text-sm text-[#28252D]">
+                      Linked Uploaded Resume ID:{" "}
+                      <span className="type-tech-label text-[#5F4A8B]">
+                        {bundle?.preferences.uploaded_resume_id || "None"}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#716A6D] mt-1">
+                      Upload PDF or DOCX (max 15MB). Parsed fields open in a review dialog so nothing is overwritten silently.
+                    </p>
                   </div>
-                  <p className="text-xs text-[#716A6D] mt-1">
-                    Upload PDF or DOCX (max 15MB) to store and extract preview skills.
-                  </p>
+                  <label
+                    className={`type-button h-9 px-4 rounded-xl text-white text-xs inline-flex items-center gap-2 transition-colors ${
+                      uploadConsent
+                        ? "cursor-pointer bg-[#5F4A8B] hover:bg-[#49376F]"
+                        : "cursor-not-allowed bg-[#9B8FB3]"
+                    }`}
+                  >
+                    {uploadingResume ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Upload className="w-3.5 h-3.5" />
+                    )}
+                    <span>{uploadingResume ? "Uploading…" : "Upload / Replace Resume"}</span>
+                    <input
+                      type="file"
+                      accept=".pdf,.docx,.doc,.txt"
+                      disabled={!uploadConsent}
+                      onChange={handleResumeUpload}
+                      className="hidden"
+                    />
+                  </label>
                 </div>
-                <label className="type-button cursor-pointer h-9 px-4 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs inline-flex items-center gap-2 transition-colors">
-                  {uploadingResume ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  ) : (
-                    <Upload className="w-3.5 h-3.5" />
-                  )}
-                  <span>{uploadingResume ? "Uploading…" : "Upload / Replace Resume"}</span>
-                  <input
-                    type="file"
-                    accept=".pdf,.docx,.doc,.txt"
-                    onChange={handleResumeUpload}
-                    className="hidden"
-                  />
-                </label>
+                <Checkbox
+                  checked={uploadConsent}
+                  onChange={(e) => setUploadConsent(e.target.checked)}
+                  label="I consent to Hirevix storing and parsing this resume privately for my Career Profile."
+                />
               </div>
+
+              {bundle?.field_metadata && Object.keys(bundle.field_metadata).length > 0 && (
+                <div className="rounded-xl border border-[#E6E1EC] bg-white p-4 space-y-2">
+                  <h3 className="type-section-heading text-xs uppercase tracking-wide text-[#575163]">
+                    Field Provenance &amp; Last Updated
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                    {Object.entries(bundle.field_metadata).map(([fieldKey, meta]) => (
+                      <div
+                        key={fieldKey}
+                        className="rounded-lg border border-[#E6E1EC] bg-[#FAF8F5]/60 px-3 py-2 text-xs flex items-center justify-between gap-2"
+                      >
+                        <span className="font-medium text-[#28252D] capitalize">
+                          {fieldKey.replace(/_/g, " ")}
+                        </span>
+                        <span className="type-tech-label text-[11px] text-[#5F4A8B]">
+                          {meta.source}
+                          {meta.updated_at ? ` · ${new Date(meta.updated_at).toLocaleDateString()}` : ""}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
@@ -1644,10 +1721,72 @@ export function UserProfileWorkspace() {
                   Save Privacy Preferences
                 </button>
               </div>
+
+              <div className="mt-4 rounded-xl border border-red-200 bg-red-50/70 p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 className="type-section-heading text-sm text-red-900">
+                      Delete My Career Profile &amp; Uploaded Files
+                    </h3>
+                    <p className="text-xs text-red-700 mt-0.5">
+                      Permanently deletes your Master Profile, Career Profile snapshot, parsed resume records, and stored files.
+                    </p>
+                  </div>
+                  {!showDeleteConfirm ? (
+                    <button
+                      type="button"
+                      data-testid="profile-delete-all-btn"
+                      onClick={() => setShowDeleteConfirm(true)}
+                      className="type-button h-9 px-4 rounded-xl border border-red-300 bg-white hover:bg-red-100 text-xs text-red-700 inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" /> Delete All My Data
+                    </button>
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        data-testid="profile-delete-all-confirm"
+                        disabled={deletingAllData}
+                        onClick={handleDeleteAllData}
+                        className="type-button h-9 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                      >
+                        {deletingAllData ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
+                        <span>Confirm Permanent Delete</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setShowDeleteConfirm(false)}
+                        className="type-button h-9 px-3 rounded-xl border border-[#E6E1EC] bg-white text-xs text-[#28252D] cursor-pointer"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
           )}
         </main>
       </div>
+
+      {pendingMergeData && (
+        <ProfileMergeReviewModal
+          open={mergeModalOpen}
+          source="upload"
+          incomingData={pendingMergeData}
+          title="Review Uploaded Resume Fields"
+          onClose={() => setMergeModalOpen(false)}
+          onApplied={(updatedBundle, appliedFields) => {
+            populateForms(updatedBundle);
+            showToast(
+              "success",
+              appliedFields.length
+                ? `Updated ${appliedFields.length} section(s) in your Career Profile.`
+                : "No changes applied — existing profile values preserved."
+            );
+          }}
+        />
+      )}
     </div>
   );
 }

@@ -19,6 +19,8 @@ export function GlobalScrollReveal() {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
+    if (pathname.startsWith("/resume/builder")) return;
+
     const prefersReduced =
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     if (prefersReduced) return;
@@ -42,6 +44,9 @@ export function GlobalScrollReveal() {
         (el) =>
           !animated.has(el) &&
           !el.closest('[data-resume-paper="true"]') &&
+          !el.closest('[data-no-animate="true"]') &&
+          !el.closest('.hirevix-paper-preserve') &&
+          !el.closest('[data-testid="templates-panel-scroll"]') &&
           !el.closest("header") &&
           !el.closest("nav") &&
           !el.closest("footer") &&

@@ -1,1028 +1,1160 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  X,
-  Check,
-  Plus,
-  Minus,
-  ChevronDown,
-  RotateCcw,
-  Crown,
-  AlignLeft,
+  AlertTriangle,
   AlignCenter,
-  Lock,
+  AlignLeft,
   AlignRight,
+  Check,
+  ChevronDown,
+  Crown,
+  Eraser,
+  Lock,
+  PenTool,
+  Redo2,
+  RotateCcw,
+  Search,
+  Trash2,
+  Type,
+  Undo2,
+  Upload,
+  X,
 } from "lucide-react";
 import { useTemplateEngineStore } from "@/src/modules/templates/store/useTemplateEngineStore";
 import {
-  FontSizeScale,
+  BackgroundPatternId,
   ColumnLayoutVariant,
-  ColumnRatioVariant,
-  HeadingCaseVariant,
-  DividerStyleVariant,
-  SkillsStyleVariant,
-  LanguageStyleVariant,
-  HeaderAlignVariant,
+  DesignFontSizeStep,
+  SignaturePosition,
+  TemplateFont,
 } from "@/src/modules/templates/types/template-types";
-import { DESIGN_PRESETS, ensureFontsLoaded } from "@/src/modules/templates/registry/font-library";
-import { findResumeTemplateById, getTemplateAtsBadgeMeta } from "@/src/modules/templates/registry/template-registry";
-import { BackgroundLibraryPicker } from "./BackgroundLibraryPicker";
-import { FontLibraryControl } from "./FontLibraryControl";
 import {
-  useStudioEntitlement,
+  ensureFontsLoaded,
+  FONT_LIBRARY,
+  getFontMeta,
+} from "@/src/modules/templates/registry/font-library";
+import { BACKGROUND_LIBRARY } from "@/src/modules/templates/registry/background-library";
+import { BackgroundThumbnail } from "@/src/modules/templates/components/BackgroundSvgLayer";
+import {
   computeEffectiveShowWatermark,
+  useStudioEntitlement,
 } from "../hooks/useStudioEntitlement";
 import QRPaymentModal from "@/src/components/payment/QRPaymentModal";
 import { HirevixStudioWatermarkWordmark } from "./HirevixStudioWatermarkWordmark";
+import {
+  DESIGN_COLOR_SWATCHES,
+  FONT_SIZE_STEPS,
+  getContrastRatio,
+  isLowContrastAccent,
+  LINE_HEIGHT_MAX,
+  LINE_HEIGHT_MIN,
+  MARGIN_MAX_LEVEL,
+  MARGIN_MIN_LEVEL,
+  marginLevelToMm,
+  normalizeHexColor,
+  SPACING_MAX_LEVEL,
+  SPACING_MIN_LEVEL,
+} from "../utils/designSettingsHelpers";
 
-interface DesignPanelProps {
+export interface DesignPanelProps {
   onClose?: () => void;
   embedded?: boolean;
+  canUndo?: boolean;
+  canRedo?: boolean;
+  onUndo?: () => void;
+  onRedo?: () => void;
+  onBeforeHistoryChange?: () => void;
 }
 
-const ENHANCV_COLORS = [
-  { id: "forest", color: "#5F4A8B", ring: "#C7DCD2", label: "Hirevix Forest" },
-  { id: "violet", color: "#6D28D9", ring: "#DDD6FE", label: "Royal Violet" },
-  { id: "emerald", color: "#059669", ring: "#A7F3D0", label: "Emerald Green" },
-  { id: "crimson", color: "#E11D48", ring: "#FECDD3", label: "Crimson Rose" },
-  { id: "obsidian", color: "#28252D", ring: "#CBD5E1", label: "Obsidian Slate" },
-  { id: "cerulean", color: "#0284C7", ring: "#BAE6FD", label: "Ocean Cerulean" },
-  { id: "tangerine", color: "#EA580C", ring: "#FED7AA", label: "Sunset Amber" },
-  { id: "magenta", color: "#C026D3", ring: "#F5D0FE", label: "Orchid Magenta" },
-  { id: "teal", color: "#0D9488", ring: "#99F6E4", label: "Deep Teal" },
-  { id: "gold", color: "#D97706", ring: "#FDE68A", label: "Warm Gold" },
+const FEATURED_FONT_IDS: readonly TemplateFont[] = [
+  "Rubik",
+  "Inter",
+  "Lato",
+  "Source Sans 3",
+  "Merriweather",
+  "EB Garamond",
 ];
 
-interface TickSliderProps {
-  value: number;
-  min: number;
-  max: number;
-  onChange: (next: number) => void;
-  leftAdornment?: React.ReactNode;
-  rightAdornment?: React.ReactNode;
-  leftLabel?: string;
-  rightLabel?: string;
+const COLUMN_LAYOUT_OPTIONS: readonly {
+  id: ColumnLayoutVariant;
+  label: string;
+  atsRisk: boolean;
+}[] = [
+  { id: "single", label: "Single", atsRisk: false },
+  { id: "two-col-left", label: "Left Sidebar", atsRisk: true },
+  { id: "two-col-balanced", label: "Balanced 2-Col", atsRisk: true },
+  { id: "two-col-right", label: "Right Sidebar", atsRisk: true },
+] as const;
+
+const CURATED_SVG_BACKGROUND_IDS: readonly BackgroundPatternId[] = [
+  "plain",
+  "soft-ivory",
+  "off-white",
+  "light-grey",
+  "cool-grey",
+  "warm-beige",
+  "sandstone",
+  "minimal-header",
+  "academic-classic",
+  "executive-navy",
+  "slate-blue",
+  "minimal-grid",
+  "subtle-geometric",
+  "elegant-editorial",
+  "modern-corporate",
+  "technical-minimal",
+  "ivory-ledger",
+];
+
+interface CollapsibleSectionProps {
+  id: string;
+  title: string;
+  defaultOpen?: boolean;
+  badge?: string;
+  children: React.ReactNode;
 }
 
-function TickSlider({
-  value,
-  min,
-  max,
-  onChange,
-  leftAdornment,
-  rightAdornment,
-  leftLabel,
-  rightLabel,
-}: TickSliderProps) {
-  const steps = max - min;
-  const pct = steps > 0 ? ((value - min) / steps) * 100 : 0;
+function CollapsibleSection({
+  id,
+  title,
+  defaultOpen = true,
+  badge,
+  children,
+}: CollapsibleSectionProps) {
+  const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <div>
-      <div className="flex items-center gap-2.5">
-        <button
-          type="button"
-          disabled={value <= min}
-          onClick={() => onChange(Math.max(min, value - 1))}
-          className="w-8 h-8 sm:w-6 sm:h-6 rounded-lg bg-[#F7FAF9] hover:bg-[#F7F5F2] border border-[#E6E1EC] text-[#575163] hover:text-[#28252D] disabled:opacity-35 cursor-pointer inline-flex items-center justify-center shrink-0 transition-colors"
-          aria-label="Decrease"
-        >
-          <Minus className="w-3 h-3" />
-          {leftAdornment}
-        </button>
-
-        <div className="relative flex-1 h-6 flex items-center">
-          {/* Sleek Mist Track + Forest Filled Progress */}
-          <div className="w-full h-2 bg-[#F7F5F2] border border-[#E6E1EC]/70 rounded-full relative overflow-hidden">
-            <div
-              style={{ width: `${pct}%` }}
-              className="h-full bg-[#5F4A8B] rounded-full transition-all duration-150"
-            />
-          </div>
-
-          {/* Crisp Tactile Knob */}
-          <div
-            style={{ left: `${pct}%` }}
-            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-[#FFFFFF] border-2 border-[#5F4A8B] shadow-sm pointer-events-none transition-all duration-100"
-          />
-
-          {/* Native Interactive Input Overlay */}
-          <input
-            type="range"
-            min={min}
-            max={max}
-            step={1}
-            value={value}
-            onChange={(e) => onChange(Number(e.target.value))}
-            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer m-0"
-          />
+    <section
+      data-testid={`design-section-${id}`}
+      className="border-b border-[#E5E7EB] last:border-b-0"
+    >
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={`design-section-body-${id}`}
+        onClick={() => setOpen((prev) => !prev)}
+        className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left bg-white hover:bg-[#F9FAFB] transition-colors cursor-pointer border-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#102844]"
+      >
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="text-[12px] font-semibold tracking-tight text-[#102844]">
+            {title}
+          </span>
+          {badge && (
+            <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#F3F4F6] text-[#4B5563]">
+              {badge}
+            </span>
+          )}
         </div>
-
-        <button
-          type="button"
-          disabled={value >= max}
-          onClick={() => onChange(Math.min(max, value + 1))}
-          className="w-8 h-8 sm:w-6 sm:h-6 rounded-lg bg-[#F7FAF9] hover:bg-[#F7F5F2] border border-[#E6E1EC] text-[#28252D] hover:text-[#5F4A8B] disabled:opacity-35 cursor-pointer inline-flex items-center justify-center shrink-0 transition-colors"
-          aria-label="Increase"
-        >
-          <Plus className="w-3 h-3" />
-          {rightAdornment}
-        </button>
-      </div>
-
-      {(leftLabel || rightLabel) && (
-        <div className="flex justify-between text-[10px] font-medium text-[#7E778B] mt-1 px-8">
-          <span>{leftLabel}</span>
-          <span>{rightLabel}</span>
+        <ChevronDown
+          className={`w-4 h-4 text-[#6B7280] shrink-0 transition-transform duration-150 ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+      {open && (
+        <div id={`design-section-body-${id}`} className="px-4 pb-4 pt-1 space-y-4">
+          {children}
         </div>
       )}
-    </div>
+    </section>
   );
 }
 
-export function DesignPanel({ onClose, embedded = false }: DesignPanelProps) {
+function ColumnThumbnailSvg({ id, active }: { id: ColumnLayoutVariant; active: boolean }) {
+  const accent = active ? "#102844" : "#9CA3AF";
+  const muted = active ? "#CBD5E1" : "#E5E7EB";
+  return (
+    <svg viewBox="0 0 48 36" className="w-11 h-8 shrink-0" aria-hidden="true">
+      <rect x="1" y="1" width="46" height="34" rx="3" fill="#FFFFFF" stroke={muted} strokeWidth="1.5" />
+      {id === "single" && (
+        <>
+          <rect x="6" y="6" width="36" height="4" rx="1" fill={accent} />
+          <rect x="6" y="13" width="36" height="3" rx="1" fill={muted} />
+          <rect x="6" y="19" width="30" height="3" rx="1" fill={muted} />
+          <rect x="6" y="25" width="34" height="3" rx="1" fill={muted} />
+        </>
+      )}
+      {id === "two-col-left" && (
+        <>
+          <rect x="5" y="5" width="13" height="26" rx="1.5" fill={accent} fillOpacity="0.16" />
+          <rect x="7" y="8" width="9" height="3" rx="1" fill={accent} />
+          <rect x="7" y="14" width="9" height="2.5" rx="1" fill={muted} />
+          <rect x="21" y="6" width="21" height="4" rx="1" fill={accent} />
+          <rect x="21" y="13" width="21" height="3" rx="1" fill={muted} />
+          <rect x="21" y="19" width="18" height="3" rx="1" fill={muted} />
+          <rect x="21" y="25" width="20" height="3" rx="1" fill={muted} />
+        </>
+      )}
+      {id === "two-col-right" && (
+        <>
+          <rect x="6" y="6" width="21" height="4" rx="1" fill={accent} />
+          <rect x="6" y="13" width="21" height="3" rx="1" fill={muted} />
+          <rect x="6" y="19" width="18" height="3" rx="1" fill={muted} />
+          <rect x="6" y="25" width="20" height="3" rx="1" fill={muted} />
+          <rect x="30" y="5" width="13" height="26" rx="1.5" fill={accent} fillOpacity="0.16" />
+          <rect x="32" y="8" width="9" height="3" rx="1" fill={accent} />
+          <rect x="32" y="14" width="9" height="2.5" rx="1" fill={muted} />
+        </>
+      )}
+      {id === "two-col-balanced" && (
+        <>
+          <rect x="5" y="5" width="38" height="7" rx="1.5" fill={accent} />
+          <rect x="5" y="15" width="18" height="15" rx="1.5" fill={muted} fillOpacity="0.65" />
+          <rect x="25" y="15" width="18" height="15" rx="1.5" fill={muted} />
+        </>
+      )}
+    </svg>
+  );
+}
+
+export function DesignPanel({
+  onClose,
+  embedded = false,
+  canUndo = false,
+  canRedo = false,
+  onUndo,
+  onRedo,
+  onBeforeHistoryChange,
+}: DesignPanelProps) {
   const {
     marginLevel,
     setMarginLevel,
     spacingLevel,
     setSpacingLevel,
-    themeId,
-    setThemeId,
-    customColor,
-    setCustomColor,
     font,
     setFont,
-    fontSize,
-    setFontSize,
-    lineHeightLevel,
-    setLineHeightLevel,
+    fontSizeStep,
+    setFontSizeStep,
+    bodyFontSizePt,
+    lineHeightValue,
+    setLineHeightValue,
     columnLayout,
     setColumnLayout,
-    columnRatio,
-    setColumnRatio,
-    headingCase,
-    setHeadingCase,
-    dividerStyle,
-    setDividerStyle,
-    skillsStyle,
-    setSkillsStyle,
-    languageStyle,
-    setLanguageStyle,
-    headerAlignment,
-    setHeaderAlignment,
+    customColor,
+    setCustomColor,
     backgroundPattern,
     setBackgroundPattern,
+    atsSafeMode,
+    setAtsSafeMode,
     showWatermark,
     setShowWatermark,
     signatureUrl,
     setSignatureUrl,
+    signatureType,
     setSignatureType,
+    signatureWidthPx,
+    setSignatureWidthPx,
+    signaturePosition,
+    setSignaturePosition,
     resetDesignSettings,
-    resumeData,
-    letterSpacing,
-    setLetterSpacing,
-    paragraphSpacing,
-    setParagraphSpacing,
-    designPresetId,
-    applyDesignPreset,
-    templateId,
   } = useTemplateEngineStore();
 
-  const currentTplMeta = findResumeTemplateById(templateId);
-  const supportedLayouts = currentTplMeta?.supportedColumnLayouts || [
-    "single",
-    "two-col-left",
-    "two-col-balanced",
-    "two-col-right",
-  ];
-  const currentAtsMeta = currentTplMeta ? getTemplateAtsBadgeMeta(currentTplMeta) : null;
-  const { isPro, isLoading: isEntitlementLoading, refreshEntitlement } = useStudioEntitlement();
+  const { isPro, refreshEntitlement } = useStudioEntitlement();
   const effectiveShowWatermark = computeEffectiveShowWatermark(isPro, showWatermark);
-  const [showWatermarkUpgradeModal, setShowWatermarkUpgradeModal] = useState(false);
 
-  const [showAllDesignPresets, setShowAllDesignPresets] = useState(false);
-  const [showMoreOptions, setShowMoreOptions] = useState(false);
-  const [openGroups, setOpenGroups] = useState<{
-    presets: boolean;
-    colors: boolean;
-    typography: boolean;
-    layout: boolean;
-    extras: boolean;
-  }>({
-    presets: true,
-    colors: true,
-    typography: true,
-    layout: true,
-    extras: false,
-  });
+  const [isUpgradeModalOpen, setIsUpgradeModalOpen] = useState(false);
 
-  const toggleGroup = (key: keyof typeof openGroups) =>
-    setOpenGroups((prev) => ({ ...prev, [key]: !prev[key] }));
+  // Slider drag checkpoint guard (1 slider drag = 1 undo step)
+  const sliderDraggingRef = useRef(false);
+  const beginSliderDrag = useCallback(() => {
+    if (!sliderDraggingRef.current) {
+      sliderDraggingRef.current = true;
+      onBeforeHistoryChange?.();
+    }
+  }, [onBeforeHistoryChange]);
+  const endSliderDrag = useCallback(() => {
+    sliderDraggingRef.current = false;
+  }, []);
 
-  const fontSizes: FontSizeScale[] = ["small", "medium", "standard", "large"];
-  const currentFontSizeIndex = Math.max(0, fontSizes.indexOf(fontSize));
-
-  const currentColor = customColor || "#2563EB";
-  const fontSizeLabel =
-    fontSize === "small"
-      ? "EXTRA SMALL"
-      : fontSize === "medium"
-      ? "SMALL"
-      : fontSize === "standard"
-      ? "MEDIUM"
-      : "LARGE";
-
-  const activeColorMeta = ENHANCV_COLORS.find(
-    (c) => c.color.toLowerCase() === currentColor.toLowerCase() || c.id === themeId
+  // Color + HEX state
+  const activeHex = useMemo(
+    () => normalizeHexColor(customColor || "#102844") || "#102844",
+    [customColor]
   );
+  const [hexInput, setHexInput] = useState(activeHex);
+  useEffect(() => {
+    setHexInput(activeHex);
+  }, [activeHex]);
 
-  const visibleDesignPresets = showAllDesignPresets ? DESIGN_PRESETS : DESIGN_PRESETS.slice(0, 4);
+  const contrastRatio = useMemo(() => getContrastRatio(activeHex, "#FFFFFF"), [activeHex]);
+  const hasLowContrast = useMemo(() => isLowContrastAccent(activeHex, "#FFFFFF"), [activeHex]);
 
-  const body = (
-    <div
-      data-lenis-prevent="true"
-      className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-[#FAF9FB] text-[#28252D] flex flex-col p-3 sm:p-2.5 space-y-2.5 sm:space-y-2 pb-16 sm:pb-8"
+  // Searchable Font Dropdown
+  const [fontDropdownOpen, setFontDropdownOpen] = useState(false);
+  const [fontQuery, setFontQuery] = useState("");
+  const fontDropdownRef = useRef<HTMLDivElement | null>(null);
+
+  const orderedFonts = useMemo(() => {
+    const featured = FEATURED_FONT_IDS.map((id) => getFontMeta(id));
+    const rest = FONT_LIBRARY.filter((f) => !FEATURED_FONT_IDS.includes(f.id));
+    const all = [...featured, ...rest];
+    const q = fontQuery.trim().toLowerCase();
+    if (!q) return all;
+    return all.filter(
+      (f) =>
+        f.name.toLowerCase().includes(q) ||
+        f.categoryLabel.toLowerCase().includes(q)
+    );
+  }, [fontQuery]);
+
+  useEffect(() => {
+    ensureFontsLoaded([...FEATURED_FONT_IDS, font]);
+  }, [font]);
+
+  useEffect(() => {
+    if (!fontDropdownOpen) return;
+    ensureFontsLoaded(orderedFonts.slice(0, 20).map((f) => f.id));
+    const handleOutside = (e: MouseEvent) => {
+      if (
+        fontDropdownRef.current &&
+        !fontDropdownRef.current.contains(e.target as Node)
+      ) {
+        setFontDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, [fontDropdownOpen, orderedFonts]);
+
+  // Curated "None" + 16 SVG Backgrounds
+  const backgroundOptions = useMemo(() => {
+    const map = new Map(BACKGROUND_LIBRARY.map((b) => [b.id, b]));
+    return CURATED_SVG_BACKGROUND_IDS.map((id) => map.get(id)).filter(
+      (item): item is NonNullable<typeof item> => Boolean(item)
+    );
+  }, []);
+
+  // Signature state
+  const [sigTab, setSigTab] = useState<"draw" | "type" | "upload">(
+    signatureType === "typed"
+      ? "type"
+      : signatureType === "uploaded"
+        ? "upload"
+        : "draw"
+  );
+  const [typedSignature, setTypedSignature] = useState(
+    signatureType === "typed" && signatureUrl ? signatureUrl : ""
+  );
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const isDrawingRef = useRef(false);
+
+  const startDraw = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const rect = canvas.getBoundingClientRect();
+    isDrawingRef.current = true;
+    ctx.strokeStyle = "#102844";
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+  };
+
+  const moveDraw = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!isDrawingRef.current) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const rect = canvas.getBoundingClientRect();
+    ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+    ctx.stroke();
+  };
+
+  const finishDraw = () => {
+    if (!isDrawingRef.current) return;
+    isDrawingRef.current = false;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    onBeforeHistoryChange?.();
+    setSignatureType("drawn");
+    setSignatureUrl(canvas.toDataURL("image/png"));
+  };
+
+  const clearCanvas = () => {
+    const canvas = canvasRef.current;
+    if (canvas) {
+      const ctx = canvas.getContext("2d");
+      ctx?.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    onBeforeHistoryChange?.();
+    setSignatureType("none");
+    setSignatureUrl(undefined);
+  };
+
+  const handleUploadSignature = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        onBeforeHistoryChange?.();
+        setSignatureType("uploaded");
+        setSignatureUrl(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleDeleteSignature = () => {
+    onBeforeHistoryChange?.();
+    setSignatureType("none");
+    setSignatureUrl(undefined);
+    setTypedSignature("");
+  };
+
+  const activeFontMeta = useMemo(() => getFontMeta(font), [font]);
+  const currentMarginMm = marginLevelToMm(marginLevel);
+  const hasAtsLayoutWarning = !atsSafeMode && columnLayout !== "single";
+  const hasAtsBgWarning = !atsSafeMode && backgroundPattern !== "plain";
+
+  return (
+    <aside
+      data-testid="design-font-panel"
+      aria-label="Design and Font settings"
+      className={`flex flex-col h-full min-h-0 overflow-hidden bg-white text-[#111827] font-sans ${
+        embedded ? "w-full" : "w-full md:w-[340px] border-l border-[#E5E7EB]"
+      }`}
     >
-      {/* ── QUICK DESIGN BAR (Live Style Summary + One-Tap Reset) ── */}
-      <div className="rounded-xl border border-[#E6E1EC] bg-white px-2.5 py-2 flex items-center justify-between gap-2 shadow-[0_1px_2px_rgba(24,24,27,0.03)]">
-        <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
-          <span
-            className="w-3.5 h-3.5 rounded-full border border-black/10 shrink-0"
-            style={{ backgroundColor: currentColor }}
-            title={`Accent: ${activeColorMeta?.label || currentColor}`}
-          />
-          <span className="text-[11px] font-semibold text-[#28252D] truncate max-w-[92px]">
-            {font}
-          </span>
-          <span className="px-1.5 py-0.5 rounded bg-[#F7F5F2] border border-[#E6E1EC] text-[9.5px] font-mono text-[#575163]">
-            {fontSizeLabel}
-          </span>
-          <span
-            className={`px-1.5 py-0.5 rounded text-[9.5px] font-semibold ${
-              effectiveShowWatermark
-                ? "bg-[#EEF4F1] text-[#174C3C] border border-[#C7DCD2]"
-                : "bg-[#F3F4F6] text-[#6B7280] border border-[#E5E7EB]"
-            }`}
-          >
-            {effectiveShowWatermark ? "Watermark ON" : "Clean PDF"}
-          </span>
-        </div>
-        <button
-          type="button"
-          onClick={resetDesignSettings}
-          title="Reset design settings to template default"
-          className="h-7 px-2 rounded-lg bg-[#FAF8F5] hover:bg-[#EFEBF5] border border-[#E6E1EC] text-[10.5px] font-semibold text-[#575163] hover:text-[#28252D] inline-flex items-center gap-1 shrink-0 cursor-pointer transition-colors"
-        >
-          <RotateCcw className="w-3 h-3" />
-          <span>Reset</span>
-        </button>
-      </div>
-
-      {/* ── DESIGN PRESETS (15 Complete Themes) ── */}
-      <div className="rounded-xl border border-[#E6E1EC] bg-white p-2 sm:p-2.5 space-y-1.5 sm:space-y-2">
-        <div className="flex items-center justify-between">
+      {/* Sticky Header */}
+      <header className="sticky top-0 z-20 bg-white border-b border-[#E5E7EB] px-4 py-3 flex items-center justify-between gap-2 shrink-0">
+        <h2 className="type-section-heading text-[14px] font-semibold tracking-tight text-[#102844] m-0">
+          Design &amp; Font
+        </h2>
+        <div className="flex items-center gap-1">
           <button
             type="button"
-            onClick={() => toggleGroup("presets")}
-            className="flex items-center gap-1.5 bg-transparent border-none p-0 cursor-pointer text-left"
+            data-testid="design-undo-btn"
+            onClick={onUndo}
+            disabled={!canUndo}
+            title="Undo"
+            aria-label="Undo design change"
+            className="w-7 h-7 rounded-md inline-flex items-center justify-center text-[#374151] hover:bg-[#F3F4F6] disabled:opacity-35 disabled:pointer-events-none bg-transparent border-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102844]"
           >
-            <span className="w-1.5 h-3 rounded-full bg-[#5F4A8B]" />
-            <span className="text-[10.5px] font-semibold uppercase tracking-wider text-[#28252D]">
-              Design Presets ({DESIGN_PRESETS.length})
-            </span>
-            <ChevronDown
-              className={`w-3 h-3 text-[#7E778B] transition-transform ${openGroups.presets ? "rotate-180" : ""}`}
-            />
+            <Undo2 className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            data-testid="design-redo-btn"
+            onClick={onRedo}
+            disabled={!canRedo}
+            title="Redo"
+            aria-label="Redo design change"
+            className="w-7 h-7 rounded-md inline-flex items-center justify-center text-[#374151] hover:bg-[#F3F4F6] disabled:opacity-35 disabled:pointer-events-none bg-transparent border-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102844]"
+          >
+            <Redo2 className="w-3.5 h-3.5" />
           </button>
           <button
             type="button"
             data-testid="design-reset-btn"
-            onClick={resetDesignSettings}
-            className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#7E778B] hover:text-[#28252D] bg-transparent border-none cursor-pointer p-0"
-            title="Reset all style settings"
+            onClick={() => {
+              onBeforeHistoryChange?.();
+              resetDesignSettings();
+            }}
+            title="Reset design"
+            aria-label="Reset all design settings"
+            className="px-2 h-7 rounded-md inline-flex items-center gap-1 text-[11px] font-medium text-[#4B5563] hover:bg-[#F3F4F6] bg-transparent border-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102844]"
           >
-            <RotateCcw className="w-2.5 h-2.5" />
+            <RotateCcw className="w-3 h-3" />
             <span>Reset</span>
           </button>
-        </div>
-
-        {openGroups.presets && (
-          <div className="space-y-1.5">
-            <div className="grid grid-cols-2 gap-1.5">
-              {visibleDesignPresets.map((preset) => {
-                const isSelected = designPresetId === preset.id;
-                return (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    data-testid={`design-preset-${preset.id}`}
-                    onClick={() => {
-                      ensureFontsLoaded([preset.headingFont, preset.bodyFont]);
-                      applyDesignPreset(preset.id);
-                    }}
-                    title={`${preset.name}: ${preset.headingFont} + ${preset.bodyFont}`}
-                    className={`px-2 py-1.5 rounded-lg border text-left transition-colors cursor-pointer flex items-center gap-1.5 ${
-                      isSelected
-                        ? "bg-[#F4F0FA] border-[#5F4A8B]"
-                        : "bg-[#FAF8F5] hover:bg-white border-[#E6E1EC]"
-                    }`}
-                  >
-                    <span
-                      className="w-3.5 h-3.5 rounded-full shrink-0 border border-black/10"
-                      style={{ backgroundColor: preset.accentColor }}
-                    />
-                    <div className="min-w-0">
-                      <div className="text-[10.5px] font-semibold text-[#28252D] truncate leading-tight">
-                        {preset.name}
-                      </div>
-                      <div className="text-[9px] text-[#7E778B] truncate leading-tight">
-                        {preset.headingFont}
-                      </div>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
+          {onClose && (
             <button
               type="button"
-              data-testid="toggle-all-design-presets"
-              onClick={() => setShowAllDesignPresets((p) => !p)}
-              className="w-full py-1 rounded-lg bg-[#FAF8FC] hover:bg-[#F2ECF9] text-[10px] font-semibold text-[#5F4A8B] border border-[#E6E1EC] cursor-pointer transition-colors"
+              data-testid="design-close-btn"
+              onClick={onClose}
+              title="Close panel"
+              aria-label="Close Design and Font panel"
+              className="w-7 h-7 rounded-md inline-flex items-center justify-center text-[#4B5563] hover:bg-[#F3F4F6] bg-transparent border-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102844]"
             >
-              {showAllDesignPresets ? "Show Top 4 Presets" : `Browse All ${DESIGN_PRESETS.length} Design Presets`}
+              <X className="w-4 h-4" />
             </button>
-          </div>
-        )}
-      </div>
-
-      {/* â”€â”€ BLOCK 1: COLORS (Compact Swatches + Custom Hex) â”€â”€ */}
-      <div className="rounded-xl border border-[#E6E1EC] bg-white p-2.5 space-y-2">
-        <div className="flex items-center justify-between">
-          <button
-            type="button"
-            onClick={() => toggleGroup("colors")}
-            className="flex items-center gap-1.5 bg-transparent border-none p-0 cursor-pointer text-left"
-          >
-            <span className="w-1.5 h-3 rounded-full bg-[#4F46E5]" />
-            <span className="text-[10.5px] font-semibold uppercase tracking-wider text-[#28252D]">
-              Accent Palette
-            </span>
-            <ChevronDown
-              className={`w-3 h-3 text-[#7E778B] transition-transform ${openGroups.colors ? "rotate-180" : ""}`}
-            />
-          </button>
-          <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#FAF8F5] border border-[#E6E1EC] text-[#575163]">
-            {activeColorMeta?.label || "Custom"}
-          </span>
+          )}
         </div>
+      </header>
 
-        {openGroups.colors && (
-          <>
-            <div className="grid grid-cols-5 gap-2">
-              {ENHANCV_COLORS.map((preset) => {
-                const isSelected =
-                  currentColor.toLowerCase() === preset.color.toLowerCase() ||
-                  themeId === preset.id;
+      {/* Scrollable Controls Body */}
+      <div
+        data-lenis-prevent="true"
+        onWheel={(e) => e.stopPropagation()}
+        className="flex-1 min-h-0 overflow-y-auto overscroll-contain divide-y divide-[#E5E7EB] pb-10"
+      >
+        {/* 1. Layout & Spacing */}
+        <CollapsibleSection id="layout" title="Layout & Spacing" defaultOpen>
+          {/* Page Margins (1-9 -> 8-24mm) */}
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-[12px]">
+              <label htmlFor="design-margin-slider" className="font-medium text-[#374151]">
+                Page margins
+              </label>
+              <span
+                data-testid="design-margin-value"
+                className="font-mono text-[11px] text-[#102844] font-semibold"
+              >
+                {currentMarginMm} mm ({marginLevel}/{MARGIN_MAX_LEVEL})
+              </span>
+            </div>
+            <input
+              id="design-margin-slider"
+              data-testid="design-margin-slider"
+              type="range"
+              min={MARGIN_MIN_LEVEL}
+              max={MARGIN_MAX_LEVEL}
+              step={1}
+              value={marginLevel}
+              onPointerDown={beginSliderDrag}
+              onPointerUp={endSliderDrag}
+              onKeyDown={beginSliderDrag}
+              onKeyUp={endSliderDrag}
+              onChange={(e) => setMarginLevel(Number(e.target.value))}
+              className="w-full accent-[#102844] cursor-pointer h-1.5 bg-[#E5E7EB] rounded-lg"
+            />
+          </div>
+
+          {/* Section Spacing (1-7) */}
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-[12px]">
+              <label htmlFor="design-spacing-slider" className="font-medium text-[#374151]">
+                Section spacing
+              </label>
+              <span
+                data-testid="design-spacing-value"
+                className="font-mono text-[11px] text-[#102844] font-semibold"
+              >
+                {spacingLevel} / {SPACING_MAX_LEVEL}
+              </span>
+            </div>
+            <input
+              id="design-spacing-slider"
+              data-testid="design-spacing-slider"
+              type="range"
+              min={SPACING_MIN_LEVEL}
+              max={SPACING_MAX_LEVEL}
+              step={1}
+              value={spacingLevel}
+              onPointerDown={beginSliderDrag}
+              onPointerUp={endSliderDrag}
+              onKeyDown={beginSliderDrag}
+              onKeyUp={endSliderDrag}
+              onChange={(e) => setSpacingLevel(Number(e.target.value))}
+              className="w-full accent-[#102844] cursor-pointer h-1.5 bg-[#E5E7EB] rounded-lg"
+            />
+          </div>
+
+          {/* Column Layout (4 thumbnails) */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[12px] font-medium text-[#374151]">
+                Column layout
+              </span>
+              <span className="text-[10.5px] text-[#6B7280]">Preserves content</span>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {COLUMN_LAYOUT_OPTIONS.map((opt) => {
+                const active = columnLayout === opt.id;
                 return (
                   <button
-                    key={preset.id}
+                    key={opt.id}
                     type="button"
+                    data-testid={`design-col-${opt.id}`}
                     onClick={() => {
-                      setCustomColor(preset.color);
-                      setThemeId(preset.id);
+                      onBeforeHistoryChange?.();
+                      setColumnLayout(opt.id);
                     }}
-                    className={`w-7 h-7 rounded-full p-[3px] transition-transform cursor-pointer flex items-center justify-center border-none mx-auto ${
-                      isSelected ? "scale-105 ring-2 ring-offset-1 ring-[#5F4A8B]" : "hover:scale-105"
+                    className={`p-2 rounded-lg border text-left flex items-center gap-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102844] ${
+                      active
+                        ? "border-[#102844] bg-[#F8FAFC]"
+                        : "border-[#E5E7EB] bg-white hover:border-[#CBD5E1]"
                     }`}
-                    style={{ backgroundColor: preset.ring }}
-                    title={preset.label}
                   >
-                    <span
-                      className="w-full h-full rounded-full flex items-center justify-center"
-                      style={{ backgroundColor: preset.color }}
-                    >
-                      {isSelected && <Check className="w-3 h-3 text-white stroke-[3]" />}
+                    <ColumnThumbnailSvg id={opt.id} active={active} />
+                    <span className="text-[11px] font-medium text-[#111827] leading-tight">
+                      {opt.label}
                     </span>
                   </button>
                 );
               })}
             </div>
+            {hasAtsLayoutWarning && (
+              <div
+                data-testid="design-ats-layout-warning"
+                className="p-2 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] flex items-start gap-2 text-[11px] text-[#92400E]"
+              >
+                <AlertTriangle className="w-3.5 h-3.5 text-[#D97706] shrink-0 mt-0.5" />
+                <span>
+                  Multi-column layouts can confuse legacy ATS parsers. Switch to Single column or enable ATS-Safe mode for strict portals.
+                </span>
+              </div>
+            )}
+          </div>
+        </CollapsibleSection>
 
-            <div className="pt-1 flex items-center justify-between gap-2 border-t border-[#EFEBF5]">
-              <label className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#FAF8F5] hover:bg-[#EFEBF5] text-[10.5px] font-semibold text-[#5F4A8B] cursor-pointer transition-colors">
-                <span
-                  className="w-2.5 h-2.5 rounded-full border border-black/15"
-                  style={{ backgroundColor: currentColor }}
-                />
-                <span>Custom Color</span>
-                <input
-                  type="color"
-                  value={currentColor}
-                  onChange={(e) => setCustomColor(e.target.value)}
-                  className="opacity-0 w-0 h-0 absolute"
-                />
-              </label>
-              <span className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-[#FAF8F5] border border-[#E6E1EC] text-[#575163] uppercase">
-                {currentColor}
+        {/* 2. Color & Typography */}
+        <CollapsibleSection id="typography" title="Color & Typography" defaultOpen>
+          {/* Colors: 10 swatches + Custom Picker + HEX + Low-Contrast Warning */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between text-[12px]">
+              <span className="font-medium text-[#374151]">Accent color</span>
+              <span className="font-mono text-[11px] text-[#6B7280]">
+                {contrastRatio}:1 contrast
               </span>
             </div>
-          </>
-        )}
-      </div>
-
-      {/* â”€â”€ BLOCK 2: TYPOGRAPHY (Font, Size Pills & Line Height) â”€â”€ */}
-      <div className="rounded-xl border border-[#E6E1EC] bg-white p-2.5 space-y-2.5">
-        <button
-          type="button"
-          onClick={() => toggleGroup("typography")}
-          className="w-full flex items-center justify-between pb-1 border-b border-[#EFEBF5] bg-transparent border-x-0 border-t-0 p-0 cursor-pointer text-left"
-        >
-          <span className="flex items-center gap-1.5">
-            <span className="w-1.5 h-3 rounded-full bg-[#0891B2]" />
-            <span className="text-[10.5px] font-semibold uppercase tracking-wider text-[#28252D]">
-              Typography
-            </span>
-          </span>
-          <ChevronDown
-            className={`w-3 h-3 text-[#7E778B] transition-transform ${openGroups.typography ? "rotate-180" : ""}`}
-          />
-        </button>
-
-        {openGroups.typography && (
-          <>
-            <FontLibraryControl />
-
-            <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label className="text-[10px] font-bold uppercase tracking-wider text-[#7E778B]">
-                  Font Size
-                </label>
-                <span className="text-[10px] font-bold text-[#0E7490] bg-[#ECFEFF] px-2 py-0.5 rounded-full">
-                  {fontSizeLabel}
-                </span>
-              </div>
-              <div className="grid grid-cols-4 gap-1 bg-[#F7FAF9] p-1 rounded-xl border border-[#E6E1EC]/70">
-                {[
-                  { id: "small" as FontSizeScale, label: "XS" },
-                  { id: "medium" as FontSizeScale, label: "S" },
-                  { id: "standard" as FontSizeScale, label: "M" },
-                  { id: "large" as FontSizeScale, label: "L" },
-                ].map((sz) => (
+            <div className="grid grid-cols-5 gap-2.5 place-items-center py-1">
+              {DESIGN_COLOR_SWATCHES.map((swatch) => {
+                const selected = activeHex === swatch.color.toUpperCase();
+                return (
                   <button
-                    key={sz.id}
+                    key={swatch.id}
                     type="button"
-                    onClick={() => setFontSize(sz.id)}
-                    className={`h-7 rounded-lg text-[11px] font-bold transition-all cursor-pointer border-none ${
-                      fontSize === sz.id
-                        ? "bg-[#5F4A8B] text-white shadow-2xs"
-                        : "bg-transparent text-[#7E778B] hover:text-[#28252D]"
+                    data-testid={`design-swatch-${swatch.id}`}
+                    title={swatch.label}
+                    aria-label={swatch.label}
+                    aria-pressed={selected}
+                    onClick={() => {
+                      onBeforeHistoryChange?.();
+                      setCustomColor(swatch.color);
+                    }}
+                    style={{ backgroundColor: swatch.color }}
+                    className={`w-9 h-9 rounded-full border-2 flex items-center justify-center cursor-pointer transition-all duration-150 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_2px_6px_rgba(16,40,68,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#102844] ${
+                      selected
+                        ? "border-white ring-2 ring-offset-2 ring-[#102844] scale-105"
+                        : "border-white/60 hover:scale-110 hover:shadow-[inset_0_1px_2px_rgba(255,255,255,0.45),0_4px_10px_rgba(16,40,68,0.22)]"
                     }`}
                   >
-                    {sz.label}
+                    {selected && <Check className="w-4 h-4 text-white drop-shadow-sm" strokeWidth={2.5} />}
                   </button>
-                ))}
-              </div>
+                );
+              })}
             </div>
 
-            <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label className="text-[10px] font-bold uppercase tracking-wider text-[#7E778B]">
-                  Line Height
-                </label>
-                <span className="text-[10px] font-bold text-[#5F4A8B] tabular-nums">
-                  {lineHeightLevel} / 5
-                </span>
-              </div>
-              <TickSlider
-                value={lineHeightLevel}
-                min={1}
-                max={5}
-                onChange={setLineHeightLevel}
-                leftLabel="condensed"
-                rightLabel="spacious"
+            <div className="flex items-center gap-2 pt-1">
+              <label
+                htmlFor="design-color-picker"
+                className="text-[11px] font-medium text-[#4B5563] shrink-0"
+              >
+                Custom
+              </label>
+              <input
+                id="design-color-picker"
+                data-testid="design-color-picker"
+                type="color"
+                value={activeHex}
+                onChange={(e) => setCustomColor(e.target.value.toUpperCase())}
+                className="w-8 h-7 p-0.5 rounded border border-[#D1D5DB] bg-white cursor-pointer shrink-0"
+              />
+              <input
+                data-testid="design-hex-input"
+                type="text"
+                value={hexInput}
+                maxLength={7}
+                aria-label="Custom HEX color"
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setHexInput(val);
+                  const normalized = normalizeHexColor(val);
+                  if (normalized) {
+                    setCustomColor(normalized);
+                  }
+                }}
+                className="flex-1 min-w-0 h-7 px-2 rounded border border-[#D1D5DB] text-[12px] font-mono text-[#111827] bg-white focus:outline-none focus:border-[#102844]"
+                placeholder="#102844"
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-2 pt-1">
-              <div>
-                <label className="block text-[9.5px] font-bold uppercase tracking-wider text-[#7E778B] mb-1">
-                  Letter Spacing
-                </label>
-                <div className="grid grid-cols-3 gap-1 bg-[#F7FAF9] p-0.5 rounded-lg border border-[#E6E1EC]">
-                  {(["tight", "normal", "wide"] as const).map((ls) => (
-                    <button
-                      key={ls}
-                      type="button"
-                      data-testid={`letter-spacing-${ls}`}
-                      onClick={() => setLetterSpacing(ls)}
-                      className={`h-6 rounded-md text-[10px] font-semibold capitalize border-none cursor-pointer ${
-                        letterSpacing === ls
-                          ? "bg-[#5F4A8B] text-white"
-                          : "bg-transparent text-[#575163]"
-                      }`}
-                    >
-                      {ls}
-                    </button>
-                  ))}
-                </div>
+            {hasLowContrast && (
+              <div
+                data-testid="design-low-contrast-warning"
+                className="p-2 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] flex items-start gap-2 text-[11px] text-[#92400E]"
+              >
+                <AlertTriangle className="w-3.5 h-3.5 text-[#D97706] shrink-0 mt-0.5" />
+                <span>
+                  Low contrast ({contrastRatio}:1) against white paper. Choose a darker color (≥ 4.5:1) for clear print readability.
+                </span>
               </div>
-              <div>
-                <label className="block text-[9.5px] font-bold uppercase tracking-wider text-[#7E778B] mb-1">
-                  Paragraph Gap
-                </label>
-                <div className="grid grid-cols-3 gap-1 bg-[#F7FAF9] p-0.5 rounded-lg border border-[#E6E1EC]">
-                  {(["compact", "normal", "relaxed"] as const).map((ps) => (
-                    <button
-                      key={ps}
-                      type="button"
-                      data-testid={`paragraph-gap-${ps}`}
-                      onClick={() => setParagraphSpacing(ps)}
-                      className={`h-6 rounded-md text-[10px] font-semibold capitalize border-none cursor-pointer ${
-                        paragraphSpacing === ps
-                          ? "bg-[#5F4A8B] text-white"
-                          : "bg-transparent text-[#575163]"
-                      }`}
-                    >
-                      {ps === "compact" ? "Tight" : ps === "normal" ? "Med" : "Airy"}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </>
-        )}
-      </div>
-
-      {/* â”€â”€ BLOCK 3: LAYOUT, MARGINS & SPACING â”€â”€ */}
-      <div className="rounded-xl border border-[#E6E1EC] bg-white p-2.5 space-y-2.5">
-        <div className="flex items-center gap-1.5 pb-1 border-b border-[#EFEBF5]">
-          <span className="w-1.5 h-3 rounded-full bg-[#059669]" />
-          <span className="text-[10.5px] font-semibold uppercase tracking-wider text-[#28252D]">
-            Layout &amp; Spacing
-          </span>
-        </div>
-
-        <div>
-          <div className="flex items-center justify-between gap-2 mb-2">
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-[#7E778B]">
-              Column Architecture
-            </label>
-            {currentAtsMeta && (
-              <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#FAF8FC] border border-[#E6E1EC] text-[#5F4A8B]">
-                {currentAtsMeta.label}
-              </span>
             )}
           </div>
-          <div className="grid grid-cols-4 gap-2">
-            {[
-              { id: "single", label: "1-Col", left: "w-full bg-[#F7F5F2]", right: "" },
-              { id: "two-col-left", label: "Main L", left: "w-2/3 bg-[#F7F5F2]", right: "w-1/3 bg-[#E6E1EC]" },
-              { id: "two-col-balanced", label: "50 / 50", left: "w-1/2 bg-[#F7F5F2]", right: "w-1/2 bg-[#E6E1EC]" },
-              { id: "two-col-right", label: "Main R", left: "w-1/3 bg-[#E6E1EC]", right: "w-2/3 bg-[#F7F5F2]" },
-            ]
-              .filter((col) => supportedLayouts.includes(col.id as ColumnLayoutVariant))
-              .map((col) => {
-              const isSelected = columnLayout === col.id;
-              return (
-                <div key={col.id} className="flex flex-col items-center gap-1">
-                  <button
-                    type="button"
-                    onClick={() => setColumnLayout(col.id as ColumnLayoutVariant)}
-                    className={`w-full h-11 rounded-xl p-1.5 flex gap-1 items-stretch transition-all cursor-pointer bg-[#FFFFFF] ${
-                      isSelected
-                        ? "border-2 border-[#5F4A8B] ring-2 ring-[#5F4A8B]/15 shadow-xs"
-                        : "border border-[#E6E1EC] hover:border-[#5F4A8B]/50"
-                    }`}
-                    title={col.label}
-                  >
-                    <div className={`${col.left} rounded-[4px] ${isSelected && !col.right ? "!bg-[#5F4A8B]" : ""}`} />
-                    {col.right && (
-                      <div
-                        className={`${col.right} rounded-[4px] ${
-                          isSelected ? "!bg-[#5F4A8B]" : ""
-                        }`}
-                      />
-                    )}
-                  </button>
-                  <span className={`text-[10px] font-bold ${isSelected ? "text-[#5F4A8B]" : "text-[#7E778B]"}`}>
-                    {col.label}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
 
-        <div>
-          <div className="flex items-center justify-between mb-1.5">
-            <label className="text-[10px] font-bold uppercase tracking-wider text-[#7E778B]">
-              Page Margins
+          {/* Searchable Font Dropdown */}
+          <div className="space-y-1.5" ref={fontDropdownRef}>
+            <label className="block text-[12px] font-medium text-[#374151]">
+              Font family
             </label>
-            <span className="text-[10px] font-bold text-[#047857] tabular-nums">
-              Level {marginLevel}
-            </span>
-          </div>
-          <TickSlider
-            value={marginLevel}
-            min={1}
-            max={6}
-            onChange={setMarginLevel}
-            leftLabel="narrow"
-            rightLabel="wide"
-          />
-        </div>
-
-        <div>
-          <div className="flex items-center justify-between mb-1.5">
-            <label className="text-[10px] font-bold uppercase tracking-wider text-[#7E778B]">
-              Section Spacing
-            </label>
-            <span className="text-[10px] font-bold text-[#047857] tabular-nums">
-              Level {spacingLevel}
-            </span>
-          </div>
-          <TickSlider
-            value={spacingLevel}
-            min={1}
-            max={6}
-            onChange={setSpacingLevel}
-            leftLabel="compact"
-            rightLabel="airy"
-          />
-        </div>
-
-        {/* Always-Visible Header Alignment (Left Â· Center Â· Right) */}
-        <div>
-          <label className="block text-[10px] font-bold uppercase tracking-wider text-[#7E778B] mb-1">
-            Header Alignment
-          </label>
-          <div className="grid grid-cols-3 gap-1 bg-[#F7FAF9] p-1 rounded-lg border border-[#E6E1EC]/60">
-            {(["left", "center", "right"] as HeaderAlignVariant[]).map((align) => (
+            <div className="relative">
               <button
-                key={align}
                 type="button"
-                data-testid={`design-header-align-${align}`}
-                onClick={() => setHeaderAlignment(align)}
-                title={`Align Header ${align}`}
-                className={`py-1.5 px-1.5 rounded-md text-[10.5px] font-bold inline-flex items-center justify-center gap-1 border-none cursor-pointer transition-colors ${
-                  headerAlignment === align
-                    ? "bg-[#174C3C] text-white shadow-2xs"
-                    : "bg-transparent text-[#575163] hover:text-[#28252D]"
-                }`}
+                data-testid="design-font-trigger"
+                aria-expanded={fontDropdownOpen}
+                onClick={() => setFontDropdownOpen((prev) => !prev)}
+                className="w-full h-9 px-3 rounded-lg border border-[#D1D5DB] bg-white hover:border-[#9CA3AF] flex items-center justify-between gap-2 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102844]"
               >
-                {align === "left" ? (
-                  <AlignLeft className="w-3 h-3 shrink-0" />
-                ) : align === "center" ? (
-                  <AlignCenter className="w-3 h-3 shrink-0" />
-                ) : (
-                  <AlignRight className="w-3 h-3 shrink-0" />
-                )}
-                <span className="capitalize">{align}</span>
+                <span
+                  className="text-[13px] text-[#111827] truncate"
+                  style={{ fontFamily: activeFontMeta.cssStack }}
+                >
+                  {activeFontMeta.name}
+                </span>
+                <ChevronDown className="w-4 h-4 text-[#6B7280] shrink-0" />
               </button>
-            ))}
-          </div>
-        </div>
 
-        {/* Fine Style Controls Accordion */}
-        <div className="pt-2 border-t border-[#F7F5F2]">
-          <button
-            type="button"
-            onClick={() => setShowMoreOptions((s) => !s)}
-            className="w-full px-2.5 py-1.5 rounded-xl bg-[#F7FAF9] hover:bg-[#F7F5F2] flex items-center justify-between text-[11px] font-bold text-[#5F4A8B] border border-[#E6E1EC]/70 cursor-pointer transition-colors"
-          >
-            <span>Fine Style Controls</span>
-            <ChevronDown
-              className={`w-3.5 h-3.5 transition-transform ${showMoreOptions ? "rotate-180" : ""}`}
-            />
-          </button>
-
-          {showMoreOptions && (
-            <div className="mt-2.5 space-y-3">
-              {(columnLayout === "two-col-left" || columnLayout === "two-col-right") && (
-                <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-[#7E778B] mb-1">
-                    Column Split Ratio
-                  </label>
-                  <div className="grid grid-cols-3 gap-1">
-                    {[
-                      { id: "60-40", label: "60/40" },
-                      { id: "65-35", label: "65/35" },
-                      { id: "70-30", label: "70/30" },
-                    ].map((opt) => (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => setColumnRatio(opt.id as ColumnRatioVariant)}
-                        className={`py-1.5 rounded-lg text-[10px] font-bold border cursor-pointer ${
-                          columnRatio === opt.id
-                            ? "bg-[#5F4A8B] text-white border-[#5F4A8B]"
-                            : "bg-[#F7FAF9] text-[#575163] border-[#E6E1EC]"
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
+              {fontDropdownOpen && (
+                <div
+                  data-testid="design-font-menu"
+                  className="absolute left-0 right-0 mt-1 z-30 bg-white border border-[#E5E7EB] rounded-lg shadow-lg overflow-hidden"
+                >
+                  <div className="p-2 border-b border-[#E5E7EB] flex items-center gap-1.5">
+                    <Search className="w-3.5 h-3.5 text-[#9CA3AF] shrink-0" />
+                    <input
+                      data-testid="design-font-search"
+                      type="text"
+                      value={fontQuery}
+                      onChange={(e) => setFontQuery(e.target.value)}
+                      placeholder="Search fonts (Rubik, Inter, Lato...)"
+                      className="w-full text-[12px] text-[#111827] bg-transparent border-none focus:outline-none"
+                      autoFocus
+                    />
+                  </div>
+                  <div
+                    data-lenis-prevent="true"
+                    className="max-h-52 overflow-y-auto divide-y divide-[#F3F4F6]"
+                  >
+                    {orderedFonts.map((f) => {
+                      const active = f.id === font;
+                      return (
+                        <button
+                          key={f.id}
+                          type="button"
+                          data-testid={`design-font-option-${f.id}`}
+                          onClick={() => {
+                            onBeforeHistoryChange?.();
+                            setFont(f.id);
+                            setFontDropdownOpen(false);
+                          }}
+                          className={`w-full px-3 py-2 flex items-center justify-between gap-2 text-left border-none cursor-pointer transition-colors ${
+                            active
+                              ? "bg-[#F1F5F9] text-[#102844]"
+                              : "bg-white hover:bg-[#F9FAFB] text-[#111827]"
+                          }`}
+                        >
+                          <span
+                            className="text-[13px] truncate"
+                            style={{ fontFamily: f.cssStack }}
+                          >
+                            {f.name}
+                          </span>
+                          <span className="text-[10px] text-[#6B7280] shrink-0">
+                            {f.categoryLabel}
+                          </span>
+                        </button>
+                      );
+                    })}
+                    {orderedFonts.length === 0 && (
+                      <div className="px-3 py-4 text-center text-[11px] text-[#6B7280]">
+                        No matching fonts
+                      </div>
+                    )}
                   </div>
                 </div>
               )}
-
-              <div>
-                <label className="block text-[10px] font-bold uppercase tracking-wider text-[#7E778B] mb-1">
-                  Heading Case
-                </label>
-                <div className="grid grid-cols-2 gap-1 bg-[#F7FAF9] p-1 rounded-lg border border-[#E6E1EC]/60">
-                  {[
-                    { id: "uppercase", label: "CAPS" },
-                    { id: "titlecase", label: "Title" },
-                  ].map((hc) => (
-                    <button
-                      key={hc.id}
-                      type="button"
-                      onClick={() => setHeadingCase(hc.id as HeadingCaseVariant)}
-                      className={`py-1 rounded text-[10px] font-bold border-none cursor-pointer ${
-                        headingCase === hc.id
-                          ? "bg-[#5F4A8B] text-white shadow-2xs"
-                          : "bg-transparent text-[#7E778B]"
-                      }`}
-                    >
-                      {hc.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2">
-                <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-[#7E778B] mb-1">
-                    Skills Style
-                  </label>
-                  <div className="grid grid-cols-3 gap-1">
-                    {[
-                      { id: "underline", label: "Line" },
-                      { id: "pills", label: "Pills" },
-                      { id: "compact", label: "Dots" },
-                    ].map((sk) => (
-                      <button
-                        key={sk.id}
-                        type="button"
-                        onClick={() => setSkillsStyle(sk.id as SkillsStyleVariant)}
-                        className={`py-1 rounded-lg text-[10px] font-bold border cursor-pointer ${
-                          skillsStyle === sk.id
-                            ? "bg-[#5F4A8B] text-white border-[#5F4A8B]"
-                            : "bg-[#F7FAF9] text-[#575163] border-[#E6E1EC]"
-                        }`}
-                      >
-                        {sk.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-[#7E778B] mb-1">
-                    Languages
-                  </label>
-                  <div className="grid grid-cols-3 gap-1">
-                    {[
-                      { id: "bars", label: "Bars" },
-                      { id: "dots", label: "Dots" },
-                      { id: "text", label: "Text" },
-                    ].map((lg) => (
-                      <button
-                        key={lg.id}
-                        type="button"
-                        onClick={() => setLanguageStyle(lg.id as LanguageStyleVariant)}
-                        className={`py-1 rounded-lg text-[10px] font-bold border cursor-pointer ${
-                          languageStyle === lg.id
-                            ? "bg-[#5F4A8B] text-white border-[#5F4A8B]"
-                            : "bg-[#F7FAF9] text-[#575163] border-[#E6E1EC]"
-                        }`}
-                      >
-                        {lg.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-[10px] font-bold uppercase tracking-wider text-[#7E778B] mb-1">
-                  Section Dividers
-                </label>
-                <div className="grid grid-cols-5 gap-1">
-                  {[
-                    { id: "left-bar", label: "Bar" },
-                    { id: "accent", label: "Accent" },
-                    { id: "subtle", label: "Thin" },
-                    { id: "solid", label: "Line" },
-                    { id: "none", label: "None" },
-                  ].map((div) => (
-                    <button
-                      key={div.id}
-                      type="button"
-                      onClick={() => setDividerStyle(div.id as DividerStyleVariant)}
-                      className={`py-1 rounded-lg text-[10px] font-bold border cursor-pointer ${
-                        dividerStyle === div.id
-                          ? "bg-[#5F4A8B] text-white border-[#5F4A8B]"
-                          : "bg-[#F7FAF9] text-[#575163] border-[#E6E1EC]"
-                      }`}
-                    >
-                      {div.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
             </div>
-          )}
-        </div>
-      </div>
+          </div>
 
-      {/* â”€â”€ BLOCK 4: PAPER BACKGROUNDS â”€â”€ */}
-      <div className="rounded-xl border border-[#E6E1EC] bg-white p-2.5">
-        <BackgroundLibraryPicker />
-      </div>
+          {/* Font Size: XS-XL (9-12pt) */}
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-[12px]">
+              <span className="font-medium text-[#374151]">Font size</span>
+              <span
+                data-testid="design-fontsize-value"
+                className="font-mono text-[11px] text-[#102844] font-semibold"
+              >
+                {fontSizeStep} ({bodyFontSizePt}pt)
+              </span>
+            </div>
+            <div className="grid grid-cols-5 gap-1 p-1 rounded-lg bg-[#F3F4F6]">
+              {FONT_SIZE_STEPS.map((item) => {
+                const active = fontSizeStep === item.step;
+                return (
+                  <button
+                    key={item.step}
+                    type="button"
+                    data-testid={`design-fontsize-${item.step}`}
+                    onClick={() => {
+                      onBeforeHistoryChange?.();
+                      setFontSizeStep(item.step as DesignFontSizeStep);
+                    }}
+                    className={`h-7 rounded-md text-[11px] font-semibold border-none cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102844] ${
+                      active
+                        ? "bg-[#102844] text-white shadow-2xs"
+                        : "bg-transparent text-[#4B5563] hover:text-[#111827]"
+                    }`}
+                  >
+                    {item.step}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-      {/* â”€â”€ BLOCK 5: HIREVIX STUDIO WATERMARK & SIGNATURE â”€â”€ */}
-      <div className="rounded-xl border border-[#E6E1EC] bg-white p-2.5 space-y-3">
-        {/* Hirevix Studio Watermark Control */}
-        <div
-          data-testid="design-watermark-control-card"
-          className="p-3 rounded-xl border border-[#E6E1EC] bg-[#FAF9FC] space-y-2.5"
+          {/* Line Height: 1.1-1.7 */}
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-[12px]">
+              <label htmlFor="design-lineheight-slider" className="font-medium text-[#374151]">
+                Line height
+              </label>
+              <span
+                data-testid="design-lineheight-value"
+                className="font-mono text-[11px] text-[#102844] font-semibold"
+              >
+                {lineHeightValue.toFixed(2)}
+              </span>
+            </div>
+            <input
+              id="design-lineheight-slider"
+              data-testid="design-lineheight-slider"
+              type="range"
+              min={LINE_HEIGHT_MIN}
+              max={LINE_HEIGHT_MAX}
+              step={0.05}
+              value={lineHeightValue}
+              onPointerDown={beginSliderDrag}
+              onPointerUp={endSliderDrag}
+              onKeyDown={beginSliderDrag}
+              onKeyUp={endSliderDrag}
+              onChange={(e) => setLineHeightValue(Number(e.target.value))}
+              className="w-full accent-[#102844] cursor-pointer h-1.5 bg-[#E5E7EB] rounded-lg"
+            />
+          </div>
+        </CollapsibleSection>
+
+        {/* 3. Page Background */}
+        <CollapsibleSection
+          id="background"
+          title="Page Background"
+          badge="None + 16"
+          defaultOpen={false}
         >
-          <div className="flex items-start justify-between gap-2.5">
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="w-1.5 h-3.5 rounded-full bg-[#174C3C] shrink-0" />
-                <span className="text-[11.5px] font-bold text-[#28252D] leading-tight">
-                  Hirevix Studio Watermark
-                </span>
-                {isPro ? (
-                  <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-[#E8DFF0] text-[#49376F] text-[9px] font-bold uppercase tracking-wide">
-                    <Crown className="w-2.5 h-2.5" />
-                    Pro
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-[#F1ECEE] text-[#716A6D] text-[9px] font-bold uppercase tracking-wide">
-                    <Lock className="w-2.5 h-2.5" />
-                    Free · Always On
-                  </span>
-                )}
+          {/* ATS-Safe Mode Switch */}
+          <div className="p-2.5 rounded-lg bg-[#F9FAFB] border border-[#E5E7EB] flex items-center justify-between gap-2">
+            <div>
+              <div className="text-[12px] font-medium text-[#111827]">
+                ATS-Safe Mode
               </div>
-              <p className="text-[10.5px] text-[#575163] leading-snug mt-1">
-                {isPro
-                  ? "Shown at 50% opacity on bottom-right. Toggle off for clean Pro exports."
-                  : "Shown at 50% opacity on bottom-right of your resume. Upgrade to Pro to hide."}
-              </p>
+              <div className="text-[10.5px] text-[#6B7280]">
+                Enforce plain white paper &amp; clean structure
+              </div>
             </div>
-
             <button
               type="button"
               role="switch"
-              data-testid="watermark-toggle-switch"
-              aria-checked={effectiveShowWatermark}
-              aria-disabled={!isPro}
-              disabled={!isPro || isEntitlementLoading}
+              aria-checked={atsSafeMode}
+              data-testid="design-ats-safe-toggle"
               onClick={() => {
-                if (!isPro) return;
-                setShowWatermark(!effectiveShowWatermark);
+                onBeforeHistoryChange?.();
+                setAtsSafeMode(!atsSafeMode);
               }}
-              title={
-                isPro
-                  ? effectiveShowWatermark
-                    ? "Turn off Hirevix Studio footer watermark"
-                    : "Turn on Hirevix Studio footer watermark"
-                  : "Upgrade to Hirevix Pro to turn off the Hirevix Studio watermark"
-              }
-              className={`relative inline-flex h-6 w-10 sm:h-5 sm:w-9 shrink-0 rounded-full border transition-colors ${
-                effectiveShowWatermark
-                  ? "bg-[#174C3C] border-[#174C3C]"
-                  : "bg-[#E6E1EC] border-[#D5CEE0]"
-              } ${
-                !isPro || isEntitlementLoading
-                  ? "opacity-65 cursor-not-allowed"
-                  : "cursor-pointer"
+              className={`w-9 h-5 rounded-full p-0.5 border-none cursor-pointer transition-colors shrink-0 ${
+                atsSafeMode ? "bg-[#102844]" : "bg-[#D1D5DB]"
               }`}
             >
               <span
-                className={`pointer-events-none inline-block h-5 w-5 sm:h-4 sm:w-4 rounded-full bg-white shadow-sm transform transition-transform mt-[1px] ${
-                  effectiveShowWatermark ? "translate-x-[17px]" : "translate-x-[1px]"
+                className={`block w-4 h-4 rounded-full bg-white transition-transform ${
+                  atsSafeMode ? "translate-x-4" : "translate-x-0"
                 }`}
               />
             </button>
           </div>
 
-          <div className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E6E1EC] flex items-center justify-between gap-2">
-            <span className="text-[9.5px] font-medium text-[#7E778B]">
-              2+ pages: Page X of Y (left)
-            </span>
-            <HirevixStudioWatermarkWordmark size="preview" />
-          </div>
-
-          {!isPro && (
-            <div className="pt-1 border-t border-[#EAE5E7] flex items-center justify-between gap-2">
-              <span className="text-[10px] font-medium text-[#716A6D]">
-                Pro users can turn watermark off
+          {hasAtsBgWarning && (
+            <div
+              data-testid="design-ats-bg-warning"
+              className="p-2 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] flex items-start gap-2 text-[11px] text-[#92400E]"
+            >
+              <AlertTriangle className="w-3.5 h-3.5 text-[#D97706] shrink-0 mt-0.5" />
+              <span>
+                Background graphics may reduce OCR readability in older ATS portals. Use None for strict text extraction.
               </span>
-              <button
-                type="button"
-                data-testid="watermark-upgrade-pro-btn"
-                onClick={() => setShowWatermarkUpgradeModal(true)}
-                className="px-2.5 py-1.5 sm:py-1 rounded-md bg-[#5F4A8B] hover:bg-[#49376F] text-white text-[10px] font-bold cursor-pointer border-none shrink-0 transition-colors"
-              >
-                Upgrade to Pro
-              </button>
             </div>
           )}
-        </div>
 
-        <div className="h-px bg-[#EAE5E7]" />
-
-        <div>
-          <div className="flex items-center gap-2 mb-2">
-            <span className="w-1.5 h-3.5 rounded-full bg-[#D97706]" />
-            <label className="text-[10.5px] font-bold uppercase tracking-wider text-[#28252D]">
-              Signature &amp; Footer
-            </label>
+          {/* None + 16 Subtle SVG Pattern Cards */}
+          <div className="grid grid-cols-3 gap-2">
+            {backgroundOptions.map((bg) => {
+              const selected = backgroundPattern === bg.id;
+              return (
+                <button
+                  key={bg.id}
+                  type="button"
+                  data-testid={`design-bg-${bg.id}`}
+                  onClick={() => {
+                    onBeforeHistoryChange?.();
+                    setBackgroundPattern(bg.id);
+                  }}
+                  className={`p-1.5 rounded-lg border text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102844] ${
+                    selected
+                      ? "border-[#102844] bg-[#F8FAFC] ring-1 ring-[#102844]"
+                      : "border-[#E5E7EB] bg-white hover:border-[#CBD5E1]"
+                  }`}
+                >
+                  <div className="h-11 rounded overflow-hidden border border-[#E5E7EB] mb-1 bg-white">
+                    <BackgroundThumbnail pattern={bg.id} primaryColor={activeHex} />
+                  </div>
+                  <div className="text-[10px] font-medium text-[#111827] truncate">
+                    {bg.id === "plain" ? "None" : bg.name}
+                  </div>
+                </button>
+              );
+            })}
           </div>
-          {signatureUrl ? (
-            <div className="space-y-1.5 p-2.5 rounded-xl border border-[#E6E1EC] bg-[#F7FAF9]">
-              <input
-                type="text"
-                value={signatureUrl}
-                onChange={(e) => setSignatureUrl(e.target.value)}
-                placeholder="Type your signature..."
-                className="w-full px-2.5 py-1.5 text-xs font-medium text-[#28252D] bg-[#FFFFFF] border border-[#E6E1EC] rounded-lg focus:outline-none focus:border-[#5F4A8B]"
-              />
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] text-[#7E778B]">Bottom of final A4 page</span>
+        </CollapsibleSection>
+
+        {/* 4. Signature & Branding */}
+        <CollapsibleSection id="signature" title="Signature" defaultOpen={false}>
+          {/* Signature Mode Tabs */}
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between">
+              <span className="text-[12px] font-medium text-[#374151]">
+                Candidate signature
+              </span>
+              {signatureType !== "none" && signatureUrl && (
                 <button
                   type="button"
-                  onClick={() => {
-                    setSignatureUrl(undefined);
-                    setSignatureType("none");
-                  }}
-                  className="text-[11px] font-semibold text-[#B74747] hover:underline cursor-pointer border-none bg-transparent"
+                  data-testid="design-sig-delete"
+                  onClick={handleDeleteSignature}
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-[#B91C1C] hover:underline bg-transparent border-none cursor-pointer p-0"
                 >
-                  Remove
+                  <Trash2 className="w-3 h-3" />
+                  <span>Delete</span>
                 </button>
-              </div>
+              )}
             </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() => {
-                setSignatureType("typed");
-                setSignatureUrl(resumeData?.personalInfo?.fullName || "Elsa");
-              }}
-              className="w-full h-10 rounded-xl bg-[#F7F5F2]/75 hover:bg-[#F7F5F2] border border-dashed border-[#5F4A8B]/35 transition-colors flex items-center justify-center gap-1.5 cursor-pointer text-[#5F4A8B] text-xs font-bold"
-            >
-              <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
-              <span>Add Typed Signature</span>
-            </button>
-          )}
-        </div>
+
+            <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-[#F3F4F6]">
+              {(
+                [
+                  { id: "draw", label: "Draw", icon: PenTool },
+                  { id: "type", label: "Type", icon: Type },
+                  { id: "upload", label: "Upload PNG", icon: Upload },
+                ] as const
+              ).map((tab) => {
+                const Icon = tab.icon;
+                const active = sigTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    data-testid={`design-sig-tab-${tab.id}`}
+                    onClick={() => setSigTab(tab.id)}
+                    className={`h-7 rounded-md text-[11px] font-medium inline-flex items-center justify-center gap-1 border-none cursor-pointer transition-colors ${
+                      active
+                        ? "bg-white text-[#102844] shadow-2xs"
+                        : "bg-transparent text-[#4B5563]"
+                    }`}
+                  >
+                    <Icon className="w-3 h-3" />
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {sigTab === "draw" && (
+              <div className="space-y-1.5">
+                <canvas
+                  ref={canvasRef}
+                  width={290}
+                  height={92}
+                  data-testid="design-sig-canvas"
+                  onPointerDown={startDraw}
+                  onPointerMove={moveDraw}
+                  onPointerUp={finishDraw}
+                  onPointerLeave={finishDraw}
+                  className="w-full h-[92px] rounded-lg border border-dashed border-[#CBD5E1] bg-[#FAFAFA] touch-none cursor-crosshair"
+                />
+                <div className="flex items-center justify-between text-[10.5px] text-[#6B7280]">
+                  <span>Draw above to apply</span>
+                  <button
+                    type="button"
+                    onClick={clearCanvas}
+                    className="inline-flex items-center gap-1 text-[#374151] hover:text-[#102844] bg-transparent border-none cursor-pointer p-0"
+                  >
+                    <Eraser className="w-3 h-3" />
+                    <span>Clear</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {sigTab === "type" && (
+              <div className="space-y-1.5">
+                <input
+                  data-testid="design-sig-type-input"
+                  type="text"
+                  value={typedSignature}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setTypedSignature(val);
+                    if (val.trim()) {
+                      setSignatureType("typed");
+                      setSignatureUrl(val);
+                    } else {
+                      setSignatureType("none");
+                      setSignatureUrl(undefined);
+                    }
+                  }}
+                  placeholder="Type your full name"
+                  className="w-full h-8 px-2.5 rounded-lg border border-[#D1D5DB] text-[12px] text-[#111827] focus:outline-none focus:border-[#102844]"
+                />
+              </div>
+            )}
+
+            {sigTab === "upload" && (
+              <label className="w-full h-16 rounded-lg border border-dashed border-[#CBD5E1] bg-[#FAFAFA] hover:bg-[#F3F4F6] flex flex-col items-center justify-center gap-1 cursor-pointer text-[11px] text-[#4B5563]">
+                <Upload className="w-4 h-4 text-[#102844]" />
+                <span>Choose PNG signature image</span>
+                <input
+                  data-testid="design-sig-upload-input"
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  onChange={handleUploadSignature}
+                  className="hidden"
+                />
+              </label>
+            )}
+
+            {/* Resize + Position Controls */}
+            {signatureType !== "none" && signatureUrl && (
+              <div className="pt-2 space-y-2.5 border-t border-[#F3F4F6]">
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="text-[#4B5563]">Signature width</span>
+                    <span className="font-mono text-[#102844] font-semibold">
+                      {signatureWidthPx}px
+                    </span>
+                  </div>
+                  <input
+                    data-testid="design-sig-size-slider"
+                    type="range"
+                    min={80}
+                    max={260}
+                    step={5}
+                    value={signatureWidthPx}
+                    onPointerDown={beginSliderDrag}
+                    onPointerUp={endSliderDrag}
+                    onChange={(e) => setSignatureWidthPx(Number(e.target.value))}
+                    className="w-full accent-[#102844] cursor-pointer h-1.5 bg-[#E5E7EB] rounded-lg"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] text-[#4B5563]">Position</span>
+                  <div className="inline-flex rounded-md bg-[#F3F4F6] p-0.5">
+                    {(
+                      [
+                        { pos: "left", icon: AlignLeft },
+                        { pos: "center", icon: AlignCenter },
+                        { pos: "right", icon: AlignRight },
+                      ] as const
+                    ).map((item) => {
+                      const Icon = item.icon;
+                      const active = signaturePosition === item.pos;
+                      return (
+                        <button
+                          key={item.pos}
+                          type="button"
+                          data-testid={`design-sig-pos-${item.pos}`}
+                          aria-label={`Align signature ${item.pos}`}
+                          onClick={() => {
+                            onBeforeHistoryChange?.();
+                            setSignaturePosition(item.pos as SignaturePosition);
+                          }}
+                          className={`w-7 h-6 rounded inline-flex items-center justify-center border-none cursor-pointer ${
+                            active
+                              ? "bg-white text-[#102844] shadow-2xs"
+                              : "bg-transparent text-[#6B7280]"
+                          }`}
+                        >
+                          <Icon className="w-3.5 h-3.5" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </CollapsibleSection>
+
+        {/* 5. Hirevix Watermark (Placed at Bottom, Default Open, Default ON, Pro-only OFF, Premium Golden Logo) */}
+        <CollapsibleSection id="watermark" title="Hirevix Watermark" badge="PRO" defaultOpen>
+          <div className="p-3 rounded-xl border border-[#F59E0B]/40 bg-gradient-to-br from-[#FFFBEB] via-white to-[#FEF3C7]/45 space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gradient-to-br from-[#FCD34D] via-[#F59E0B] to-[#B45309] shadow-sm ring-1 ring-[#D97706]/40 shrink-0">
+                    <Crown className="w-3.5 h-3.5 text-white drop-shadow-sm" />
+                  </span>
+                  <span className="text-[12.5px] font-semibold text-[#111827]">
+                    Show Watermark
+                  </span>
+                  <span className="inline-flex items-center gap-0.5 text-[9.5px] font-bold px-1.5 py-0.5 rounded-full bg-gradient-to-r from-[#B45309] via-[#D97706] to-[#F59E0B] text-white shadow-sm">
+                    PRO
+                  </span>
+                </div>
+                <p className="text-[10.5px] text-[#78350F] mt-1 mb-0">
+                  {isPro
+                    ? "Verified Pro — toggle Hirevix footer watermark on or off."
+                    : "On by default. Upgrade to Pro to turn off watermark."}
+                </p>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={effectiveShowWatermark}
+                data-testid="design-branding-toggle"
+                onClick={() => {
+                  if (!isPro) {
+                    setIsUpgradeModalOpen(true);
+                    return;
+                  }
+                  onBeforeHistoryChange?.();
+                  setShowWatermark(!showWatermark);
+                }}
+                className={`w-11 h-6 rounded-full p-0.5 border-none cursor-pointer transition-colors shrink-0 inline-flex items-center ${
+                  effectiveShowWatermark
+                    ? "bg-gradient-to-r from-[#B45309] to-[#D97706]"
+                    : "bg-[#D1D5DB]"
+                }`}
+              >
+                <span
+                  className={`w-5 h-5 rounded-full bg-white shadow-sm transition-transform inline-flex items-center justify-center ${
+                    effectiveShowWatermark ? "translate-x-5" : "translate-x-0"
+                  }`}
+                >
+                  {!isPro && <Lock className="w-3 h-3 text-[#B45309]" />}
+                </span>
+              </button>
+            </div>
+            <div className="px-2.5 py-1.5 rounded-lg bg-white/90 border border-[#FDE68A] flex items-center justify-between">
+              <span className="text-[10px] font-medium text-[#92400E]">Preview</span>
+              <HirevixStudioWatermarkWordmark />
+            </div>
+          </div>
+        </CollapsibleSection>
       </div>
 
-      <QRPaymentModal
-        isOpen={showWatermarkUpgradeModal}
-        onClose={() => setShowWatermarkUpgradeModal(false)}
-        defaultPlanId="PRO_99"
-        onSuccess={() => {
-          refreshEntitlement();
-          setShowWatermarkUpgradeModal(false);
-        }}
-      />
-    </div>
-  );
-
-  if (embedded) return body;
-
-  return (
-    <aside
-      aria-label="Design and Font Studio"
-      data-lenis-prevent="true"
-      className="w-[290px] xl:w-[320px] shrink-0 border-l border-[#E6E1EC] bg-[#FFFFFF] flex flex-col h-full min-h-0 overflow-hidden select-none z-10"
-    >
-      <div className="h-11 px-4 border-b border-[#E6E1EC] flex items-center justify-between shrink-0 bg-[#FFFFFF]">
-        <span className="w-4" />
-        <h2 className="text-[13px] font-semibold text-[#28252D] tracking-tight">
-          Design &amp; Font
-        </h2>
-        {onClose ? (
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-1 rounded-md text-[#7E778B] hover:text-[#28252D] hover:bg-[#F7F5F2] transition-colors cursor-pointer border-none bg-transparent"
-            aria-label="Close"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        ) : (
-          <span className="w-4" />
-        )}
-      </div>
-      {body}
+      {isUpgradeModalOpen && (
+        <QRPaymentModal
+          isOpen={isUpgradeModalOpen}
+          onClose={() => setIsUpgradeModalOpen(false)}
+          onSuccess={() => {
+            setIsUpgradeModalOpen(false);
+            refreshEntitlement();
+          }}
+        />
+      )}
     </aside>
   );
 }

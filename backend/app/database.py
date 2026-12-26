@@ -289,6 +289,7 @@ def init_db() -> None:
         from .models.telemetry import AuditEvent
         from .models.application import JobApplication
         from .models.career_profile import CareerGoal
+        from .models.master_profile import UserMasterProfile
         for tbl_name, model_cls in (
             ("payments", Payment),
             ("subscriptions", Subscription),
@@ -299,6 +300,7 @@ def init_db() -> None:
             ("audit_events", AuditEvent),
             ("job_applications", JobApplication),
             ("career_goals", CareerGoal),
+            ("user_profiles", UserMasterProfile),
         ):
             if tbl_name in inspector.get_table_names():
                 existing_tbl_cols = {c["name"] for c in inspector.get_columns(tbl_name)}

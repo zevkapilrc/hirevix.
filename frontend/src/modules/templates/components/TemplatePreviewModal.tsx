@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { ResumeTemplateRenderer } from "./ResumeTemplateRenderer";
 import { DEFAULT_RESUME_DATA, TEMPLATE_THEMES, RESUME_BUILDER_THEMES } from "../types/template-types";
-import { usePersonalizedResumeData } from "../utils/usePersonalizedResumeData";
+import { getSampleCandidateForTemplate } from "../utils/usePersonalizedResumeData";
 
 export interface PreviewTemplateItem {
   id: string;
@@ -51,8 +51,9 @@ export function TemplatePreviewModal({
   const canvasRef = useRef<HTMLDivElement>(null);
   const [baseScale, setBaseScale] = useState(0.75);
 
-  const { isPersonalized, candidateName, resumeData: personalizedResumeData } =
-    usePersonalizedResumeData(template?.id);
+  const personalizedResumeData = getSampleCandidateForTemplate(template?.id);
+  const isPersonalized = false;
+  const candidateName = personalizedResumeData.personalInfo.fullName;
 
   // Sync default theme when template changes
   useEffect(() => {

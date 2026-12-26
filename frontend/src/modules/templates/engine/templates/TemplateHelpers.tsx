@@ -27,6 +27,7 @@ export interface TemplateProps {
   headerAlignment?: HeaderAlignVariant;
   leftSections?: string[];
   rightSections?: string[];
+  isThumbnail?: boolean;
 }
 
 // ── UTILITY: Check non-empty data safely ──────────────────────────

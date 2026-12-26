@@ -32,7 +32,10 @@ import {
 } from "@/src/modules/templates/types/template-types";
 import { RESUME_TEMPLATES_REGISTRY } from "@/src/modules/templates/registry/template-registry";
 import { ResumeTemplateRenderer } from "@/src/modules/templates/components/ResumeTemplateRenderer";
-import { buildPrefilledResumeData } from "@/src/modules/templates/utils/usePersonalizedResumeData";
+import {
+  buildPrefilledResumeData,
+  getSampleCandidateForTemplate,
+} from "@/src/modules/templates/utils/usePersonalizedResumeData";
 import { useTemplateEngineStore } from "@/src/modules/templates/store/useTemplateEngineStore";
 
 function DrawerTemplateThumbnail({
@@ -76,7 +79,7 @@ function DrawerTemplateThumbnail({
         }}
       >
         <ResumeTemplateRenderer
-          data={buildPrefilledResumeData(resumeData, templateId, industryLabel)}
+          data={getSampleCandidateForTemplate(templateId)}
           templateId={templateId}
           themeId={themeId}
           font={font}

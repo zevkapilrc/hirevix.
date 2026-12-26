@@ -8,7 +8,7 @@ import { DEFAULT_RESUME_DATA } from "../types/template-types";
 import { useTemplateEngineStore } from "../store/useTemplateEngineStore";
 import { useResumeAIStore } from "@/src/modules/resume-ai/store/useResumeAIStore";
 
-import { usePersonalizedResumeData } from "../utils/usePersonalizedResumeData";
+import { getSampleCandidateForTemplate, usePersonalizedResumeData } from "../utils/usePersonalizedResumeData";
 
 export interface TemplatePreviewProps {
   id: string;
@@ -58,15 +58,16 @@ export function TemplatePreview({
   const { isPersonalized, candidateName, resumeData: personalizedResumeData } =
     usePersonalizedResumeData(id);
 
-  const effectiveResumeData = fallbackData || personalizedResumeData;
+  const effectiveResumeData = fallbackData || getSampleCandidateForTemplate(id);
 
   const [imgFailed, setImgFailed] = useState(false);
   const imageSrc = previewUrl || `/templates/previews/${id}.svg`;
 
-  // Always fall back to live prefilled renderer if preview SVG fails to load
+  // Always render live resume templates via ResumeTemplateRenderer so previews are never blank
   const showLiveRenderer =
+    category === "resume" ||
     imgFailed ||
-    (!forceImage && category === "resume" && isPersonalized && !previewUrl);
+    !previewUrl;
 
   return (
     <div

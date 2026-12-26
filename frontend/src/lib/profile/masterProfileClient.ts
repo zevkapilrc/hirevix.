@@ -6,6 +6,56 @@ export const MASTER_PROFILE_API_BASE =
   process.env.NEXT_PUBLIC_API_URL ||
   (process.env.NODE_ENV === "production" ? "" : "http://127.0.0.1:8000");
 
+export interface FieldProvenanceMeta {
+  source: "manual" | "onboarding" | "builder" | "upload" | string;
+  updated_at?: string | null;
+  priority?: number;
+}
+
+export interface ProfileLanguageRecord {
+  language: string;
+  proficiency: string;
+  source?: string;
+  updated_at?: string | null;
+}
+
+export interface ProfileAchievementRecord {
+  title: string;
+  description?: string;
+  date?: string;
+  source?: string;
+  updated_at?: string | null;
+}
+
+export interface ProfileMergeConflict {
+  field: string;
+  label: string;
+  existing_value: string;
+  existing_source: string;
+  existing_updated_at?: string | null;
+  incoming_value: string;
+  incoming_source: string;
+  recommended: "keep_existing" | "use_incoming";
+}
+
+export interface ProfileMergePreview {
+  blocked_by_tailored_guard: boolean;
+  reason?: string;
+  source: string;
+  auto_fill_fields: Array<{ field: string; label: string; value: string; source: string }>;
+  conflicts: ProfileMergeConflict[];
+  new_items: {
+    education: Array<Record<string, any>>;
+    experience: Array<Record<string, any>>;
+    projects: Array<Record<string, any>>;
+    skills: Array<Record<string, any>>;
+    certifications: Array<Record<string, any>>;
+    languages: Array<Record<string, any>>;
+    achievements: Array<Record<string, any>>;
+  };
+  skipped_duplicates: number;
+}
+
 export interface MasterPersonalProfile {
   user_id: number;
   full_name: string;
@@ -24,6 +74,9 @@ export interface MasterPersonalProfile {
   experience_level: string;
   primary_career_goal: string;
   career_readiness_level: string;
+  languages?: ProfileLanguageRecord[];
+  achievements?: ProfileAchievementRecord[];
+  field_metadata?: Record<string, FieldProvenanceMeta>;
   version: number;
   updated_at?: string | null;
 }
@@ -155,6 +208,9 @@ export interface MasterProfileBundle {
   experience: MasterExperienceRecord[];
   projects: MasterProjectRecord[];
   certifications: MasterCertificationRecord[];
+  languages?: ProfileLanguageRecord[];
+  achievements?: ProfileAchievementRecord[];
+  field_metadata?: Record<string, FieldProvenanceMeta>;
   preferences: MasterPreferences;
   onboarding: MasterOnboardingState;
   completion: ProfileCompletionSummary;
@@ -431,9 +487,10 @@ export const masterProfileClient = {
     return res.data;
   },
 
-  async parseOnboardingResume(file: File, token?: string | null) {
+  async parseOnboardingResume(file: File, token?: string | null, consent = true) {
     const formData = new FormData();
     formData.append("file", file);
+    formData.append("consent", String(consent));
     return apiRequest<{
       status: string;
       requires_confirmation: boolean;
@@ -500,6 +557,68 @@ export const masterProfileClient = {
       "/api/v1/profile/ai-suggestions/confirm",
       { method: "POST", body: payload, token }
     );
+    return res.data;
+  },
+
+  async previewMerge(
+    payload: {
+      source: "upload" | "builder" | "manual";
+      data: Record<string, any>;
+      is_tailored?: boolean;
+      allow_tailored_sync?: boolean;
+    },
+    token?: string | null
+  ): Promise<ProfileMergePreview> {
+    const res = await apiRequest<{ status: string; data: ProfileMergePreview }>(
+      "/api/v1/profile/merge-preview",
+      { method: "POST", body: payload, token }
+    );
+    return res.data;
+  },
+
+  async applyMerge(
+    payload: {
+      source: "upload" | "builder" | "manual";
+      data: Record<string, any>;
+      resolutions?: Record<string, "keep_existing" | "use_incoming">;
+      include_sections?: string[];
+      is_tailored?: boolean;
+      allow_tailored_sync?: boolean;
+    },
+    token?: string | null
+  ): Promise<{
+    applied: boolean;
+    blocked_by_tailored_guard: boolean;
+    reason?: string;
+    source: string;
+    applied_fields: string[];
+    skipped_duplicates: number;
+    bundle: MasterProfileBundle;
+  }> {
+    const res = await apiRequest<{
+      status: string;
+      data: {
+        applied: boolean;
+        blocked_by_tailored_guard: boolean;
+        reason?: string;
+        source: string;
+        applied_fields: string[];
+        skipped_duplicates: number;
+        bundle: MasterProfileBundle;
+      };
+    }>("/api/v1/profile/merge-apply", { method: "POST", body: payload, token });
+    return res.data;
+  },
+
+  async deleteAllData(token?: string | null): Promise<{
+    deleted: boolean;
+    deleted_resumes: number;
+    deleted_files: number;
+  }> {
+    const res = await apiRequest<{
+      status: string;
+      data: { deleted: boolean; deleted_resumes: number; deleted_files: number };
+    }>("/api/v1/profile/data", { method: "DELETE", token });
     return res.data;
   },
 };

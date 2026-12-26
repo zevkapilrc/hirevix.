@@ -185,7 +185,7 @@ export function HighPerformerTemplate({ data, theme, font, spacing }: TemplatePr
         <UniversalExtraSections
           data={data}
           theme={theme}
-          renderedSections={["summary", "achievements", "experience", "skills", "projects", "languages"]}
+          renderedSections={["summary", "achievements", "experience", "projects", "education", "skills"]}
           headingCase="uppercase"
           dividerStyle="accent"
         />

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { useRouter } from "next/navigation";
@@ -13,7 +13,7 @@ import { LiveDocumentPreview, PaperSize } from "./components/LiveDocumentPreview
 import { DesignPanel } from "./components/DesignPanel";
 import { TemplatesPanel } from "./components/TemplatesPanel";
 import { ContentSidePanel } from "./components/ContentSidePanel";
-import { RightStudioPanel, RightStudioTab } from "./components/RightStudioPanel";
+import { StudioLeftRail, StudioRailTool } from "./components/StudioLeftRail";
 import { QualityAssistantDrawer } from "./components/QualityAssistantDrawer";
 import { TemplateCustomizerDrawer, CustomizerInitialTab } from "./components/TemplateCustomizerDrawer";
 import { FixMistakesDrawer } from "./components/FixMistakesDrawer";
@@ -22,6 +22,7 @@ import { RearrangeSectionsModal } from "./components/RearrangeSectionsModal";
 import { VersionManagerModal } from "./components/VersionManagerModal";
 import { AIStudioAssistantModal, AIStudioMode } from "./components/AIStudioAssistantModal";
 import { MobileBottomActionBar, MobileStudioMode } from "./components/MobileBottomActionBar";
+import { ResumeOnboardingModal } from "./components/ResumeOnboardingModal";
 import { useResumeVersions, ResumeVersion } from "./useResumeVersions";
 import { useResumeHistory } from "./useResumeHistory";
 import { useAutosave } from "./useAutosave";
@@ -29,6 +30,9 @@ import { evaluateResumeQuality } from "./qualityAssistant";
 import { evaluateBuilderATSReport } from "./atsEvaluation";
 import { extractAndAdaptResumeFile } from "./utils/uploadResumeToStudio";
 import { exportResumeSheetsToSelectablePdf } from "./utils/exportSelectablePdf";
+import { Eye, Download, Share2 } from "lucide-react";
+import { ShareModal } from "./components/ShareModal";
+import { buildDesignSettingsFromStore } from "./utils/designSettingsHelpers";
 import toast from "react-hot-toast";
 
 const ALL_SECTION_KEYS = CANONICAL_SECTION_METAS.map((m) => m.key);
@@ -72,6 +76,9 @@ export function ResumeStudioWorkspace({
     setParagraphSpacing,
     fontSize,
     setFontSize,
+    fontSizeStep,
+    bodyFontSizePt,
+    lineHeightValue,
     setColumnLayout,
     leftSections,
     setLeftSections,
@@ -90,6 +97,11 @@ export function ResumeStudioWorkspace({
     customColor,
     setCustomColor,
     showWatermark,
+    signatureType,
+    signatureUrl,
+    signatureWidthPx,
+    signaturePosition,
+    updateDesignSettings,
     atsSafeMode,
     setAtsSafeMode,
     resetForNewResume,
@@ -225,6 +237,61 @@ export function ResumeStudioWorkspace({
     });
   }, [commitCheckpoint, resetForNewResume]);
 
+  const designSettings = useMemo(
+    () =>
+      buildDesignSettingsFromStore({
+        marginLevel,
+        spacingLevel,
+        customColor,
+        font,
+        fontSizeStep,
+        bodyFontSizePt,
+        lineHeightValue,
+        columnLayout,
+        backgroundPattern,
+        atsSafeMode,
+        signatureType,
+        signatureUrl,
+        signatureWidthPx,
+        signaturePosition,
+        showWatermark,
+      }),
+    [
+      marginLevel,
+      spacingLevel,
+      customColor,
+      font,
+      fontSizeStep,
+      bodyFontSizePt,
+      lineHeightValue,
+      columnLayout,
+      backgroundPattern,
+      atsSafeMode,
+      signatureType,
+      signatureUrl,
+      signatureWidthPx,
+      signaturePosition,
+      showWatermark,
+    ]
+  );
+
+  // Restore persisted DesignSettings on mount if available
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("hirevix_resume_design_default");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          updateDesignSettings(parsed);
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+    // Run once on mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // ── Autosave ──
   const { status: saveStatus, lastSavedFormatted, forceSave: triggerSaveNow } = useAutosave({
     resumeData,
@@ -233,6 +300,7 @@ export function ResumeStudioWorkspace({
     font,
     spacing,
     docTitle,
+    designSettings,
   });
 
   // Keep active version persisted when saving
@@ -257,10 +325,8 @@ export function ResumeStudioWorkspace({
     });
   }, [resumeData, templateId, columnLayout, font, backgroundPattern, atsSafeMode]);
 
-  // ── Drawers, Panels & Canvas State ──
-  const [isContentPanelOpen, setIsContentPanelOpen] = useState(true);
-  const [isRightPanelOpen, setIsRightPanelOpen] = useState(false);
-  const [activeRightTab, setActiveRightTab] = useState<RightStudioTab>("design");
+  // ── Single Active Panel State (64px Rail + One 360px Panel) ──
+  const [activeRailTool, setActiveRailTool] = useState<StudioRailTool | null>("content");
   const [previewZoom, setPreviewZoom] = useState<number>(85);
   const [paperSize, setPaperSize] = useState<PaperSize>("a4");
   const [isQualityDrawerOpen, setIsQualityDrawerOpen] = useState(false);
@@ -271,6 +337,11 @@ export function ResumeStudioWorkspace({
   const [isRearrangeOpen, setIsRearrangeOpen] = useState(false);
   const [isRearrangeMode, setIsRearrangeMode] = useState(false);
   const [isVersionModalOpen, setIsVersionModalOpen] = useState(false);
+  const [isShareModalOpen, setIsShareModalOpen] = useState(false);
+  const [isOnboardingOpen, setIsOnboardingOpen] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return new URLSearchParams(window.location.search).get("onboarding") === "1";
+  });
   const [isPreviewVisible, setIsPreviewVisible] = useState(true);
   const [isUploadingResume, setIsUploadingResume] = useState(false);
 
@@ -350,39 +421,27 @@ export function ResumeStudioWorkspace({
     [rightPanelWidth]
   );
 
-  // Responsive viewport mode detection (Desktop >= 1024px, Tablet 768..1023px, Mobile < 768px)
+  // Responsive viewport mode detection (Desktop >= 1200px, Tablet 768..1199px, Mobile < 768px)
   const [viewportWidth, setViewportWidth] = useState<number>(1440);
-  const isTablet = viewportWidth >= 768 && viewportWidth < 1024;
+  const isTablet = viewportWidth >= 768 && viewportWidth < 1200;
   const isMobile = viewportWidth < 768;
 
   useEffect(() => {
     const syncBreakpoint = () => {
       const w = window.innerWidth;
       setViewportWidth(w);
-      if (w < 1024) {
-        setIsContentPanelOpen(false);
-        setIsRightPanelOpen(false);
-        if (w < 640) {
-          setPreviewZoom(Math.max(40, Math.floor(((w - 24) / 794) * 100)));
-        } else {
-          setPreviewZoom(Math.min(82, Math.floor(((w - 84) / 794) * 100)));
-        }
-      } else if (w < 1280) {
-        // Smaller desktop laptops: keep Left editor + generous Center canvas; Right drawer toggleable
-        setLeftPanelWidth(Math.round(Math.max(275, Math.min(320, w * 0.27))));
-        setIsContentPanelOpen(true);
-        setIsRightPanelOpen(false);
-        setPreviewZoom(Math.max(66, Math.min(82, Math.floor(((w - 380) / 794) * 100))));
+      if (w < 768) {
+        setActiveRailTool(null);
+        setPreviewZoom(Math.max(40, Math.floor(((w - 24) / 794) * 100)));
+      } else if (w < 1200) {
+        // Tablet (768-1199): slide-over 360px panel
+        setActiveRailTool(null);
+        setPreviewZoom(Math.min(82, Math.floor(((w - 96) / 794) * 100)));
       } else {
-        // Wide Desktop (>= 1280px): Flexible 3-panel composition (~26% left, remaining center, ~23.5% right)
-        const targetL = Math.round(Math.max(290, Math.min(380, w * 0.26)));
-        const targetR = Math.round(Math.max(265, Math.min(345, w * 0.235)));
-        setLeftPanelWidth(targetL);
-        setRightPanelWidth(targetR);
-        setIsContentPanelOpen(true);
-        setIsRightPanelOpen(true);
-        const availCenter = Math.max(460, w - targetL - targetR - 140);
-        setPreviewZoom(Math.max(60, Math.min(86, Math.floor((availCenter / 794) * 100))));
+        // Desktop (>= 1200): 64px rail + 360px panel + centered A4 preview
+        setActiveRailTool((prev) => prev || "content");
+        const availCenter = Math.max(460, w - 64 - 360 - 64);
+        setPreviewZoom(Math.max(60, Math.min(88, Math.floor((availCenter / 794) * 100))));
       }
     };
     syncBreakpoint();
@@ -390,18 +449,79 @@ export function ResumeStudioWorkspace({
     return () => window.removeEventListener("resize", syncBreakpoint);
   }, []);
 
-  // Lock background scroll & enable Escape key for Tablet overlay drawers
+  // Lock background scroll & enable Escape key for Tablet slide-over panel
   useEffect(() => {
-    if (!isTablet || (!isContentPanelOpen && !isRightPanelOpen)) return;
+    if (!isTablet || !activeRailTool) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setIsContentPanelOpen(false);
-        setIsRightPanelOpen(false);
+        setActiveRailTool(null);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [isTablet, isContentPanelOpen, isRightPanelOpen]);
+  }, [isTablet, activeRailTool]);
+
+  const handleSelectRailTool = useCallback(
+    (tool: StudioRailTool) => {
+      if (tool === "rearrange") {
+        setIsRearrangeOpen(true);
+        return;
+      }
+      if (tool === "fix-mistakes") {
+        setIsFixMistakesOpen(true);
+        return;
+      }
+      if (tool === "preview") {
+        setActiveRailTool(null);
+        return;
+      }
+      setActiveRailTool((prev) => (prev === tool ? null : tool));
+    },
+    []
+  );
+
+  // Restore user's last activity so they continue right where they stopped
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("hirevix_resume_last_activity");
+      if (!raw) return;
+      const activity = JSON.parse(raw) as {
+        activeSection?: string;
+        activeRailTool?: StudioRailTool | null;
+      };
+      if (activity.activeSection) {
+        setActiveSection(activity.activeSection);
+      }
+      if (
+        activity.activeRailTool === "content" ||
+        activity.activeRailTool === "design" ||
+        activity.activeRailTool === "templates" ||
+        activity.activeRailTool === null
+      ) {
+        setActiveRailTool(activity.activeRailTool);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  // Persist user's latest activity snapshot whenever they change section, tool, template, or content
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        "hirevix_resume_last_activity",
+        JSON.stringify({
+          docTitle,
+          activeSection,
+          activeRailTool,
+          templateId,
+          updatedAt: new Date().toISOString(),
+        })
+      );
+    } catch {
+      // ignore quota errors
+    }
+  }, [docTitle, activeSection, activeRailTool, templateId, resumeData]);
 
   // AI Assistant Modal State
   const [aiModal, setAiModal] = useState<{
@@ -608,8 +728,8 @@ export function ResumeStudioWorkspace({
   }, [resumeData, docTitle]);
 
   return (
-    <div className="flex flex-col h-full w-full bg-[#FFFFFF] text-navy-900 overflow-hidden print:h-auto print:overflow-visible relative select-none">
-      {/* ── 1. STUDIO HEADER (2-ROW SPACIOUS ENHANCV-GRADE TOP BAR) ── */}
+    <div className="flex flex-col h-full w-full bg-[#FFFFFF] text-[#18181B] overflow-hidden print:h-auto print:overflow-visible relative select-none">
+      {/* ── 1. SINGLE 56px TOP BAR ── */}
       <div className="print:hidden shrink-0">
         <StudioHeader
           docTitle={docTitle}
@@ -621,144 +741,108 @@ export function ResumeStudioWorkspace({
           canRedo={canRedo}
           onUndo={undo}
           onRedo={redo}
-          onOpenFixMistakes={() => setIsFixMistakesOpen(true)}
-          mistakesCount={mistakesCount}
-          onOpenCheckAndTailor={() => setIsCheckAndTailorOpen(true)}
-          onOpenRearrange={() => setIsRearrangeOpen(true)}
-          isRearrangeMode={isRearrangeOpen || isRearrangeMode}
+          onOpenCheck={() => setIsCheckAndTailorOpen(true)}
+          onOpenVersionManager={() => setIsVersionModalOpen(true)}
+          onManualSave={() => {
+            void triggerSaveNow();
+            toast.success("Progress saved to cloud activity.");
+          }}
+          onDownloadPDF={handleDownloadPDF}
+          isExportingPDF={isExportingPDF}
           onUploadResumeFile={handleUploadResumeFile}
           isUploadingResume={isUploadingResume}
           onClearFreshPage={handleClearFreshPage}
+          onOpenOnboarding={() => setIsOnboardingOpen(true)}
           hasAnalysisVersionTarget={hasAnalysisVersionTarget}
           savingVersion={savingVersion}
           onSaveFinalVersion={onSaveFinalVersion}
           syncingProfile={syncingProfile}
           onSyncLatestProfile={onSyncLatestProfile}
-          onOpenTemplates={() => {
-            setActiveRightTab("templates");
-            if (isMobile) setMobileMode("customize");
-            else {
-              if (isTablet) setIsContentPanelOpen(false);
-              setIsRightPanelOpen(true);
-            }
-          }}
-          onOpenDesign={() => {
-            setActiveRightTab("design");
-            if (isMobile) setMobileMode("customize");
-            else {
-              if (isTablet) setIsContentPanelOpen(false);
-              setIsRightPanelOpen(true);
-            }
-          }}
-          onOpenQualityAssistant={() => setIsQualityDrawerOpen(true)}
-          onOpenAIAssistant={handleGlobalAITrigger}
-          onOpenVersionManager={() => setIsVersionModalOpen(true)}
-          onOpenATSAnalyzer={() => {
-          setIsQualityDrawerOpen(false);
-          setIsCheckAndTailorOpen(true);
-        }}
-          onDownloadPDF={handleDownloadPDF}
-          isExportingPDF={isExportingPDF}
-          isPreviewVisible={isPreviewVisible}
-          onTogglePreview={() => setIsPreviewVisible(!isPreviewVisible)}
-          activeVersionTitle={activeVersion?.title}
-          isContentPanelOpen={isMobile ? mobileMode === "edit" : isContentPanelOpen}
-          onToggleContentPanel={() => {
-            if (isMobile) {
-              setMobileMode((prev) => (prev === "edit" ? "preview" : "edit"));
-            } else {
-              if (viewportWidth < 1366) setIsRightPanelOpen(false);
-              setIsContentPanelOpen((prev) => !prev);
-            }
-          }}
-          isRightPanelOpen={isMobile ? mobileMode === "customize" : isRightPanelOpen}
-          activeRightTab={activeRightTab}
-          onSelectRightTab={(tab) => {
-            if (isMobile) {
-              setActiveRightTab(tab);
-              setMobileMode("customize");
-              return;
-            }
-            if (isRightPanelOpen && activeRightTab === tab) {
-              setIsRightPanelOpen(false);
-            } else {
-              if (viewportWidth < 1366) setIsContentPanelOpen(false);
-              setActiveRightTab(tab);
-              setIsRightPanelOpen(true);
-            }
-          }}
-          zoom={previewZoom}
-          onChangeZoom={setPreviewZoom}
-          paperSize={paperSize}
-          onChangePaperSize={setPaperSize}
         />
       </div>
 
-      {/* ── 2. DESKTOP (>= 1024px 3-PANEL) & TABLET (768px-1023px DRAWER OVERLAYS) WORKSPACE ── */}
-      <div className="hidden md:flex flex-1 min-h-0 overflow-hidden relative print:hidden bg-[#FFFFFF]">
-        {/* Tablet Backdrop for Overlay Drawers (prevents background interaction/scroll when open on < 1024px) */}
-        {(isContentPanelOpen || isRightPanelOpen) && (
+      {/* ── 2. DESKTOP (>= 1200px) & TABLET (768-1199px): 64px LEFT RAIL + ONE 360px PANEL + CENTERED A4 PREVIEW ── */}
+      <div className="hidden md:flex flex-1 min-h-0 overflow-hidden relative print:hidden bg-[#F4F4F5]">
+        <StudioLeftRail
+          activeTool={activeRailTool}
+          onSelectTool={handleSelectRailTool}
+          qualityScore={liveAtsReport.overall_score}
+          mistakesCount={mistakesCount}
+        />
+
+        {/* Tablet Backdrop for Slide-Over 360px Panel */}
+        {isTablet && activeRailTool && (
           <div
-            onClick={() => {
-              setIsContentPanelOpen(false);
-              setIsRightPanelOpen(false);
-            }}
+            onClick={() => setActiveRailTool(null)}
             onWheel={(e) => e.stopPropagation()}
             data-lenis-prevent="true"
-            className="lg:hidden absolute inset-0 bg-[#000000]/25 backdrop-blur-[1px] z-30 overscroll-none touch-none"
+            className="fixed inset-0 top-14 bg-[#000000]/25 backdrop-blur-[1px] z-30 overscroll-none touch-none"
             aria-hidden="true"
           />
         )}
 
-        {/* LEFT SIDE: Inline on >= 1024px Desktop, Slide-Over Drawer on 768px-1023px Tablet */}
+        {/* Single 360px Left Active Panel (Content | Design | Templates) */}
         <AnimatePresence initial={false}>
-          {isContentPanelOpen && (
-            <motion.div
-              key="left-content-sidebar"
+          {(activeRailTool === "content" ||
+            activeRailTool === "design" ||
+            activeRailTool === "templates") && (
+            <motion.aside
+              key="studio-single-panel"
+              data-testid="studio-active-panel"
               initial={{ width: 0, opacity: 0 }}
-              animate={{ width: "auto", opacity: 1 }}
+              animate={{ width: activeRailTool === "design" ? 340 : 360, opacity: 1 }}
               exit={{ width: 0, opacity: 0 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="h-full shrink-0 overflow-hidden flex md:absolute md:inset-y-0 md:left-0 md:z-40 lg:static lg:z-10"
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="h-full shrink-0 overflow-hidden bg-white border-r border-[#E4E4E7] flex flex-col md:absolute md:inset-y-0 md:left-16 md:z-40 xl:static xl:z-10 shadow-xl xl:shadow-none"
             >
-              <motion.div
-                initial={{ x: -28 }}
-                animate={{ x: 0 }}
-                exit={{ x: -28 }}
-                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full flex"
+              <div
+                className={`${
+                  activeRailTool === "design" ? "w-[340px]" : "w-[360px]"
+                } h-full flex flex-col min-h-0 overflow-hidden`}
               >
-                <ContentSidePanel
-                  activeSection={activeSection}
-                  onSelectSection={setActiveSection}
-                  sectionOrder={activeSectionOrder}
-                  hiddenSections={hiddenSections}
-                  onToggleSectionVisibility={handleToggleSectionVisibility}
-                  resumeData={resumeData}
-                  onUpdateResumeData={(updater) => setResumeData(updater(resumeData))}
-                  onAddCustomSection={handleAddCustomSection}
-                  onOpenAIAssistant={handleOpenAIAssistant}
-                  onClose={() => setIsContentPanelOpen(false)}
-                  style={!isTablet ? { width: `${leftPanelWidth}px` } : undefined}
-                  className={isTablet ? "w-[320px] max-w-[88vw] shadow-2xl" : ""}
-                />
-                {!isTablet && (
-                  <div
-                    role="separator"
-                    aria-orientation="vertical"
-                    aria-label="Resize left editor panel"
-                    onMouseDown={startResizeLeft}
-                    className="hidden lg:block w-1 hover:w-1.5 bg-transparent hover:bg-[#5F4A8B]/25 cursor-col-resize transition-colors shrink-0"
-                    title="Drag to resize editor width"
+                {activeRailTool === "content" && (
+                  <ContentSidePanel
+                    activeSection={activeSection}
+                    onSelectSection={setActiveSection}
+                    sectionOrder={activeSectionOrder}
+                    onReorderSections={(nextOrder) => {
+                      setActiveSectionOrder(nextOrder);
+                      setStoreSectionOrder(nextOrder as SectionId[]);
+                    }}
+                    hiddenSections={hiddenSections}
+                    onToggleSectionVisibility={handleToggleSectionVisibility}
+                    resumeData={resumeData}
+                    onUpdateResumeData={(updater) => setResumeData(updater(resumeData))}
+                    onAddCustomSection={handleAddCustomSection}
+                    onOpenAIAssistant={handleOpenAIAssistant}
+                    onClose={() => setActiveRailTool(null)}
+                    className="w-full flex-1 border-r-0"
                   />
                 )}
-              </motion.div>
-            </motion.div>
+                {activeRailTool === "design" && (
+                  <DesignPanel
+                    embedded
+                    canUndo={canUndo}
+                    canRedo={canRedo}
+                    onUndo={undo}
+                    onRedo={redo}
+                    onBeforeHistoryChange={commitCheckpoint}
+                    onClose={() => setActiveRailTool(null)}
+                  />
+                )}
+                {activeRailTool === "templates" && (
+                  <TemplatesPanel
+                    embedded
+                    onClose={() => setActiveRailTool(null)}
+                  />
+                )}
+              </div>
+            </motion.aside>
           )}
         </AnimatePresence>
 
-        {/* CENTER: Strictly Centered Live A4 Resume Stage */}
-        <main className="flex-1 min-w-0 h-full overflow-hidden flex flex-col bg-[#F5F5F7]">
+        {/* Centered A4 Preview (scrolls independently) */}
+        <main className="flex-1 min-w-0 h-full overflow-hidden flex flex-col bg-[#F4F4F5]">
           <LiveDocumentPreview
             resumeData={resumeData}
             hiddenSections={hiddenSections}
@@ -766,17 +850,11 @@ export function ResumeStudioWorkspace({
             themeId={themeId}
             font={font}
             spacing={spacing}
-            isExpanded={!isContentPanelOpen && !isRightPanelOpen}
-            onToggleExpand={() => {
-              const anyOpen = isContentPanelOpen || isRightPanelOpen;
-              setIsContentPanelOpen(!anyOpen);
-              setIsRightPanelOpen(!anyOpen);
-            }}
-            onOpenCustomizer={() => {
-              setActiveRightTab("design");
-              if (isTablet) setIsContentPanelOpen(false);
-              setIsRightPanelOpen(true);
-            }}
+            isExpanded={!activeRailTool}
+            onToggleExpand={() =>
+              setActiveRailTool((prev) => (prev ? null : "content"))
+            }
+            onOpenCustomizer={() => setActiveRailTool("design")}
             onDownloadPDF={handleDownloadPDF}
             isExportingPDF={isExportingPDF}
             onAddSection={handleAddCustomSection}
@@ -787,138 +865,123 @@ export function ResumeStudioWorkspace({
             onOpenAI={handleGlobalAITrigger}
             qualityScore={liveAtsReport.overall_score}
             onUpdateResumeData={(updater) => setResumeData(updater(resumeData))}
-            onFocusSection={(secKey) => setActiveSection(secKey)}
+            onFocusSection={(secKey) => {
+              setActiveSection(secKey);
+              setActiveRailTool("content");
+            }}
             onOpenAIAssistant={handleOpenAIAssistant}
             zoom={previewZoom}
             onChangeZoom={setPreviewZoom}
             paperSize={paperSize}
             onChangePaperSize={setPaperSize}
-            hideToolbar={true}
+            hideToolbar={false}
           />
         </main>
-
-        {/* RIGHT SIDE: Inline on >= 1024px Desktop, Slide-Over Drawer on 768px-1023px Tablet */}
-        <AnimatePresence initial={false}>
-          {isRightPanelOpen && (
-            <motion.div
-              key="right-studio-sidebar"
-              initial={{ width: 0, opacity: 0 }}
-              animate={{ width: "auto", opacity: 1 }}
-              exit={{ width: 0, opacity: 0 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="h-full shrink-0 overflow-hidden flex md:absolute md:inset-y-0 md:right-0 md:z-40 lg:static lg:z-10"
-            >
-              <motion.div
-                initial={{ x: 28 }}
-                animate={{ x: 0 }}
-                exit={{ x: 28 }}
-                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full flex"
-              >
-                {!isTablet && (
-                  <div
-                    role="separator"
-                    aria-orientation="vertical"
-                    aria-label="Resize right design panel"
-                    onMouseDown={startResizeRight}
-                    className="hidden lg:block w-1 hover:w-1.5 bg-transparent hover:bg-[#5F4A8B]/25 cursor-col-resize transition-colors shrink-0"
-                    title="Drag to resize design panel width"
-                  />
-                )}
-                <RightStudioPanel
-                  activeTab={activeRightTab}
-                  onSelectTab={setActiveRightTab}
-                  onClose={() => setIsRightPanelOpen(false)}
-                  style={!isTablet ? { width: `${rightPanelWidth}px` } : undefined}
-                  className={isTablet ? "w-[310px] max-w-[88vw] shadow-2xl" : ""}
-                />
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
 
-      {/* ── 3. MOBILE WORKSPACE (< 768px — REUSES FULL-FIDELITY LEFT, CENTER & RIGHT PANELS) ── */}
-      <div className="md:hidden flex-1 flex flex-col min-h-0 overflow-hidden pb-16 print:hidden bg-[#FFFFFF]">
-        {/* Mobile Mode 1: Fullscreen Mobile Content Editor + Sticky Done Footer */}
-        {mobileMode === "edit" && (
-          <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
-            <ContentSidePanel
-              activeSection={activeSection}
-              onSelectSection={setActiveSection}
-              sectionOrder={activeSectionOrder}
-              hiddenSections={hiddenSections}
-              onToggleSectionVisibility={handleToggleSectionVisibility}
-              resumeData={resumeData}
-              onUpdateResumeData={(updater) => setResumeData(updater(resumeData))}
-              onAddCustomSection={handleAddCustomSection}
-              onOpenAIAssistant={handleOpenAIAssistant}
-              onClose={() => setMobileMode("preview")}
-              className="w-full flex-1 border-r-0"
-            />
-            <div className="px-3 py-2 bg-white border-t border-[#E6E1EC] flex items-center justify-between gap-2 shrink-0">
-              <span className="text-[11px] font-medium text-[#7E778B] truncate">
-                Changes sync live to preview
-              </span>
-              <button
-                type="button"
-                onClick={() => setMobileMode("preview")}
-                className="h-8 px-4 rounded-lg bg-[#5F4A8B] text-white text-xs font-semibold border-none cursor-pointer shrink-0"
-              >
-                Done · Preview
-              </button>
+      {/* ── 3. MOBILE WORKSPACE (< 768px): FULL PREVIEW + BOTTOM SHEETS ── */}
+      <div className="md:hidden flex-1 flex flex-col min-h-0 overflow-hidden pb-14 print:hidden bg-[#F4F4F5]">
+        <div className={isMobileFullscreen ? "fixed inset-0 z-50 bg-white flex flex-col" : "flex-1 flex flex-col min-h-0 overflow-hidden"}>
+          <LiveDocumentPreview
+            resumeData={resumeData}
+            hiddenSections={hiddenSections}
+            templateId={templateId}
+            themeId={themeId}
+            font={font}
+            spacing={spacing}
+            isExpanded={isMobileFullscreen}
+            onToggleExpand={() => setIsMobileFullscreen((v) => !v)}
+            onOpenCustomizer={() => setMobileMode("design")}
+            onDownloadPDF={handleDownloadPDF}
+            isExportingPDF={isExportingPDF}
+            onAddSection={handleAddCustomSection}
+            onRearrange={() => setIsRearrangeOpen(true)}
+            isRearrangeMode={isRearrangeMode}
+            onToggleRearrangeMode={() => setIsRearrangeMode((prev) => !prev)}
+            onToggleSectionVisibility={handleToggleSectionVisibility}
+            onOpenAI={handleGlobalAITrigger}
+            qualityScore={liveAtsReport.overall_score}
+            onUpdateResumeData={(updater) => setResumeData(updater(resumeData))}
+            onFocusSection={(secKey) => {
+              setActiveSection(secKey);
+              setMobileMode("content");
+            }}
+            onOpenAIAssistant={handleOpenAIAssistant}
+            zoom={previewZoom}
+            onChangeZoom={setPreviewZoom}
+            paperSize={paperSize}
+            onChangePaperSize={setPaperSize}
+            hideToolbar={false}
+          />
+        </div>
+
+        {/* Mobile Bottom Sheet for Content / Design / Templates */}
+        {(mobileMode === "content" ||
+          mobileMode === "design" ||
+          mobileMode === "templates") && (
+          <div
+            data-testid={`mobile-sheet-${mobileMode}`}
+            className="fixed inset-0 z-50 flex flex-col justify-end bg-[#000000]/35 backdrop-blur-[1px]"
+            onClick={() => setMobileMode("preview")}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-h-[85dvh] bg-white rounded-t-2xl border-t border-[#E4E4E7] shadow-2xl flex flex-col overflow-hidden pb-[env(safe-area-inset-bottom)]"
+            >
+              <div className="px-4 py-2.5 border-b border-[#E4E4E7] flex items-center justify-between shrink-0 bg-white">
+                <div className="flex items-center gap-2">
+                  <span className="w-8 h-1 rounded-full bg-[#D4D4D8] block" />
+                  <span className="text-sm font-semibold text-[#18181B] capitalize">
+                    {mobileMode}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMobileMode("preview")}
+                  className="min-h-[36px] px-3 rounded-lg bg-[#174C3C] hover:bg-[#123D30] text-white text-xs font-semibold border-none cursor-pointer"
+                >
+                  Done
+                </button>
+              </div>
+              <div className="flex-1 min-h-0 h-full overflow-hidden flex flex-col">
+                {mobileMode === "content" && (
+                  <ContentSidePanel
+                    activeSection={activeSection}
+                    onSelectSection={setActiveSection}
+                    sectionOrder={activeSectionOrder}
+                    onReorderSections={(nextOrder) => {
+                      setActiveSectionOrder(nextOrder);
+                      setStoreSectionOrder(nextOrder as SectionId[]);
+                    }}
+                    hiddenSections={hiddenSections}
+                    onToggleSectionVisibility={handleToggleSectionVisibility}
+                    resumeData={resumeData}
+                    onUpdateResumeData={(updater) => setResumeData(updater(resumeData))}
+                    onAddCustomSection={handleAddCustomSection}
+                    onOpenAIAssistant={handleOpenAIAssistant}
+                    onClose={() => setMobileMode("preview")}
+                    className="w-full flex-1 border-r-0"
+                  />
+                )}
+                {mobileMode === "design" && (
+                  <DesignPanel
+                    embedded
+                    canUndo={canUndo}
+                    canRedo={canRedo}
+                    onUndo={undo}
+                    onRedo={redo}
+                    onBeforeHistoryChange={commitCheckpoint}
+                    onClose={() => setMobileMode("preview")}
+                  />
+                )}
+                {mobileMode === "templates" && (
+                  <TemplatesPanel
+                    embedded
+                    onClose={() => setMobileMode("preview")}
+                  />
+                )}
+              </div>
             </div>
-          </div>
-        )}
-
-        {/* Mobile Mode 2: Complete Center LiveDocumentPreview (Auto-Scaled A4, Multi-page, Zoom, Rearrange, PDF, Fullscreen) */}
-        {mobileMode === "preview" && (
-          <div className={isMobileFullscreen ? "fixed inset-0 z-50 bg-white flex flex-col" : "flex-1 flex flex-col min-h-0 overflow-hidden"}>
-            <LiveDocumentPreview
-              resumeData={resumeData}
-              hiddenSections={hiddenSections}
-              templateId={templateId}
-              themeId={themeId}
-              font={font}
-              spacing={spacing}
-              isExpanded={isMobileFullscreen}
-              onToggleExpand={() => setIsMobileFullscreen((v) => !v)}
-              onOpenCustomizer={() => {
-                setActiveRightTab("design");
-                setMobileMode("customize");
-              }}
-              onDownloadPDF={handleDownloadPDF}
-              isExportingPDF={isExportingPDF}
-              onAddSection={handleAddCustomSection}
-              onRearrange={() => setIsRearrangeOpen(true)}
-              isRearrangeMode={isRearrangeMode}
-              onToggleRearrangeMode={() => setIsRearrangeMode((prev) => !prev)}
-              onToggleSectionVisibility={handleToggleSectionVisibility}
-              onOpenAI={handleGlobalAITrigger}
-              qualityScore={liveAtsReport.overall_score}
-              onUpdateResumeData={(updater) => setResumeData(updater(resumeData))}
-              onFocusSection={(secKey) => {
-                setActiveSection(secKey);
-                setMobileMode("edit");
-              }}
-              onOpenAIAssistant={handleOpenAIAssistant}
-              zoom={previewZoom}
-              onChangeZoom={setPreviewZoom}
-              paperSize={paperSize}
-              onChangePaperSize={setPaperSize}
-            />
-          </div>
-        )}
-
-        {/* Mobile Mode 3: Complete RightStudioPanel (Design & Font + All 15 Templates, Zero Simplified Subset) */}
-        {mobileMode === "customize" && (
-          <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
-            <RightStudioPanel
-              activeTab={activeRightTab}
-              onSelectTab={setActiveRightTab}
-              onClose={() => setMobileMode("preview")}
-              className="w-full flex-1 border-l-0"
-            />
           </div>
         )}
       </div>
@@ -926,10 +989,18 @@ export function ResumeStudioWorkspace({
       {/* ── 4. MOBILE BOTTOM ACTION BAR ── */}
       <MobileBottomActionBar
         activeMode={mobileMode}
-        onSelectMode={setMobileMode}
-        onOpenAI={handleGlobalAITrigger}
+        onSelectMode={(mode) => {
+          if (mode === "ai") {
+            handleGlobalAITrigger();
+            return;
+          }
+          if (mode === "check") {
+            setIsCheckAndTailorOpen(true);
+            return;
+          }
+          setMobileMode(mode);
+        }}
         qualityScore={liveAtsReport.overall_score}
-        onOpenQuality={() => setIsCheckAndTailorOpen(true)}
       />
 
       {/* ── 5. DRAWERS & MODALS ── */}
@@ -991,6 +1062,11 @@ export function ResumeStudioWorkspace({
           atsSafeMode,
         }}
         onOpenFullReport={() => router.push("/resume/analyze")}
+        onNavigateToSection={(target) => {
+          setActiveSection(target);
+          setActiveRailTool("content");
+        }}
+        onOpenAiFix={() => setIsFixMistakesOpen(true)}
       />
 
       <RearrangeSectionsModal
@@ -1016,6 +1092,35 @@ export function ResumeStudioWorkspace({
         onDeleteVersion={deleteVersion}
       />
 
+      <ResumeOnboardingModal
+        isOpen={isOnboardingOpen}
+        onClose={() => setIsOnboardingOpen(false)}
+        onUploadFile={handleUploadResumeFile}
+        onStartBlank={(role) => {
+          resetForNewResume();
+          if (role) {
+            const current = useTemplateEngineStore.getState().resumeData;
+            setResumeData({
+              ...current,
+              personalInfo: { ...current.personalInfo, professionalTitle: role },
+            });
+          }
+        }}
+        onApplyTargetRole={(role) => {
+          setResumeData({
+            ...resumeData,
+            personalInfo: { ...resumeData.personalInfo, professionalTitle: role },
+          });
+        }}
+        onSyncProfile={
+          onSyncLatestProfile
+            ? async () => {
+                onSyncLatestProfile();
+              }
+            : undefined
+        }
+      />
+
       <AIStudioAssistantModal
         isOpen={aiModal.isOpen}
         originalText={aiModal.originalText}
@@ -1032,6 +1137,12 @@ export function ResumeStudioWorkspace({
           commitCheckpoint();
           setResumeData(next);
         }}
+      />
+
+      <ShareModal
+        isOpen={isShareModalOpen}
+        onClose={() => setIsShareModalOpen(false)}
+        documentTitle={docTitle}
       />
 
       {/* ── 6. PRINT ONLY RENDERER (Clean High-Fidelity Multi-Page PDF Source) ── */}

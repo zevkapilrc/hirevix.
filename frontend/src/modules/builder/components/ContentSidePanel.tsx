@@ -25,6 +25,10 @@ import {
   Globe2,
   FileCode2,
   Layers,
+  GripVertical,
+  ArrowUp,
+  ArrowDown,
+  Trash2,
 } from "lucide-react";
 import { ResumeData } from "@/src/modules/templates/types/template-types";
 import { CANONICAL_SECTION_METAS } from "./SectionNavRail";
@@ -35,6 +39,7 @@ interface ContentSidePanelProps {
   activeSection: string;
   onSelectSection: (sectionKey: string) => void;
   sectionOrder: string[];
+  onReorderSections?: (newOrder: string[]) => void;
   hiddenSections: string[];
   onToggleSectionVisibility: (sectionKey: string) => void;
   resumeData: ResumeData;
@@ -288,6 +293,7 @@ export function ContentSidePanel({
   activeSection,
   onSelectSection,
   sectionOrder,
+  onReorderSections,
   hiddenSections,
   onToggleSectionVisibility,
   resumeData,
@@ -298,6 +304,68 @@ export function ContentSidePanel({
   className = "",
   style,
 }: ContentSidePanelProps) {
+  const [openSectionKey, setOpenSectionKey] = useState<string | null>(activeSection || "personalInfo");
+  const [draggedIdx, setDraggedIdx] = useState<number | null>(null);
+  const [dragOverIdx, setDragOverIdx] = useState<number | null>(null);
+  const [confirmDeleteKey, setConfirmDeleteKey] = useState<string | null>(null);
+  const [addMenuOpen, setAddMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (activeSection) {
+      setOpenSectionKey(activeSection);
+    }
+  }, [activeSection]);
+
+  const moveSectionByOffset = (idx: number, delta: -1 | 1) => {
+    const nextIdx = idx + delta;
+    if (nextIdx < 0 || nextIdx >= orderedSections.length) return;
+    const copy = [...orderedSections];
+    const [moved] = copy.splice(idx, 1);
+    copy.splice(nextIdx, 0, moved);
+    onReorderSections?.(copy);
+  };
+
+  const handleClearSectionData = (secKey: string) => {
+    onUpdateResumeData((prev) => {
+      switch (secKey) {
+        case "summary":
+          return { ...prev, summary: "" };
+        case "experience":
+          return { ...prev, experience: [] };
+        case "education":
+          return { ...prev, education: [] };
+        case "technicalSkills":
+          return {
+            ...prev,
+            skills: { ...prev.skills, technical: [], frameworks: [], tools: [], languages: [] },
+          };
+        case "softSkills":
+          return { ...prev, skills: { ...prev.skills, soft: [] } };
+        case "projects":
+          return { ...prev, projects: [] };
+        case "certifications":
+          return { ...prev, certifications: [] };
+        case "internships":
+          return { ...prev, internships: [] };
+        case "achievements":
+          return { ...prev, achievements: [] };
+        case "publications":
+          return { ...prev, publications: [] };
+        case "volunteer":
+          return { ...prev, volunteer: [] };
+        case "languages":
+          return { ...prev, languages: [] };
+        case "customSections":
+          return { ...prev, customSections: [] };
+        default:
+          return prev;
+      }
+    });
+    if (!hiddenSections.includes(secKey)) {
+      onToggleSectionVisibility(secKey);
+    }
+    setConfirmDeleteKey(null);
+  };
   const [menuOpen, setMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const tabStripRef = useRef<HTMLDivElement>(null);
@@ -386,19 +454,16 @@ export function ContentSidePanel({
       aria-label="Resume Content Editor"
       data-lenis-prevent="true"
       style={style}
-      className={`shrink-0 border-r border-[#E6E1EC] bg-[#FAF9FB] flex flex-col h-full min-h-0 overflow-hidden z-10 ${className || "w-[330px] xl:w-[375px]"}`}
+      className={`shrink-0 border-r border-[#E4E4E7] bg-[#FFFFFF] flex flex-col h-full min-h-0 overflow-hidden z-10 ${className || "w-[360px]"}`}
     >
-      {/* ── 1. COMPACT PANEL HEADER (Desktop/Tablet) ── */}
-      <div className="hidden md:flex flex-col border-b border-[#E6E1EC] bg-white shrink-0">
-        <div className="h-9 px-3 flex items-center justify-between">
-          <div className="flex items-center gap-1.5 min-w-0">
-            <div className="w-5 h-5 rounded-md bg-[#5F4A8B] text-white flex items-center justify-center shrink-0">
-              <Layers className="w-3 h-3 stroke-[2.2]" />
-            </div>
-            <span className="text-xs font-semibold text-[#28252D] tracking-tight truncate">
-              Content Editor
+      {/* ── 1. PANEL HEADER (Desktop/Tablet) ── */}
+      <div className="hidden md:flex flex-col border-b border-[#E4E4E7] bg-white shrink-0">
+        <div className="h-11 px-3.5 flex items-center justify-between">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-sm font-semibold text-[#18181B] truncate">
+              Content
             </span>
-            <span className="px-1.5 py-0.5 rounded-full bg-[#F4F0FA] border border-[#E6E1EC] text-[#5F4A8B] text-[10px] font-semibold tabular-nums">
+            <span className="px-2 py-0.5 rounded-full bg-[#F4F4F5] text-[#52525B] text-xs font-medium tabular-nums">
               {completedCount}/{orderedSections.length}
             </span>
           </div>
@@ -406,379 +471,89 @@ export function ContentSidePanel({
           <div className="flex items-center gap-1 shrink-0">
             <button
               type="button"
-              onClick={onAddCustomSection}
-              className="h-6 px-2 rounded-md bg-[#FAF8F5] hover:bg-[#EFEBF5] border border-[#E6E1EC] text-[#5F4A8B] text-[10.5px] font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
-              title="Add Custom Section"
+              data-testid="content-add-section-btn"
+              onClick={() => setAddMenuOpen((v) => !v)}
+              className="h-8 px-2.5 rounded-lg bg-[#F5F3FF] hover:bg-[#EDE9FE] text-[#6D28D9] text-xs font-semibold inline-flex items-center gap-1 transition-colors duration-150 cursor-pointer border-none"
+              title="Add section"
             >
-              <Plus className="w-3 h-3 stroke-[2.2]" />
-              <span>Section</span>
+              <Plus className="w-3.5 h-3.5" />
+              <span>Add section</span>
             </button>
 
             {onClose && (
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1 rounded-md text-[#7E778B] hover:text-[#28252D] hover:bg-[#FAF8F5] transition-colors cursor-pointer border-none bg-transparent"
-                title="Collapse Editor"
-                aria-label="Close"
+                className="w-8 h-8 rounded-lg text-[#71717A] hover:text-[#18181B] hover:bg-[#F4F4F5] transition-colors duration-150 cursor-pointer border-none bg-transparent inline-flex items-center justify-center"
+                title="Collapse panel"
+                aria-label="Close panel"
               >
-                <X className="w-3.5 h-3.5 stroke-[2.1]" />
+                <X className="w-4 h-4" />
               </button>
             )}
           </div>
         </div>
-        <div className="h-[2px] w-full bg-[#EFEBF5]">
+        <div className="h-[2px] w-full bg-[#F4F4F5]">
           <div
-            className="h-full bg-[#5F4A8B] transition-all duration-300"
+            className="h-full bg-[#6D28D9] transition-all duration-200"
             style={{ width: `${completionPct}%` }}
           />
         </div>
       </div>
 
-      {/* ── 2. SECTION PILLS STRIP & POPOVER ANCHOR ── */}
-      <div ref={dropdownRef} className="relative shrink-0">
-        {/* Desktop/Tablet Polished Section Pill Rail */}
-        <div className="hidden md:flex border-b border-[#E6E1EC] bg-[#FAF8FC] items-center px-1 py-1 gap-1">
-          <button
-            type="button"
-            onClick={() => scrollTabs(-1)}
-            className="w-6 h-6 rounded-md text-[#575163] hover:text-[#28252D] hover:bg-[#EFEBF5] bg-transparent border border-transparent hover:border-[#E6E1EC] cursor-pointer shrink-0 inline-flex items-center justify-center transition-colors"
-            title="Slide left"
-            aria-label="Slide sections left"
-          >
-            <ChevronLeft className="w-3.5 h-3.5 stroke-[2.3]" />
-          </button>
-
-          <div
-            ref={tabStripRef}
-            data-testid="content-sliding-tabs"
-            className="flex-1 min-w-0 flex items-center gap-1 px-0.5 overflow-x-auto no-scrollbar scroll-smooth"
-          >
-            {SLIDING_TAB_ORDER.map((secKey) => {
-              const v = SECTION_VISUALS[secKey];
-              const TabIcon = v?.icon || FileText;
-              const isSelected = activeSection === secKey;
-              const isHidden = hiddenSections.includes(secKey);
-              const stats = getSectionStats(secKey, resumeData);
-              return (
-                <button
-                  key={secKey}
-                  type="button"
-                  data-tab-key={secKey}
-                  onClick={() => onSelectSection(secKey)}
-                  className={`h-7 px-2.5 rounded-lg text-[11px] whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-all cursor-pointer border ${
-                    isSelected
-                      ? "bg-[#5F4A8B] text-white border-[#5F4A8B] font-semibold shadow-2xs"
-                      : isHidden
-                      ? "bg-[#FFFFFF]/70 border-[#E6E1EC]/70 text-[#94A3B8] line-through font-medium"
-                      : stats.hasData
-                      ? "bg-[#FFFFFF] border-[#E6E1EC] text-[#28252D] hover:border-[#5F4A8B]/45 font-medium"
-                      : "bg-transparent border-transparent text-[#7E778B] hover:bg-[#FFFFFF] hover:text-[#28252D] font-medium"
-                  }`}
-                >
-                  <TabIcon className={`w-3 h-3 shrink-0 ${isSelected ? "text-white" : "text-[#5F4A8B]"}`} />
-                  <span>{v?.short || secKey}</span>
-                  <span
-                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                      isSelected
-                        ? "bg-white/85"
-                        : isHidden
-                        ? "bg-amber-400"
-                        : stats.hasData
-                        ? "bg-emerald-500"
-                        : "bg-[#CBD5E1]"
-                    }`}
-                  />
-                </button>
-              );
-            })}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => scrollTabs(1)}
-            className="w-6 h-6 rounded-md text-[#575163] hover:text-[#28252D] hover:bg-[#EFEBF5] bg-transparent border border-transparent hover:border-[#E6E1EC] cursor-pointer shrink-0 inline-flex items-center justify-center transition-colors"
-            title="Slide right"
-            aria-label="Slide sections right"
-          >
-            <ChevronRight className="w-3.5 h-3.5 stroke-[2.3]" />
-          </button>
-        </div>
-
-        {/* Mobile Compact Pill Bar (< md): Replaces stacked headers cleanly */}
-        <div className="md:hidden border-b border-[#E6E1EC] bg-[#F7F5F2]/65 px-2.5 py-2 flex items-center gap-1.5">
-          <button
-            type="button"
-            data-testid="mobile-all-sections-btn"
-            onClick={() => setMenuOpen((o) => !o)}
-            className={`h-8 px-2.5 rounded-full border text-[11px] font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer transition-colors ${
-              menuOpen
-                ? "bg-[#5F4A8B] text-white border-[#5F4A8B]"
-                : "bg-[#FFFFFF] text-[#28252D] border-[#E6E1EC]"
-            }`}
-            title="View all 14 sections"
-          >
-            <Layers className="w-3.5 h-3.5" />
-            <span className="tabular-nums">{completedCount}/{orderedSections.length}</span>
-          </button>
-
-          <div
-            data-testid="mobile-section-pills"
-            className="flex-1 min-w-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth"
-          >
-            {SLIDING_TAB_ORDER.map((secKey) => {
-              const v = SECTION_VISUALS[secKey];
-              const isSelected = activeSection === secKey;
-              const isHidden = hiddenSections.includes(secKey);
-              const stats = getSectionStats(secKey, resumeData);
-              return (
-                <button
-                  key={secKey}
-                  type="button"
-                  data-tab-key={secKey}
-                  onClick={() => onSelectSection(secKey)}
-                  className={`h-8 px-3 rounded-full text-[11.5px] whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-all cursor-pointer border ${
-                    isSelected
-                      ? `${v?.pillActiveBg || "bg-[#5F4A8B] text-white border-[#5F4A8B]"} font-bold shadow-xs`
-                      : isHidden
-                      ? "bg-[#FFFFFF]/70 text-[#94A3B8] border-[#E6E1EC] line-through font-medium"
-                      : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC] font-semibold"
-                  }`}
-                >
-                  <span
-                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                      isSelected
-                        ? "bg-white/90"
-                        : isHidden
-                        ? "bg-amber-400"
-                        : stats.hasData
-                        ? "bg-emerald-500"
-                        : "bg-[#CBD5E1]"
-                    }`}
-                  />
-                  <span>{v?.short || secKey}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <button
-            type="button"
-            onClick={onAddCustomSection}
-            className="h-8 w-8 rounded-full bg-[#FFFFFF] border border-[#E6E1EC] text-[#5F4A8B] inline-flex items-center justify-center shrink-0 cursor-pointer"
-            title="Add Custom Section"
-            aria-label="Add Custom Section"
-          >
-            <Plus className="w-3.5 h-3.5 stroke-[2.4]" />
-          </button>
-        </div>
-
-        {/* Mobile Ultra-Slim Active Section Context Bar (< md) */}
-        <div className="md:hidden px-3 py-1.5 bg-[#FFFFFF] border-b border-[#E6E1EC] flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <div className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 ${activeVisual.badgeBg} ${activeVisual.badgeText} ${activeVisual.ringClass}`}>
-              <ActiveIcon className="w-3.5 h-3.5 stroke-[2.1]" />
-            </div>
-            <span className="text-xs font-bold text-[#28252D] truncate">
-              {activeVisual.full}
+      {/* ── ADD SECTION PICKER ── */}
+      {addMenuOpen && (
+        <div
+          data-testid="content-add-section-menu"
+          className="px-3 py-2.5 bg-[#FAFAFA] border-b border-[#E4E4E7] space-y-2 shrink-0"
+        >
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold text-[#18181B]">
+              Add or show section
             </span>
-            {typeof activeStats.count === "number" && (
-              <span className={`px-1.5 py-0.2 rounded-md text-[10px] font-bold tabular-nums ${activeVisual.badgeBg} ${activeVisual.badgeText}`}>
-                {activeStats.count}
-              </span>
-            )}
+            <button
+              type="button"
+              onClick={() => {
+                setAddMenuOpen(false);
+                onAddCustomSection();
+              }}
+              className="h-7 px-2.5 rounded-lg bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs font-semibold border-none cursor-pointer inline-flex items-center gap-1"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>Custom section</span>
+            </button>
           </div>
-
-          <div className="flex items-center gap-1.5 shrink-0">
-            {canRunAI && (
-              <button
-                type="button"
-                onClick={handleHeaderAIPolish}
-                className="h-7 px-2.5 rounded-lg bg-[#F7F5F2] text-[#5F4A8B] border border-[#E6E1EC] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
-              >
-                <Sparkles className="w-3 h-3" />
-                <span>AI Polish</span>
-              </button>
-            )}
-            {activeSection !== "personalInfo" && (
-              <button
-                type="button"
-                onClick={() => onToggleSectionVisibility(activeSection)}
-                className={`h-7 w-7 rounded-lg border inline-flex items-center justify-center cursor-pointer ${
-                  isCurrentHidden
-                    ? "bg-[#FEF8D4] text-[#5F4A8B] border-[#E6E1EC]"
-                    : "bg-[#FFFFFF] text-[#575163] border-[#E6E1EC]"
-                }`}
-                title={isCurrentHidden ? "Section hidden — tap to show" : "Hide section on resume"}
-                aria-label={isCurrentHidden ? "Show section" : "Hide section"}
-              >
-                {isCurrentHidden ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Desktop/Tablet Flat Active Section Switcher Bar (Zero Nested Box) */}
-        <div className="hidden md:flex h-9 px-3 border-b border-[#E6E1EC] bg-[#FAF9FB] items-center justify-between gap-2">
-          <button
-            type="button"
-            data-testid="content-all-sections-btn"
-            onClick={() => setMenuOpen((o) => !o)}
-            className="flex-1 min-w-0 flex items-center gap-2 text-left bg-transparent border-none cursor-pointer p-0 group"
-            title="Switch between all 14 resume sections"
-          >
-            <div className={`w-6 h-6 rounded-md border flex items-center justify-center shrink-0 ${activeVisual.badgeBg} ${activeVisual.badgeText} ${activeVisual.ringClass}`}>
-              <ActiveIcon className="w-3.5 h-3.5 stroke-[2.1]" />
-            </div>
-            <span className="text-xs font-semibold text-[#28252D] truncate">
-              {activeVisual.full}
-            </span>
-            {typeof activeStats.count === "number" && (
-              <span className={`px-1.5 py-0 rounded text-[9.5px] font-bold tabular-nums shrink-0 ${activeVisual.badgeBg} ${activeVisual.badgeText}`}>
-                {activeStats.count}
-              </span>
-            )}
-            <ChevronDown
-              className={`w-3.5 h-3.5 text-[#7E778B] shrink-0 transition-transform ${
-                menuOpen ? "rotate-180" : ""
-              }`}
-            />
-          </button>
-
-          <div className="flex items-center gap-1 pl-1.5 border-l border-[#E6E1EC] shrink-0">
-            {canRunAI && (
-              <button
-                type="button"
-                data-testid="section-ai-polish-btn"
-                onClick={handleHeaderAIPolish}
-                className="h-6 px-2 rounded-md bg-white hover:bg-[#5F4A8B] text-[#5F4A8B] hover:text-white border border-[#E6E1EC] text-[10.5px] font-semibold cursor-pointer transition-colors inline-flex items-center gap-1"
-                title="AI Polish this section"
-              >
-                <Sparkles className="w-3 h-3" />
-                <span>Polish</span>
-              </button>
-            )}
-
-            {activeSection !== "personalInfo" && (
-              <button
-                type="button"
-                onClick={() => onToggleSectionVisibility(activeSection)}
-                className={`w-6 h-6 rounded-md border cursor-pointer transition-colors inline-flex items-center justify-center ${
-                  isCurrentHidden
-                    ? "bg-[#FEF8D4] text-[#5F4A8B] border-[#EAD996]"
-                    : "bg-white text-[#575163] border-[#E6E1EC] hover:bg-[#EFEBF5]"
-                }`}
-                title={isCurrentHidden ? "Section hidden — click to show" : "Hide section on resume"}
-              >
-                {isCurrentHidden ? (
-                  <EyeOff className="w-3.5 h-3.5 text-[#5F4A8B]" />
-                ) : (
-                  <Eye className="w-3.5 h-3.5 text-[#575163]" />
-                )}
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* All 14 Sections Studio Dropdown */}
-        {menuOpen && (
-          <div
-            data-lenis-prevent="true"
-            className="absolute left-2.5 right-2.5 md:left-3 md:right-3 top-full mt-1 bg-[#FFFFFF] rounded-xl border border-[#E6E1EC] shadow-2xl z-40 py-2 max-h-[360px] overflow-y-auto overscroll-contain"
-          >
-            <div className="px-3 pb-1.5 mb-1 border-b border-[#E6E1EC] flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#28252D]">
-                All Resume Sections ({orderedSections.length})
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  onAddCustomSection();
-                }}
-                className="text-[10.5px] font-bold text-[#5F4A8B] hover:underline bg-transparent border-none cursor-pointer p-0 inline-flex items-center gap-0.5"
-              >
-                <Plus className="w-3 h-3 stroke-[2.4]" />
-                New Custom
-              </button>
-            </div>
-
-            {orderedSections.map((secKey) => {
-              const v = SECTION_VISUALS[secKey];
-              const meta = CANONICAL_SECTION_METAS.find((m) => m.key === secKey);
-              const ItemIcon = v?.icon || FileText;
-              const label = v?.full || meta?.label || secKey;
-              const isSelected = activeSection === secKey;
-              const isHidden = hiddenSections.includes(secKey);
-              const stats = getSectionStats(secKey, resumeData);
-
-              return (
-                <div
-                  key={secKey}
-                  className={`mx-1.5 px-2.5 py-1.5 rounded-lg flex items-center justify-between gap-2 transition-colors ${
-                    isSelected ? "bg-[#F7F5F2]" : "hover:bg-[#F7F5F2]"
-                  }`}
-                >
+          {hiddenSections.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {hiddenSections.map((hk) => {
+                const v = SECTION_VISUALS[hk];
+                const meta = CANONICAL_SECTION_METAS.find((m) => m.key === hk);
+                return (
                   <button
+                    key={hk}
                     type="button"
                     onClick={() => {
-                      onSelectSection(secKey);
-                      setMenuOpen(false);
+                      onToggleSectionVisibility(hk);
+                      onSelectSection(hk);
+                      setOpenSectionKey(hk);
+                      setAddMenuOpen(false);
                     }}
-                    className="flex-1 min-w-0 flex items-center gap-2.5 text-left bg-transparent border-none cursor-pointer p-0"
+                    className="h-7 px-2.5 rounded-lg bg-white border border-[#E4E4E7] hover:border-[#6D28D9] text-xs font-medium text-[#18181B] cursor-pointer"
                   >
-                    <ItemIcon className="w-3.5 h-3.5 text-[#28252D] stroke-[2.2] shrink-0" />
-                    <span
-                      className={`text-xs truncate ${
-                        isSelected
-                          ? "font-bold text-[#28252D]"
-                          : isHidden
-                          ? "font-medium text-[#94A3B8] line-through"
-                          : "font-semibold text-[#575163]"
-                      }`}
-                    >
-                      {label}
-                    </span>
-                    <span
-                      className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                        isHidden ? "bg-amber-400" : stats.hasData ? "bg-emerald-500" : "bg-[#CBD5E1]"
-                      }`}
-                    />
-                    {typeof stats.count === "number" && stats.count > 0 && (
-                      <span className="px-1.5 py-0.2 rounded bg-[#FFFFFF] border border-[#E6E1EC] text-[#28252D] text-[9.5px] font-bold tabular-nums">
-                        {stats.count}
-                      </span>
-                    )}
-                    {isSelected && <Check className="w-3.5 h-3.5 text-[#28252D] stroke-[2.5] ml-auto shrink-0" />}
+                    + {v?.full || meta?.label || hk}
                   </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
 
-                  {secKey !== "personalInfo" && (
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onToggleSectionVisibility(secKey);
-                      }}
-                      className="p-1 rounded hover:bg-[#FFFFFF] text-[#28252D] bg-transparent border-none cursor-pointer shrink-0"
-                      title={isHidden ? "Show section" : "Hide section"}
-                    >
-                      {isHidden ? (
-                        <EyeOff className="w-3.5 h-3.5 text-[#5F4A8B] stroke-[2.2]" />
-                      ) : (
-                        <Eye className="w-3.5 h-3.5 text-[#28252D] stroke-[2.2]" />
-                      )}
-                    </button>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
-      {/* ── 3. UNIFIED FOCUSED FORM BODY (No Duplicate Header) ── */}
+      {/* ── 2. SINGLE-OPEN VERTICAL ACCORDION ── */}
       <div
-        className="flex-1 min-h-0 overflow-hidden flex flex-col"
+        data-testid="content-accordion-list"
+        data-lenis-prevent="true"
+        className="flex-1 min-h-0 overflow-y-auto overscroll-contain divide-y divide-[#E4E4E7]"
         onFocusCapture={(e) => {
           const target = e.target as HTMLElement | null;
           if (!target || !["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
@@ -789,20 +564,283 @@ export function ContentSidePanel({
           }
         }}
       >
-        <FocusedSectionEditor
-          hideHeader
-          activeSection={activeSection}
-          resumeData={resumeData}
-          onUpdateResumeData={onUpdateResumeData}
-          onOpenAIAssistant={onOpenAIAssistant}
-          onPrevSection={prevSecKey ? () => onSelectSection(prevSecKey) : undefined}
-          onNextSection={nextSecKey ? () => onSelectSection(nextSecKey) : undefined}
-          prevSectionLabel={prevSecKey ? SECTION_VISUALS[prevSecKey]?.short : undefined}
-          nextSectionLabel={nextSecKey ? SECTION_VISUALS[nextSecKey]?.short : undefined}
-          stepIndex={currentTabIdx >= 0 ? currentTabIdx : undefined}
-          totalSteps={SLIDING_TAB_ORDER.length}
-          className="h-full"
-        />
+        {orderedSections.map((secKey, idx) => {
+          const v = SECTION_VISUALS[secKey];
+          const meta = CANONICAL_SECTION_METAS.find((m) => m.key === secKey);
+          const ItemIcon = v?.icon || FileText;
+          const label = v?.full || meta?.label || secKey;
+          const isOpen = openSectionKey === secKey;
+          const isHidden = hiddenSections.includes(secKey);
+          const stats = getSectionStats(secKey, resumeData);
+          const isDragOver = dragOverIdx === idx && draggedIdx !== idx;
+
+          return (
+            <div
+              key={secKey}
+              data-testid={`accordion-section-${secKey}`}
+              draggable
+              onDragStart={(e) => {
+                setDraggedIdx(idx);
+                e.dataTransfer.effectAllowed = "move";
+              }}
+              onDragOver={(e) => {
+                e.preventDefault();
+                if (dragOverIdx !== idx) setDragOverIdx(idx);
+              }}
+              onDrop={(e) => {
+                e.preventDefault();
+                if (draggedIdx !== null && draggedIdx !== idx) {
+                  const copy = [...orderedSections];
+                  const [moved] = copy.splice(draggedIdx, 1);
+                  copy.splice(idx, 0, moved);
+                  onReorderSections?.(copy);
+                }
+                setDraggedIdx(null);
+                setDragOverIdx(null);
+              }}
+              onDragEnd={() => {
+                setDraggedIdx(null);
+                setDragOverIdx(null);
+              }}
+              className={`transition-colors duration-150 ${
+                isDragOver ? "border-t-2 border-t-[#6D28D9]" : ""
+              } ${isOpen ? "bg-[#FFFFFF]" : "bg-[#FFFFFF] hover:bg-[#FAFAFA]"}`}
+            >
+              {/* Accordion Header Row */}
+              <div className="min-h-[48px] px-2.5 py-1.5 flex items-center gap-1.5">
+                <span
+                  className="w-6 h-8 flex items-center justify-center text-[#A1A1AA] hover:text-[#52525B] cursor-grab active:cursor-grabbing shrink-0"
+                  title="Drag to reorder"
+                  aria-hidden="true"
+                >
+                  <GripVertical className="w-3.5 h-3.5" />
+                </span>
+
+                <button
+                  type="button"
+                  data-testid={`accordion-toggle-${secKey}`}
+                  aria-expanded={isOpen}
+                  onClick={() => {
+                    if (isOpen) {
+                      setOpenSectionKey(null);
+                    } else {
+                      setOpenSectionKey(secKey);
+                      onSelectSection(secKey);
+                    }
+                  }}
+                  className="flex-1 min-w-0 min-h-[40px] flex items-center gap-2 text-left bg-transparent border-none cursor-pointer p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D28D9] rounded-md"
+                >
+                  <ItemIcon
+                    className={`w-4 h-4 shrink-0 ${
+                      isOpen ? "text-[#174C3C]" : "text-[#52525B]"
+                    }`}
+                  />
+                  <span
+                    className={`text-sm truncate ${
+                      isHidden
+                        ? "font-normal text-[#A1A1AA] line-through"
+                        : isOpen
+                        ? "font-semibold text-[#18181B]"
+                        : "font-medium text-[#18181B]"
+                    }`}
+                  >
+                    {label}
+                  </span>
+                  <span
+                    className={`w-2 h-2 rounded-full shrink-0 ${
+                      isHidden
+                        ? "bg-amber-400"
+                        : stats.hasData
+                        ? "bg-emerald-500"
+                        : "bg-[#D4D4D8]"
+                    }`}
+                    title={
+                      isHidden
+                        ? "Hidden on resume"
+                        : stats.hasData
+                        ? "Has content"
+                        : "Empty"
+                    }
+                  />
+                  {typeof stats.count === "number" && stats.count > 0 && (
+                    <span className="px-1.5 py-0.5 rounded bg-[#F4F4F5] text-[#52525B] text-[11px] font-medium tabular-nums shrink-0">
+                      {stats.count}
+                    </span>
+                  )}
+                </button>
+
+                {/* Row Actions: Move Up/Down, Hide/Show, Delete, Chevron */}
+                <div className="flex items-center gap-0.5 shrink-0">
+                  {onReorderSections && (
+                    <>
+                      <button
+                        type="button"
+                        data-testid={`accordion-move-up-${secKey}`}
+                        disabled={idx === 0}
+                        onClick={() => moveSectionByOffset(idx, -1)}
+                        className="w-7 h-7 rounded-md text-[#71717A] hover:text-[#18181B] hover:bg-[#F4F4F5] disabled:opacity-25 bg-transparent border-none cursor-pointer inline-flex items-center justify-center"
+                        title="Move section up"
+                        aria-label={`Move ${label} up`}
+                      >
+                        <ArrowUp className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        data-testid={`accordion-move-down-${secKey}`}
+                        disabled={idx === orderedSections.length - 1}
+                        onClick={() => moveSectionByOffset(idx, 1)}
+                        className="w-7 h-7 rounded-md text-[#71717A] hover:text-[#18181B] hover:bg-[#F4F4F5] disabled:opacity-25 bg-transparent border-none cursor-pointer inline-flex items-center justify-center"
+                        title="Move section down"
+                        aria-label={`Move ${label} down`}
+                      >
+                        <ArrowDown className="w-3.5 h-3.5" />
+                      </button>
+                    </>
+                  )}
+
+                  {secKey !== "personalInfo" && (
+                    <>
+                      <button
+                        type="button"
+                        data-testid={`accordion-hide-${secKey}`}
+                        onClick={() => onToggleSectionVisibility(secKey)}
+                        className={`w-7 h-7 rounded-md bg-transparent border-none cursor-pointer inline-flex items-center justify-center ${
+                          isHidden
+                            ? "text-amber-600 hover:bg-amber-50"
+                            : "text-[#71717A] hover:text-[#18181B] hover:bg-[#F4F4F5]"
+                        }`}
+                        title={isHidden ? "Show section" : "Hide section"}
+                        aria-label={isHidden ? `Show ${label}` : `Hide ${label}`}
+                      >
+                        {isHidden ? (
+                          <EyeOff className="w-3.5 h-3.5" />
+                        ) : (
+                          <Eye className="w-3.5 h-3.5" />
+                        )}
+                      </button>
+
+                      <button
+                        type="button"
+                        data-testid={`accordion-delete-${secKey}`}
+                        onClick={() => setConfirmDeleteKey(secKey)}
+                        className="w-7 h-7 rounded-md text-[#71717A] hover:text-[#B91C1C] hover:bg-[#FEF2F2] bg-transparent border-none cursor-pointer inline-flex items-center justify-center"
+                        title="Clear & hide section"
+                        aria-label={`Delete ${label}`}
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (isOpen) {
+                        setOpenSectionKey(null);
+                      } else {
+                        setOpenSectionKey(secKey);
+                        onSelectSection(secKey);
+                      }
+                    }}
+                    className="w-7 h-7 rounded-md text-[#71717A] hover:text-[#18181B] bg-transparent border-none cursor-pointer inline-flex items-center justify-center"
+                    aria-label={isOpen ? `Collapse ${label}` : `Expand ${label}`}
+                  >
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform duration-150 ${
+                        isOpen ? "rotate-180 text-[#6D28D9]" : ""
+                      }`}
+                    />
+                  </button>
+                </div>
+              </div>
+
+              {/* Inline Delete Confirmation */}
+              {confirmDeleteKey === secKey && (
+                <div className="mx-3 mb-2 p-2.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA] flex items-center justify-between gap-2">
+                  <span className="text-xs font-medium text-[#991B1B]">
+                    Clear &amp; hide {label}?
+                  </span>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDeleteKey(null)}
+                      className="h-7 px-2 rounded bg-white border border-[#E4E4E7] text-xs font-medium text-[#18181B] cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      data-testid={`accordion-confirm-delete-${secKey}`}
+                      onClick={() => handleClearSectionData(secKey)}
+                      className="h-7 px-2 rounded bg-[#B91C1C] text-white border-none text-xs font-semibold cursor-pointer"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Expanded Single-Open Editor Body */}
+              {isOpen && (
+                <div
+                  data-testid="content-editor-body"
+                  className="hirevix-content-inputs border-t border-[#E4E4E7] bg-[#F9FAFB]/70 px-0.5 py-1"
+                >
+                  <FocusedSectionEditor
+                    hideHeader
+                    activeSection={secKey}
+                    resumeData={resumeData}
+                    onUpdateResumeData={onUpdateResumeData}
+                    onOpenAIAssistant={onOpenAIAssistant}
+                    onPrevSection={
+                      idx > 0
+                        ? () => {
+                            const prev = orderedSections[idx - 1];
+                            setOpenSectionKey(prev);
+                            onSelectSection(prev);
+                          }
+                        : undefined
+                    }
+                    onNextSection={
+                      idx < orderedSections.length - 1
+                        ? () => {
+                            const next = orderedSections[idx + 1];
+                            setOpenSectionKey(next);
+                            onSelectSection(next);
+                          }
+                        : undefined
+                    }
+                    prevSectionLabel={
+                      idx > 0
+                        ? SECTION_VISUALS[orderedSections[idx - 1]]?.short
+                        : undefined
+                    }
+                    nextSectionLabel={
+                      idx < orderedSections.length - 1
+                        ? SECTION_VISUALS[orderedSections[idx + 1]]?.short
+                        : undefined
+                    }
+                    stepIndex={idx}
+                    totalSteps={orderedSections.length}
+                  />
+                </div>
+              )}
+            </div>
+          );
+        })}
+
+        {/* Bottom Add Section Trigger */}
+        <div className="p-3 bg-white">
+          <button
+            type="button"
+            data-testid="accordion-bottom-add-section"
+            onClick={onAddCustomSection}
+            className="w-full min-h-[44px] rounded-xl border border-dashed border-[#D4D4D8] hover:border-[#6D28D9] bg-[#FAFAFA] hover:bg-[#F5F3FF] text-sm font-medium text-[#52525B] hover:text-[#6D28D9] inline-flex items-center justify-center gap-1.5 transition-colors duration-150 cursor-pointer"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Add custom section</span>
+          </button>
+        </div>
       </div>
     </aside>
   );

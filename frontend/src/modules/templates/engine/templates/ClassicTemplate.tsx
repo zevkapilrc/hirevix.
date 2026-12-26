@@ -10,14 +10,15 @@ import { getFontFamilyCSS, getSpacingConfig } from "../../components/ResumeTempl
 import { InlineEditableText, useInlineEdit } from "@/src/modules/builder/components/InlineEditContext";
 import { useTemplateEngineStore } from "../../store/useTemplateEngineStore";
 
-export function ClassicTemplate({ data, theme, font, spacing }: TemplateProps) {
+export function ClassicTemplate({ data, theme, font, spacing, isThumbnail }: TemplateProps) {
   const fontStyle = { fontFamily: getFontFamilyCSS(font) };
   const spc = getSpacingConfig(spacing);
   const info = data.personalInfo;
   const { isInteractive, updateResumeData, onFocusSection } = useInlineEdit();
-  const sectionOrder = useTemplateEngineStore((s) => s.sectionOrder);
+  const storeSectionOrder = useTemplateEngineStore((s) => s.sectionOrder);
   const getOrder = (key: string) => {
-    const idx = (sectionOrder as string[]).indexOf(key);
+    if (isThumbnail) return 99;
+    const idx = (storeSectionOrder as string[]).indexOf(key);
     return idx === -1 ? 99 : idx;
   };
 
@@ -281,24 +282,27 @@ export function ClassicTemplate({ data, theme, font, spacing }: TemplateProps) {
           </section>
         )}
 
-        {/* Certifications & Languages */}
-        {(hasCertifications(data.certifications) || hasLanguages(data.languages)) && (
+        {/* Certifications */}
+        {hasCertifications(data.certifications) && (
           <section style={{ order: getOrder("certifications") }} className="text-xs text-[#222222] space-y-0.5">
             <h2 className="text-xs font-bold uppercase tracking-wider pb-0.5 mb-1.5 border-b border-[#120D2B]">
-              Additional Credentials
+              Certifications
             </h2>
-            {hasCertifications(data.certifications) && (
-              <div>
-                <strong>Certifications: </strong>
-                {data.certifications.map((c) => `${c.name} (${c.issuer})`).join("; ")}
-              </div>
-            )}
-            {hasLanguages(data.languages) && (
-              <div>
-                <strong>Languages: </strong>
-                {data.languages!.join(" • ")}
-              </div>
-            )}
+            <div>
+              {data.certifications.map((c) => `${c.name} (${c.issuer})`).join("; ")}
+            </div>
+          </section>
+        )}
+
+        {/* Languages */}
+        {hasLanguages(data.languages) && (
+          <section style={{ order: getOrder("languages") }} className="text-xs text-[#222222] space-y-0.5">
+            <h2 className="text-xs font-bold uppercase tracking-wider pb-0.5 mb-1.5 border-b border-[#120D2B]">
+              Languages
+            </h2>
+            <div>
+              {data.languages!.join(" • ")}
+            </div>
           </section>
         )}
 

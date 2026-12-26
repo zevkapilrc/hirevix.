@@ -564,6 +564,9 @@ def get_full_profile_bundle(db: Session, user: User) -> Dict[str, Any]:
             "experience_level": profile.experience_level or "",
             "primary_career_goal": profile.primary_career_goal or "",
             "career_readiness_level": profile.career_readiness_level or "",
+            "languages": profile.languages or [],
+            "achievements": profile.achievements or [],
+            "field_metadata": profile.field_metadata or {},
             "version": profile.version,
             "updated_at": profile.updated_at.isoformat() if profile.updated_at else None,
         },
@@ -572,6 +575,9 @@ def get_full_profile_bundle(db: Session, user: User) -> Dict[str, Any]:
         "experience": [_serialize_experience(ex) for ex in experiences],
         "projects": [_serialize_project(p) for p in projects],
         "certifications": [_serialize_certification(c) for c in certifications],
+        "languages": profile.languages or [],
+        "achievements": profile.achievements or [],
+        "field_metadata": profile.field_metadata or {},
         "preferences": {
             "preferred_roles": prefs.preferred_roles or [],
             "secondary_roles": prefs.secondary_roles or [],
@@ -641,6 +647,8 @@ def get_feature_projection(db: Session, user: User, scope: str) -> Dict[str, Any
             "experience": bundle["experience"],
             "projects": bundle["projects"],
             "certifications": bundle["certifications"],
+            "languages": bundle.get("languages", []),
+            "achievements": bundle.get("achievements", []),
             "completion": bundle["completion"],
         }
 
@@ -757,6 +765,59 @@ def update_personal_info(db: Session, user: User, payload: Dict[str, Any]) -> Di
             setattr(profile, url_key, sanitize_url(payload[url_key]))
             changed.append(url_key)
 
+    source_tag = sanitize_str(payload.get("source"), 32) or "manual"
+    if isinstance(payload.get("languages"), list):
+        cleaned_langs: List[Dict[str, Any]] = []
+        seen_langs = set()
+        now_iso = datetime.utcnow().isoformat()
+        for item in payload["languages"]:
+            if isinstance(item, str):
+                lname = sanitize_str(item, 80)
+                prof = "Conversational"
+            elif isinstance(item, dict):
+                lname = sanitize_str(item.get("language") or item.get("name"), 80)
+                prof = sanitize_str(item.get("proficiency") or item.get("level"), 60) or "Conversational"
+            else:
+                continue
+            if lname and lname.lower() not in seen_langs:
+                seen_langs.add(lname.lower())
+                cleaned_langs.append({
+                    "language": lname,
+                    "proficiency": prof,
+                    "source": source_tag,
+                    "updated_at": now_iso,
+                })
+        profile.languages = cleaned_langs[:25]
+        changed.append("languages")
+
+    if isinstance(payload.get("achievements"), list):
+        cleaned_ach: List[Dict[str, Any]] = []
+        seen_ach = set()
+        now_iso = datetime.utcnow().isoformat()
+        for item in payload["achievements"]:
+            if isinstance(item, str):
+                title = sanitize_str(item, 240)
+                desc = ""
+                dt = ""
+            elif isinstance(item, dict):
+                title = sanitize_str(item.get("title") or item.get("name"), 240)
+                desc = sanitize_str(item.get("description"), 600) or ""
+                dt = sanitize_str(item.get("date"), 40) or ""
+            else:
+                continue
+            if title and title.lower() not in seen_ach:
+                seen_ach.add(title.lower())
+                cleaned_ach.append({
+                    "title": title,
+                    "description": desc,
+                    "date": dt,
+                    "source": source_tag,
+                    "updated_at": now_iso,
+                })
+        profile.achievements = cleaned_ach[:40]
+        changed.append("achievements")
+
+    _record_field_provenance(profile, changed, source_tag)
     profile.version += 1
     profile.updated_at = datetime.utcnow()
     _log_change(db, user.id, "personal", "update", changed)
@@ -1525,3 +1586,533 @@ def confirm_ai_suggestions(db: Session, user: User, payload: Dict[str, Any]) -> 
     sync_to_career_profile(db, user)
     db.commit()
     return get_full_profile_bundle(db, user)
+
+
+# ═══════════════════════════════════════════════════════════════════════
+# PHASE 1: FIELD PROVENANCE, CONFLICT-AWARE MERGE & FULL DATA DELETION
+# ═══════════════════════════════════════════════════════════════════════
+
+SOURCE_PRIORITY: Dict[str, int] = {
+    "manual": 3,
+    "onboarding": 3,
+    "profile": 3,
+    "builder": 2,
+    "upload": 1,
+}
+
+MERGE_SCALAR_LABELS: Dict[str, str] = {
+    "full_name": "Full Name",
+    "email": "Email",
+    "phone": "Phone",
+    "city": "City",
+    "country": "Country",
+    "headline": "Headline",
+    "professional_summary": "Professional Summary",
+    "experience_level": "Experience Level",
+    "primary_career_goal": "Primary Target Role",
+    "linkedin_url": "LinkedIn URL",
+    "github_url": "GitHub URL",
+    "portfolio_url": "Portfolio URL",
+    "website_url": "Website URL",
+}
+
+
+def _normalize_source(source: Optional[str]) -> str:
+    raw = (source or "manual").strip().lower()
+    if raw in ("profile", "user", "manual"):
+        return "manual"
+    if raw in ("onboarding", "builder", "upload"):
+        return raw
+    return "manual"
+
+
+def _record_field_provenance(
+    profile: UserMasterProfile, fields: Sequence[str], source: Optional[str] = "manual"
+) -> None:
+    if not fields:
+        return
+    norm_source = _normalize_source(source)
+    prio = SOURCE_PRIORITY.get(norm_source, 3)
+    now_iso = datetime.utcnow().isoformat()
+    meta = dict(profile.field_metadata or {})
+    for f in fields:
+        meta[f] = {
+            "source": norm_source,
+            "updated_at": now_iso,
+            "priority": prio,
+        }
+    profile.field_metadata = meta
+
+
+def _extract_incoming_scalars(incoming: Dict[str, Any]) -> Dict[str, str]:
+    personal = incoming.get("personal") if isinstance(incoming.get("personal"), dict) else {}
+    merged_src = {**incoming, **personal}
+    out: Dict[str, str] = {}
+    for field in MERGE_SCALAR_LABELS:
+        val = merged_src.get(field)
+        if val is None and field == "full_name":
+            val = merged_src.get("fullName") or merged_src.get("name")
+        if val is None and field == "professional_summary":
+            val = merged_src.get("summary")
+        if val is None and field == "linkedin_url":
+            val = merged_src.get("linkedin")
+        if val is None and field == "github_url":
+            val = merged_src.get("github")
+        if val is None and field == "portfolio_url":
+            val = merged_src.get("portfolio")
+        if val is None and field == "website_url":
+            val = merged_src.get("website")
+        cleaned = sanitize_str(val, max_len=2500 if field == "professional_summary" else 400)
+        if cleaned:
+            out[field] = cleaned
+    return out
+
+
+def _evaluate_profile_merge(
+    db: Session,
+    user: User,
+    incoming: Dict[str, Any],
+    source: str = "upload",
+    is_tailored: bool = False,
+    allow_tailored_sync: bool = False,
+) -> Dict[str, Any]:
+    norm_source = _normalize_source(source)
+    if is_tailored and not allow_tailored_sync:
+        return {
+            "blocked_by_tailored_guard": True,
+            "reason": "Job-specific tailored resumes do not update your Career Profile without explicit permission.",
+            "source": norm_source,
+            "auto_fill_fields": [],
+            "conflicts": [],
+            "new_items": {"education": [], "experience": [], "projects": [], "skills": [], "certifications": [], "languages": [], "achievements": []},
+            "skipped_duplicates": 0,
+        }
+
+    profile, prefs, _ = get_or_create_master_records(db, user)
+    meta = dict(profile.field_metadata or {})
+    incoming_prio = SOURCE_PRIORITY.get(norm_source, 1)
+    incoming_scalars = _extract_incoming_scalars(incoming)
+
+    auto_fill_fields: List[Dict[str, Any]] = []
+    conflicts: List[Dict[str, Any]] = []
+
+    for field, inc_val in incoming_scalars.items():
+        current_val = (getattr(profile, field, None) or "").strip()
+        if not current_val:
+            auto_fill_fields.append({
+                "field": field,
+                "label": MERGE_SCALAR_LABELS[field],
+                "value": inc_val,
+                "source": norm_source,
+            })
+            continue
+        if current_val.lower() == inc_val.lower():
+            continue
+        existing_meta = meta.get(field) or {}
+        existing_source = existing_meta.get("source", "manual")
+        existing_prio = int(existing_meta.get("priority", SOURCE_PRIORITY.get(existing_source, 3)))
+        conflicts.append({
+            "field": field,
+            "label": MERGE_SCALAR_LABELS[field],
+            "existing_value": current_val,
+            "existing_source": existing_source,
+            "existing_updated_at": existing_meta.get("updated_at") or (profile.updated_at.isoformat() if profile.updated_at else None),
+            "incoming_value": inc_val,
+            "incoming_source": norm_source,
+            "recommended": "use_incoming" if incoming_prio > existing_prio else "keep_existing",
+        })
+
+    # Deduplicate structured list sections
+    existing_skills = {
+        (s.skill_name or "").strip().lower()
+        for s in db.query(UserSkill).filter(UserSkill.user_id == user.id).all()
+    }
+    existing_edu = {
+        ((e.institution or "").strip().lower(), (e.degree or "").strip().lower())
+        for e in db.query(UserEducation).filter(UserEducation.user_id == user.id).all()
+    }
+    existing_exp = {
+        ((ex.company_name or "").strip().lower(), (ex.job_title or "").strip().lower(), (ex.start_date or "").strip().lower())
+        for ex in db.query(UserExperience).filter(UserExperience.user_id == user.id).all()
+    }
+    existing_proj = {
+        (p.project_name or "").strip().lower()
+        for p in db.query(UserProject).filter(UserProject.user_id == user.id).all()
+    }
+    existing_cert = {
+        ((c.certification_name or "").strip().lower(), (c.issuing_organization or "").strip().lower())
+        for c in db.query(UserCertification).filter(UserCertification.user_id == user.id).all()
+    }
+    existing_langs = {
+        (str(l.get("language") or "").strip().lower())
+        for l in (profile.languages or [])
+        if isinstance(l, dict)
+    }
+    existing_ach = {
+        (str(a.get("title") or "").strip().lower())
+        for a in (profile.achievements or [])
+        if isinstance(a, dict)
+    }
+
+    skipped_duplicates = 0
+    new_skills: List[Dict[str, Any]] = []
+    for s in (incoming.get("skills") or []):
+        sname = sanitize_str(s.get("skill_name") if isinstance(s, dict) else s, 140)
+        if not sname:
+            continue
+        if sname.lower() in existing_skills:
+            skipped_duplicates += 1
+            continue
+        existing_skills.add(sname.lower())
+        new_skills.append({
+            "skill_name": sname,
+            "skill_category": (sanitize_str(s.get("skill_category"), 60) if isinstance(s, dict) else None) or "technical",
+            "proficiency_level": (sanitize_str(s.get("proficiency_level"), 40) if isinstance(s, dict) else None) or "intermediate",
+        })
+
+    new_edu: List[Dict[str, Any]] = []
+    for ed in (incoming.get("education") or []):
+        if not isinstance(ed, dict):
+            continue
+        inst = sanitize_str(ed.get("institution") or ed.get("school"), 200) or ""
+        deg = sanitize_str(ed.get("degree"), 160) or ""
+        if not inst and not deg:
+            continue
+        key = (inst.lower(), deg.lower())
+        if key in existing_edu:
+            skipped_duplicates += 1
+            continue
+        existing_edu.add(key)
+        new_edu.append({
+            "institution": inst or "Institution",
+            "degree": deg or "Degree",
+            "specialization": sanitize_str(ed.get("specialization") or ed.get("field") or ed.get("fieldOfStudy"), 160),
+            "start_year": sanitize_str(ed.get("start_year") or ed.get("startDate"), 16),
+            "graduation_year": sanitize_str(ed.get("graduation_year") or ed.get("endDate") or ed.get("year"), 16),
+            "grade": sanitize_str(ed.get("grade") or ed.get("gpa"), 40),
+        })
+
+    new_exp: List[Dict[str, Any]] = []
+    for ex in (incoming.get("experience") or []):
+        if not isinstance(ex, dict):
+            continue
+        comp = sanitize_str(ex.get("company_name") or ex.get("company"), 200) or ""
+        title = sanitize_str(ex.get("job_title") or ex.get("role") or ex.get("position") or ex.get("title"), 200) or ""
+        start = sanitize_str(ex.get("start_date") or ex.get("startDate"), 32) or ""
+        if not comp and not title:
+            continue
+        key = (comp.lower(), title.lower(), start.lower())
+        if key in existing_exp:
+            skipped_duplicates += 1
+            continue
+        existing_exp.add(key)
+        bullets = ex.get("bullets") or ex.get("responsibilities")
+        if isinstance(bullets, list):
+            resp_text = "\n".join(str(b).strip() for b in bullets if str(b).strip())
+        else:
+            resp_text = sanitize_str(bullets or ex.get("description"), 2500)
+        new_exp.append({
+            "company_name": comp or "Company",
+            "job_title": title or "Role",
+            "location": sanitize_str(ex.get("location"), 160),
+            "start_date": start,
+            "end_date": sanitize_str(ex.get("end_date") or ex.get("endDate"), 32),
+            "currently_working": bool(ex.get("currently_working") or ex.get("current")),
+            "responsibilities": resp_text,
+        })
+
+    new_proj: List[Dict[str, Any]] = []
+    for pr in (incoming.get("projects") or []):
+        if not isinstance(pr, dict):
+            continue
+        pname = sanitize_str(pr.get("project_name") or pr.get("name") or pr.get("title"), 200)
+        if not pname:
+            continue
+        if pname.lower() in existing_proj:
+            skipped_duplicates += 1
+            continue
+        existing_proj.add(pname.lower())
+        techs = pr.get("technologies") or pr.get("techStack") or []
+        if isinstance(techs, str):
+            techs = [t.strip() for t in techs.split(",") if t.strip()]
+        new_proj.append({
+            "project_name": pname,
+            "description": sanitize_str(pr.get("description"), 1500),
+            "technologies": [str(t).strip()[:80] for t in techs if str(t).strip()][:15],
+            "project_url": sanitize_url(pr.get("project_url") or pr.get("liveUrl") or pr.get("url")),
+            "repository_url": sanitize_url(pr.get("repository_url") or pr.get("repoUrl")),
+        })
+
+    new_cert: List[Dict[str, Any]] = []
+    for ct in (incoming.get("certifications") or []):
+        if not isinstance(ct, dict):
+            continue
+        cname = sanitize_str(ct.get("certification_name") or ct.get("name"), 200)
+        issuer = sanitize_str(ct.get("issuing_organization") or ct.get("issuer"), 200) or ""
+        if not cname:
+            continue
+        key = (cname.lower(), issuer.lower())
+        if key in existing_cert:
+            skipped_duplicates += 1
+            continue
+        existing_cert.add(key)
+        new_cert.append({
+            "certification_name": cname,
+            "issuing_organization": issuer,
+            "issue_date": sanitize_str(ct.get("issue_date") or ct.get("date"), 40),
+            "credential_url": sanitize_url(ct.get("credential_url") or ct.get("credentialUrl")),
+        })
+
+    new_langs: List[Dict[str, Any]] = []
+    for lg in (incoming.get("languages") or []):
+        lname = sanitize_str(lg.get("language") or lg.get("name") if isinstance(lg, dict) else lg, 80)
+        if not lname:
+            continue
+        if lname.lower() in existing_langs:
+            skipped_duplicates += 1
+            continue
+        existing_langs.add(lname.lower())
+        prof = sanitize_str(lg.get("proficiency") or lg.get("level"), 60) if isinstance(lg, dict) else "Conversational"
+        new_langs.append({"language": lname, "proficiency": prof or "Conversational"})
+
+    new_ach: List[Dict[str, Any]] = []
+    for ac in (incoming.get("achievements") or []):
+        title = sanitize_str(ac.get("title") or ac.get("name") if isinstance(ac, dict) else ac, 240)
+        if not title:
+            continue
+        if title.lower() in existing_ach:
+            skipped_duplicates += 1
+            continue
+        existing_ach.add(title.lower())
+        new_ach.append({
+            "title": title,
+            "description": sanitize_str(ac.get("description"), 600) if isinstance(ac, dict) else "",
+            "date": sanitize_str(ac.get("date"), 40) if isinstance(ac, dict) else "",
+        })
+
+    return {
+        "blocked_by_tailored_guard": False,
+        "source": norm_source,
+        "auto_fill_fields": auto_fill_fields,
+        "conflicts": conflicts,
+        "new_items": {
+            "education": new_edu,
+            "experience": new_exp,
+            "projects": new_proj,
+            "skills": new_skills,
+            "certifications": new_cert,
+            "languages": new_langs,
+            "achievements": new_ach,
+        },
+        "skipped_duplicates": skipped_duplicates,
+    }
+
+
+def preview_profile_merge(db: Session, user: User, payload: Dict[str, Any]) -> Dict[str, Any]:
+    return _evaluate_profile_merge(
+        db=db,
+        user=user,
+        incoming=payload.get("data") if isinstance(payload.get("data"), dict) else payload,
+        source=str(payload.get("source") or "upload"),
+        is_tailored=bool(payload.get("is_tailored", False)),
+        allow_tailored_sync=bool(payload.get("allow_tailored_sync", False)),
+    )
+
+
+def apply_profile_merge(db: Session, user: User, payload: Dict[str, Any]) -> Dict[str, Any]:
+    incoming = payload.get("data") if isinstance(payload.get("data"), dict) else payload
+    source = str(payload.get("source") or "upload")
+    is_tailored = bool(payload.get("is_tailored", False))
+    allow_tailored_sync = bool(payload.get("allow_tailored_sync", False))
+    resolutions = payload.get("resolutions") if isinstance(payload.get("resolutions"), dict) else {}
+    include_sections = set(payload.get("include_sections") or ["education", "experience", "projects", "skills", "certifications", "languages", "achievements"])
+
+    plan = _evaluate_profile_merge(
+        db=db,
+        user=user,
+        incoming=incoming,
+        source=source,
+        is_tailored=is_tailored,
+        allow_tailored_sync=allow_tailored_sync,
+    )
+    if plan["blocked_by_tailored_guard"]:
+        return {
+            "applied": False,
+            "blocked_by_tailored_guard": True,
+            "reason": plan["reason"],
+            "applied_fields": [],
+            "bundle": get_full_profile_bundle(db, user),
+        }
+
+    profile, prefs, _ = get_or_create_master_records(db, user)
+    norm_source = plan["source"]
+    changed_fields: List[str] = []
+
+    # 1. Auto-fill empty scalar fields
+    for item in plan["auto_fill_fields"]:
+        f = item["field"]
+        val = item["value"]
+        if f == "email":
+            profile.email = sanitize_email(val)
+        elif f in URL_FIELDS:
+            setattr(profile, f, sanitize_url(val))
+        else:
+            setattr(profile, f, val)
+        changed_fields.append(f)
+
+    # 2. Apply ONLY explicitly resolved conflicts where user chose "use_incoming"
+    for conf in plan["conflicts"]:
+        f = conf["field"]
+        if resolutions.get(f) == "use_incoming":
+            val = conf["incoming_value"]
+            if f == "email":
+                profile.email = sanitize_email(val)
+            elif f in URL_FIELDS:
+                setattr(profile, f, sanitize_url(val))
+            else:
+                setattr(profile, f, val)
+            changed_fields.append(f)
+
+    new_items = plan["new_items"]
+    now_iso = datetime.utcnow().isoformat()
+
+    if "skills" in include_sections:
+        for s in new_items["skills"]:
+            db.add(UserSkill(
+                user_id=user.id,
+                skill_name=s["skill_name"],
+                skill_category=s["skill_category"],
+                proficiency_level=s["proficiency_level"],
+                verification_status="resume_extracted" if norm_source == "upload" else "self_reported",
+                confirmed=True,
+            ))
+        if new_items["skills"]:
+            changed_fields.append("skills")
+
+    if "education" in include_sections:
+        for ed in new_items["education"]:
+            db.add(UserEducation(
+                user_id=user.id,
+                institution=ed["institution"],
+                degree=ed["degree"],
+                specialization=ed.get("specialization"),
+                start_year=ed.get("start_year"),
+                graduation_year=ed.get("graduation_year"),
+                grade=ed.get("grade"),
+                source=norm_source,
+            ))
+        if new_items["education"]:
+            changed_fields.append("education")
+
+    if "experience" in include_sections:
+        for ex in new_items["experience"]:
+            db.add(UserExperience(
+                user_id=user.id,
+                company_name=ex["company_name"],
+                job_title=ex["job_title"],
+                location=ex.get("location"),
+                start_date=ex.get("start_date"),
+                end_date=ex.get("end_date"),
+                currently_working=bool(ex.get("currently_working", False)),
+                responsibilities=ex.get("responsibilities"),
+            ))
+        if new_items["experience"]:
+            changed_fields.append("experience")
+
+    if "projects" in include_sections:
+        for pr in new_items["projects"]:
+            db.add(UserProject(
+                user_id=user.id,
+                project_name=pr["project_name"],
+                description=pr.get("description"),
+                technologies=pr.get("technologies") or [],
+                project_url=pr.get("project_url"),
+                repository_url=pr.get("repository_url"),
+            ))
+        if new_items["projects"]:
+            changed_fields.append("projects")
+
+    if "certifications" in include_sections:
+        for ct in new_items["certifications"]:
+            db.add(UserCertification(
+                user_id=user.id,
+                certification_name=ct["certification_name"],
+                issuing_organization=ct.get("issuing_organization"),
+                issue_date=ct.get("issue_date"),
+                credential_url=ct.get("credential_url"),
+                verification_status="uploaded_evidence" if norm_source == "upload" else "self_declared",
+            ))
+        if new_items["certifications"]:
+            changed_fields.append("certifications")
+
+    if "languages" in include_sections and new_items["languages"]:
+        langs = list(profile.languages or [])
+        for lg in new_items["languages"]:
+            langs.append({**lg, "source": norm_source, "updated_at": now_iso})
+        profile.languages = langs[:25]
+        changed_fields.append("languages")
+
+    if "achievements" in include_sections and new_items["achievements"]:
+        achs = list(profile.achievements or [])
+        for ac in new_items["achievements"]:
+            achs.append({**ac, "source": norm_source, "updated_at": now_iso})
+        profile.achievements = achs[:40]
+        changed_fields.append("achievements")
+
+    _record_field_provenance(profile, changed_fields, norm_source)
+    profile.version += 1
+    profile.last_synced_at = datetime.utcnow()
+    profile.updated_at = datetime.utcnow()
+    _log_change(db, user.id, f"merge_{norm_source}", "merge", changed_fields)
+    db.flush()
+    sync_to_career_profile(db, user)
+    db.commit()
+
+    return {
+        "applied": True,
+        "blocked_by_tailored_guard": False,
+        "source": norm_source,
+        "applied_fields": changed_fields,
+        "skipped_duplicates": plan["skipped_duplicates"],
+        "bundle": get_full_profile_bundle(db, user),
+    }
+
+
+def delete_all_user_profile_data(db: Session, user: User) -> Dict[str, Any]:
+    """
+    Deletes all Master Profile records, Career Profile snapshots, uploaded Resume records,
+    and any stored uploaded resume files on disk belonging to `user`.
+    """
+    import os
+    from ..models.resume import Resume, ResumeAnalysis
+
+    deleted_files = 0
+    resumes = db.query(Resume).filter(Resume.user_id == user.id).all()
+    for r in resumes:
+        fpath = getattr(r, "file_path", None)
+        if fpath and isinstance(fpath, str) and os.path.isfile(fpath):
+            try:
+                os.remove(fpath)
+                deleted_files += 1
+            except OSError:
+                pass
+
+    db.query(ResumeAnalysis).filter(ResumeAnalysis.user_id == user.id).delete(synchronize_session=False)
+    db.query(Resume).filter(Resume.user_id == user.id).delete(synchronize_session=False)
+    db.query(UserEducation).filter(UserEducation.user_id == user.id).delete(synchronize_session=False)
+    db.query(UserSkill).filter(UserSkill.user_id == user.id).delete(synchronize_session=False)
+    db.query(UserExperience).filter(UserExperience.user_id == user.id).delete(synchronize_session=False)
+    db.query(UserProject).filter(UserProject.user_id == user.id).delete(synchronize_session=False)
+    db.query(UserCertification).filter(UserCertification.user_id == user.id).delete(synchronize_session=False)
+    db.query(UserPreference).filter(UserPreference.user_id == user.id).delete(synchronize_session=False)
+    db.query(OnboardingProgress).filter(OnboardingProgress.user_id == user.id).delete(synchronize_session=False)
+    db.query(ProfileChangeLog).filter(ProfileChangeLog.user_id == user.id).delete(synchronize_session=False)
+    db.query(CareerProfile).filter(CareerProfile.user_id == user.id).delete(synchronize_session=False)
+    db.query(UserMasterProfile).filter(UserMasterProfile.user_id == user.id).delete(synchronize_session=False)
+    db.commit()
+
+    return {
+        "deleted": True,
+        "deleted_resumes": len(resumes),
+        "deleted_files": deleted_files,
+    }

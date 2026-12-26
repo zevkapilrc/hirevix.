@@ -11,13 +11,14 @@ import {
 import { getFontFamilyCSS, getSpacingConfig } from "../../components/ResumeTemplateRenderer";
 import { useTemplateEngineStore } from "../../store/useTemplateEngineStore";
 
-export function SingleColumnTemplate({ data, theme, font, spacing, headingCase = "uppercase", dividerStyle = "solid" }: TemplateProps) {
+export function SingleColumnTemplate({ data, theme, font, spacing, headingCase = "uppercase", dividerStyle = "solid", isThumbnail }: TemplateProps) {
   const fontStyle = { fontFamily: getFontFamilyCSS(font) };
   const spc = getSpacingConfig(spacing);
   const info = data.personalInfo;
-  const sectionOrder = useTemplateEngineStore((s) => s.sectionOrder);
+  const storeSectionOrder = useTemplateEngineStore((s) => s.sectionOrder);
   const getOrder = (key: string) => {
-    const idx = (sectionOrder as string[]).indexOf(key);
+    if (isThumbnail) return 99;
+    const idx = (storeSectionOrder as string[]).indexOf(key);
     return idx === -1 ? 99 : idx;
   };
 

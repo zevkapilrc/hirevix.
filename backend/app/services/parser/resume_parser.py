@@ -925,29 +925,52 @@ class ResumeParser:
                 continue
 
             stripped = raw_line.lower()
-            clean_stripped = re.sub(r'[:\-–—|]', '', stripped).strip()
+            # Normalize numbered/bulleted/decorated headers (e.g. "1. Work Experience", "• Technical Skills:", "=== PROJECTS ===")
+            norm_header = re.sub(r'^(?:\d+[\.\)]\s*|[•●■▪▸▹►➤◆\*=_~#|]+\s*)+', '', stripped)
+            norm_header = re.sub(r'[\s•●■▪▸▹►➤◆\*=_~#|]+$', '', norm_header).strip()
+            clean_stripped = re.sub(r'[:\-–—|]', '', norm_header).strip()
+
+            # Check inline "Header: value" syntax (e.g. "Skills: Python, SQL, React")
+            inline_prefix = ""
+            inline_remainder = ""
+            if ":" in norm_header:
+                prefix_part, rest_part = norm_header.split(":", 1)
+                inline_prefix = re.sub(r'[\-–—|]', '', prefix_part).strip()
+                inline_remainder = raw_line.split(":", 1)[1].strip()
 
             # Check if this line matches a known section header
             matched_section = None
+            matched_inline = False
             for section_key, keywords in self.SECTION_HEADERS.items():
                 for keyword in keywords:
-                    # Match exact section headers (e.g. "Education", "Education:", "Work Experience")
-                    if clean_stripped == keyword or stripped == keyword:
+                    if clean_stripped == keyword or norm_header == keyword:
                         matched_section = section_key
+                        break
+                    if inline_prefix and inline_prefix == keyword and inline_remainder:
+                        matched_section = section_key
+                        matched_inline = True
                         break
                 if matched_section:
                     break
 
             if matched_section:
-                # Save previous section
+                # Save previous section (merging rather than overwriting if section appears twice across pages/columns)
                 if current_content:
-                    sections[current_section] = {
-                        "content": "\n".join(current_content).strip(),
-                        "start_line": section_start_line,
-                        "end_line": i - 1,
-                    }
+                    prev_text = "\n".join(current_content).strip()
+                    if prev_text:
+                        if current_section in sections:
+                            sections[current_section]["content"] = (
+                                sections[current_section]["content"] + "\n" + prev_text
+                            ).strip()
+                            sections[current_section]["end_line"] = i - 1
+                        else:
+                            sections[current_section] = {
+                                "content": prev_text,
+                                "start_line": section_start_line,
+                                "end_line": i - 1,
+                            }
                 current_section = matched_section
-                current_content = []
+                current_content = [inline_remainder] if matched_inline and inline_remainder else []
                 section_start_line = i
             else:
                 # Check if this looks like a legitimate custom section header.
