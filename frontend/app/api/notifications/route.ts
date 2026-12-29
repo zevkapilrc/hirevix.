@@ -1,100 +1,63 @@
 import { NextRequest, NextResponse } from "next/server";
-import { NotificationRepository } from "@/src/lib/notifications/notificationRepository";
-import { NotificationService } from "@/src/lib/notifications/notificationService";
+import { forwardAuthenticatedRequest } from "@/src/lib/server/proxyBackend";
+
+export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
-  try {
-    const { searchParams } = new URL(request.url);
-    const userId = searchParams.get("userId") || "default_user";
-
-    const notifications = NotificationRepository.getNotifications(userId);
-    const unreadCount = notifications.filter((n) => !n.isRead).length;
-
-    return NextResponse.json({
-      success: true,
-      notifications,
-      unreadCount,
-    });
-  } catch (error: any) {
-    return NextResponse.json(
-      { success: false, error: error?.message || "Failed to fetch notifications" },
-      { status: 500 }
-    );
+  const { searchParams } = new URL(request.url);
+  // Strip any client-supplied userId/email — FastAPI derives identity strictly from verified Bearer token
+  const cleanParams = new URLSearchParams();
+  for (const key of ["category", "unreadOnly", "limit", "offset"]) {
+    const val = searchParams.get(key);
+    if (val !== null) cleanParams.set(key, val);
   }
-}
-
-export async function POST(request: NextRequest) {
-  try {
-    const body = await request.json();
-    const { userId = "default_user", type, title, message, actionUrl = "/dashboard", priority, channels, metadata } = body;
-
-    if (!title || !message) {
-      return NextResponse.json(
-        { success: false, error: "Title and message are required." },
-        { status: 400 }
-      );
-    }
-
-    const result = await NotificationService.send({
-      userId,
-      type: type || "SYSTEM_ANNOUNCEMENT",
-      title,
-      message,
-      actionUrl,
-      priority: priority || "NORMAL",
-      channels: channels || ["IN_APP", "PUSH"],
-      metadata,
-    });
-
-    return NextResponse.json(result);
-  } catch (error: any) {
-    return NextResponse.json(
-      { success: false, error: error?.message || "Failed to send notification" },
-      { status: 500 }
-    );
-  }
+  return forwardAuthenticatedRequest(request, "/api/v1/notifications", {
+    method: "GET",
+    searchParams: cleanParams,
+  });
 }
 
 export async function PATCH(request: NextRequest) {
   try {
-    const body = await request.json();
-    const { userId = "default_user", notificationId, markAll } = body;
+    const body = await request.json().catch(() => ({}));
+    const { notificationId, markAll } = body || {};
 
     if (markAll) {
-      const count = NotificationRepository.markAllAsRead(userId);
-      return NextResponse.json({ success: true, markedCount: count });
+      return forwardAuthenticatedRequest(request, "/api/v1/notifications/mark-all-read", {
+        method: "POST",
+      });
     }
-
-    if (notificationId) {
-      const success = NotificationRepository.markAsRead(notificationId, userId);
-      return NextResponse.json({ success });
+    if (notificationId && typeof notificationId === "string") {
+      return forwardAuthenticatedRequest(
+        request,
+        `/api/v1/notifications/${encodeURIComponent(notificationId)}/read`,
+        { method: "PATCH" }
+      );
     }
-
-    return NextResponse.json({ success: false, error: "Invalid action parameter" }, { status: 400 });
-  } catch (error: any) {
     return NextResponse.json(
-      { success: false, error: error?.message || "Failed to update notification status" },
-      { status: 500 }
+      { success: false, error: "notificationId or markAll is required." },
+      { status: 400 }
+    );
+  } catch (err: any) {
+    return NextResponse.json(
+      { success: false, error: err?.message || "Invalid request payload." },
+      { status: 400 }
     );
   }
 }
 
 export async function DELETE(request: NextRequest) {
-  try {
-    const { searchParams } = new URL(request.url);
-    const userId = searchParams.get("userId") || "default_user";
-    const notificationId = searchParams.get("notificationId");
-
-    if (!notificationId) {
-      return NextResponse.json({ success: false, error: "notificationId required" }, { status: 400 });
-    }
-
-    const success = NotificationRepository.deleteNotification(notificationId, userId);
-    return NextResponse.json({ success });
-  } catch (error: any) {
+  const { searchParams } = new URL(request.url);
+  const notificationId = searchParams.get("notificationId");
+  if (!notificationId) {
     return NextResponse.json(
-      { success: false, error: error?.message || "Failed to delete notification" },
-      { status: 500 }
+      { success: false, error: "notificationId is required." },
+      { status: 400 }
     );
   }
+  return forwardAuthenticatedRequest(
+    request,
+    `/api/v1/notifications/${encodeURIComponent(notificationId)}`,
+    { method: "DELETE" }
+  );
 }
