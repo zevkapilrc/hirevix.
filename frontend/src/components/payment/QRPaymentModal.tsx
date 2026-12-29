@@ -396,8 +396,8 @@ export default function QRPaymentModal({
       toast.error("Invalid format. Upload a PNG, JPG, or WEBP screenshot.");
       return;
     }
-    if (file.size > 5 * 1024 * 1024) {
-      toast.error("Screenshot exceeds the 5 MB limit.");
+    if (file.size > 4 * 1024 * 1024) {
+      toast.error("Screenshot exceeds the 4 MB limit.");
       return;
     }
 
@@ -857,7 +857,7 @@ export default function QRPaymentModal({
                       Payment Screenshot Receipt <span className="text-[#B74747]">*</span>
                     </span>
                     <span className="text-[10px] font-semibold text-[#7E778B]">
-                      PNG, JPG or WEBP · Max 5 MB
+                      PNG, JPG or WEBP · Max 4 MB
                     </span>
                   </label>
 

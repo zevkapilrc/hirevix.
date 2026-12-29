@@ -149,7 +149,11 @@ class TestE2EPaymentSystem(unittest.TestCase):
         self.assertEqual(data_create["billing_interval"], "monthly")
         self.assertEqual(data_create["duration_days"], 30)
         self.assertIn("upi://pay?", data_create["upi_uri"])
-        self.assertEqual(data_create["payment_status"], "pending")
+        self.assertEqual(payment_id, order_id)
+        self.assertTrue(payment_id.startswith("HVX-"))
+        self.assertIn(f"tn={payment_id}", data_create["upi_uri"])
+        self.assertEqual(data_create["payment_status"], "initiated")
+        self.assertEqual(data_create["verification_status"], "not_submitted")
 
         # Step 2: Submit Payment Proof with genuine PNG magic bytes
         png_bytes = b"\x89PNG\r\n\x1a\n" + b"\x00" * 64
@@ -222,23 +226,27 @@ class TestE2EPaymentSystem(unittest.TestCase):
         User on active Pro Monthly upgrades to Pro Annual:
         Duration is extended by 365 days from the active expiration date.
         """
-        # Create and approve initial monthly plan
+        # Step 1: Create and approve initial monthly plan with genuine PNG proof + 12-digit UTR
+        png_bytes = b"\x89PNG\r\n\x1a\n" + b"\x00" * 64
         res_create = self.client.post(
             "/api/payments/create",
             json={"plan_id": "PRO_99"},
             headers={"Authorization": f"Bearer {self.token_a}"},
         )
         p1_id = res_create.json()["payment_id"]
-        self.client.post(
-            "/api/payments/submit-json",
-            json={"payment_id": p1_id, "transaction_reference": "UTR_MONTHLY_111"},
+        res_sub1 = self.client.post(
+            "/api/payments/submit",
+            data={"payment_id": p1_id, "transaction_reference": "424109870001"},
+            files={"proof": ("receipt1.png", io.BytesIO(png_bytes), "image/png")},
             headers={"Authorization": f"Bearer {self.token_a}"},
         )
+        self.assertEqual(res_sub1.status_code, 200, res_sub1.text)
         res_app1 = self.client.post(
             f"/api/admin/payments/{p1_id}/approve",
             json={"admin_note": "Initial monthly approval"},
             headers={"Authorization": f"Bearer {self.admin_token}"},
         )
+        self.assertEqual(res_app1.status_code, 200, res_app1.text)
         initial_sub = res_app1.json()["subscription"]
         initial_expires = datetime.fromisoformat(initial_sub["expires_at"])
 
@@ -252,17 +260,20 @@ class TestE2EPaymentSystem(unittest.TestCase):
         self.assertEqual(p2_data["amount"], 199.0)
         self.assertEqual(p2_data["billing_interval"], "yearly")
 
-        self.client.post(
-            "/api/payments/submit-json",
-            json={"payment_id": p2_data["payment_id"], "transaction_reference": "UTR_ANNUAL_222"},
+        res_sub2 = self.client.post(
+            "/api/payments/submit",
+            data={"payment_id": p2_data["payment_id"], "transaction_reference": "424109870002"},
+            files={"proof": ("receipt2.png", io.BytesIO(png_bytes), "image/png")},
             headers={"Authorization": f"Bearer {self.token_a}"},
         )
+        self.assertEqual(res_sub2.status_code, 200, res_sub2.text)
 
         res_app2 = self.client.post(
             f"/api/admin/payments/{p2_data['payment_id']}/approve",
             json={"admin_note": "Annual upgrade approval"},
             headers={"Authorization": f"Bearer {self.admin_token}"},
         )
+        self.assertEqual(res_app2.status_code, 200, res_app2.text)
         extended_sub = res_app2.json()["subscription"]
         extended_expires = datetime.fromisoformat(extended_sub["expires_at"])
 
@@ -290,10 +301,17 @@ class TestE2EPaymentSystem(unittest.TestCase):
         # Candidate B tries to submit proof against Candidate A's order
         res_idor_submit = self.client.post(
             "/api/payments/submit-json",
-            json={"payment_id": p_id, "transaction_reference": "UTR_SPOOF_999"},
+            json={"payment_id": p_id, "transaction_reference": "424109879999"},
             headers={"Authorization": f"Bearer {self.token_b}"},
         )
         self.assertEqual(res_idor_submit.status_code, 403)
+
+        # Proof endpoint strictly denies unauthenticated (401) and non-owner (403)
+        self.assertEqual(self.client.get(f"/api/payments/{p_id}/proof").status_code, 401)
+        self.assertEqual(
+            self.client.get(f"/api/payments/{p_id}/proof", headers={"Authorization": f"Bearer {self.token_b}"}).status_code,
+            403,
+        )
 
         # Candidate A tries to approve their own order
         res_self_approve = self.client.post(

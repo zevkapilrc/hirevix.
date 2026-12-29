@@ -13,7 +13,7 @@
   position: fixed;
   bottom: 16px;
   right: 16px;
-  z-index: 45;
+  z-index: 10000;
   display: flex;
   flex-direction: column-reverse;
   gap: 10px;
@@ -23,8 +23,8 @@
 
 @media (max-width: 639px) {
   .toastContainer {
-    bottom: 72px;
-    right: 10px;
+    bottom: 84px;
+    right: 12px;
     left: auto;
     transform: none;
     align-items: flex-end;

@@ -35,7 +35,7 @@ except OSError:
 
 ALLOWED_IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".pdf"}
 ALLOWED_MIME_TYPES = {"image/png", "image/jpeg", "image/pjpeg", "image/webp", "application/pdf"}
-MAX_PROOF_FILE_SIZE_BYTES = 5 * 1024 * 1024  # 5 MB
+MAX_PROOF_FILE_SIZE_BYTES = 4 * 1024 * 1024  # 4 MB (safely under Vercel 4.5 MB serverless payload limit)
 
 
 def validate_proof_magic_bytes(content: bytes, ext: str) -> bool:
@@ -764,10 +764,9 @@ class PaymentService:
             format_ist,
         )
 
-        # Extension / Scheduled Activation Policy (Asia/Kolkata IST):
-        # - Fresh approval on Dec 20 -> Scheduled activation Dec 21, 00:00:00 IST.
-        # - Pro MUST NOT activate immediately on approval day.
-        # - 1-month expiry is the exact calendar-month boundary at 00:00:00 IST (exclusive).
+        # Immediate Activation / Non-Destructive Extension Policy:
+        # - Fresh approval activates Pro immediately as ACTIVE so paying users never wait until midnight.
+        # - Existing active/scheduled subscription is extended from its expires_at with zero lost days.
         existing_sub = (
             db.query(Subscription)
             .filter(
@@ -780,14 +779,16 @@ class PaymentService:
         )
 
         sub_id = f"SUB-{uuid.uuid4().hex[:8].upper()}"
-        window = compute_subscription_window_for_plan(
-            approved_at=now,
-            plan_id=payment.plan_id,
-            existing_expires_at=existing_sub.expires_at if existing_sub else None,
-        )
-        started_at = window["started_at"]
-        expires_at = window["expires_at"]
-        sub_status = window["initial_status"]  # "SCHEDULED"
+        plan_conf = get_plan(payment.plan_id)
+        duration_days = int(plan_conf.get("duration_days", 365 if ("199" in str(payment.plan_id) or "950" in str(payment.plan_id)) else 30))
+        if existing_sub and existing_sub.expires_at:
+            started_at = existing_sub.started_at or now
+            expires_at = existing_sub.expires_at + timedelta(days=duration_days)
+            existing_sub.status = "EXTENDED"
+        else:
+            started_at = now
+            expires_at = now + timedelta(days=duration_days)
+        sub_status = "ACTIVE"
 
         subscription = Subscription(
             sub_id=sub_id,

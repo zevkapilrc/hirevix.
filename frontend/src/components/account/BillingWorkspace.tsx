@@ -153,6 +153,24 @@ export function BillingWorkspace() {
       );
     }
 
+    if (s === "expired") {
+      return (
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#71717A]" />
+          <span>Expired</span>
+        </span>
+      );
+    }
+
+    if (s === "initiated" || v === "not_submitted") {
+      return (
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FAF8FC] text-[#5F4A8B] border border-[#E6E1EC]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#5F4A8B]" />
+          <span>Awaiting Payment</span>
+        </span>
+      );
+    }
+
     return (
       <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FFFFFF] text-[#5F4A8B] border border-[#F59E0B]/30">
         <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B]" />
