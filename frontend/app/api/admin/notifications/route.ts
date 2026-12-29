@@ -1,4 +1,4 @@
-﻿import { NextRequest } from "next/server";
+import { NextRequest } from "next/server";
 import { forwardAuthenticatedRequest } from "@/src/lib/server/proxyBackend";
 
 export const dynamic = "force-dynamic";

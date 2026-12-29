@@ -1,4 +1,4 @@
-﻿from fastapi import APIRouter, Depends, Body, Query, HTTPException, status, Header, Response
+from fastapi import APIRouter, Depends, Body, Query, HTTPException, status, Header, Response
 from typing import Optional, List, Dict, Any
 from datetime import datetime
 from pydantic import BaseModel, Field
