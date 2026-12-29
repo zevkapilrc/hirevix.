@@ -2,14 +2,56 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
-const BACKEND_URL = process.env.BACKEND_API_URL || process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+const BACKEND_URL = (
+  process.env.BACKEND_API_URL ||
+  process.env.NEXT_PUBLIC_API_URL ||
+  (process.env.NODE_ENV === "production" ? "" : "http://127.0.0.1:8000")
+).replace(/\/+$/, "");
+
+async function fetchWithRetry(url: string, attempts = 2): Promise<Response> {
+  let lastErr: unknown;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      const res = await fetch(url, {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+        cache: "no-store",
+        signal: AbortSignal.timeout(12000),
+      });
+      if (res.status >= 500 && i < attempts - 1) {
+        await new Promise((r) => setTimeout(r, 400 * (i + 1)));
+        continue;
+      }
+      return res;
+    } catch (err) {
+      lastErr = err;
+      if (i < attempts - 1) {
+        await new Promise((r) => setTimeout(r, 400 * (i + 1)));
+      }
+    }
+  }
+  throw lastErr;
+}
 
 /**
  * Next.js Server API Route: /api/jobs
- * Pure proxy to the Unified 3-Source Backend Engine (/api/v1/jobs/search).
+ * Pure proxy to the Unified Backend Engine (/api/v1/jobs/search).
  * Strictly NO mock data, NO fake companies, NO hardcoded fallback catalog.
  */
 export async function GET(req: NextRequest) {
+  if (!BACKEND_URL) {
+    return NextResponse.json(
+      {
+        success: false,
+        jobs: [],
+        total: 0,
+        totalUniqueJobs: 0,
+        error: "Jobs backend URL is not configured (set BACKEND_API_URL or NEXT_PUBLIC_API_URL).",
+        providers: {},
+      },
+      { status: 503 }
+    );
+  }
   try {
     const { searchParams } = req.nextUrl;
     const query = searchParams.get("q") || searchParams.get("keyword") || searchParams.get("role") || "";
@@ -46,12 +88,7 @@ export async function GET(req: NextRequest) {
     const backendUrl = `${BACKEND_URL}/api/v1/jobs/search?${backendParams.toString()}`;
     console.log(`[Next.js API Proxy] Forwarding to Unified Backend: ${backendUrl}`);
 
-    const res = await fetch(backendUrl, {
-      method: "GET",
-      headers: { "Content-Type": "application/json" },
-      cache: "no-store",
-      signal: AbortSignal.timeout(15000),
-    });
+    const res = await fetchWithRetry(backendUrl, 2);
 
     if (!res.ok) {
       const errText = await res.text();
@@ -76,15 +113,22 @@ export async function GET(req: NextRequest) {
     const data = await res.json();
     console.log(`[Next.js API Proxy] Backend returned ${data.jobs?.length || 0} real jobs (Total: ${data.totalUniqueJobs || data.total})`);
 
-    return NextResponse.json({
-      success: true,
-      jobs: data.jobs || [],
-      pagination: data.pagination || { page: Number(page), limit: Number(limit), hasMore: false },
-      providers: data.providers || {},
-      total: data.total || data.totalUniqueJobs || 0,
-      totalUniqueJobs: data.totalUniqueJobs || data.total || 0,
-      sources: data.sources || [],
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        jobs: data.jobs || [],
+        pagination: data.pagination || { page: Number(page), limit: Number(limit), hasMore: false },
+        providers: data.providers || {},
+        total: data.total || data.totalUniqueJobs || 0,
+        totalUniqueJobs: data.totalUniqueJobs || data.total || 0,
+        sources: data.sources || [],
+      },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+        },
+      }
+    );
   } catch (error: any) {
     console.error("[Next.js API Proxy] Exception querying backend job engine:", error);
     return NextResponse.json(

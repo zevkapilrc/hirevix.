@@ -766,7 +766,34 @@ async def resolve_apply_url_endpoint(payload: ResolveApplyPayload):
         }
 
 
-# ── DATABASE STATS, SYNC & DETAIL LOOKUP ─────────────────────────────────
+# ── DATABASE STATS, HEALTH, SYNC & DETAIL LOOKUP ─────────────────────────
+
+@router.get("/health")
+async def get_jobs_health():
+    """Lightweight public health check for the jobs backend and provider configuration."""
+    from ..services.jobs.job_persistence_service import get_jobs_stats_from_db
+    from ..services.scheduler_service import get_task_health_summary
+    from ..services.jobs.adzuna_service import adzuna_service
+    from ..services.jobs.jsearch_service import jsearch_service
+    from ..services.jobs.active_jobs_service import active_jobs_service
+
+    stats = get_jobs_stats_from_db()
+    health = get_task_health_summary()
+    total_db = int(stats.get("total", 0)) if isinstance(stats, dict) else 0
+    return {
+        "status": "ok",
+        "totalJobsInDb": total_db,
+        "providersConfigured": {
+            "adzuna": bool(adzuna_service.is_configured),
+            "jsearch": bool(jsearch_service.is_configured),
+            "active_jobs_db": bool(active_jobs_service.is_configured),
+            "arbeitnow": True,
+            "remotive": True,
+            "jobicy": True,
+        },
+        "syncHealth": health.get("jobs_sync"),
+    }
+
 
 @router.get("/stats")
 async def get_jobs_stats():
