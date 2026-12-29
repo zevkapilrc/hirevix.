@@ -188,7 +188,7 @@ export function CoursesWorkspace() {
               Structured Courses from World-Class Providers
             </h1>
             <p className="text-xs sm:text-sm text-ink-600 leading-relaxed m-0">
-              Explore 125+ verified curriculums across 8 engineering &amp; business domains from Harvard, MIT, Google, Microsoft, DeepLearning.AI, and freeCodeCamp.
+              Explore {totalCount > 0 ? totalCount : "verified"} curriculums across 8 engineering &amp; business domains from Harvard, MIT, Google, Microsoft, DeepLearning.AI, and freeCodeCamp.
             </p>
           </div>
 
@@ -406,10 +406,12 @@ export function CoursesWorkspace() {
                     <span className="flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5 text-[#5F4A8B]" /> {course.duration}
                     </span>
-                    <span className="flex items-center gap-1 font-semibold text-[#28252D]">
-                      <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />{" "}
-                      {course.rating || 4.9}
-                    </span>
+                    {course.rating ? (
+                      <span className="flex items-center gap-1 font-semibold text-[#28252D]">
+                        <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />{" "}
+                        {course.rating}
+                      </span>
+                    ) : null}
                     <span className="capitalize font-medium">
                       {course.difficulty}
                     </span>
@@ -436,6 +438,7 @@ export function CoursesWorkspace() {
                         href={course.url}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => enrollInCourse?.(course.id)}
                         className="py-2 px-3.5 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-bold transition shadow-xs flex items-center gap-1.5 no-underline"
                       >
                         <ExternalLink className="w-3 h-3" /> Enroll
