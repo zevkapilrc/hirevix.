@@ -638,7 +638,14 @@ async def update_user_plan(
         before_plan = before_dict["plan"]
         target_plan = body.plan.strip().upper()
         now = datetime.utcnow()
-        existing_subs = db.query(Subscription).filter_by(user_id=db_user.id, status="ACTIVE").all()
+        existing_subs = (
+            db.query(Subscription)
+            .filter(
+                Subscription.user_id == db_user.id,
+                Subscription.status.in_(["ACTIVE", "SCHEDULED"]),
+            )
+            .all()
+        )
         if target_plan == "FREE":
             for s in existing_subs:
                 s.status = "CANCELLED"
@@ -1043,7 +1050,11 @@ async def view_payment_proof_image_admin(
     if not payment:
         raise HTTPException(status_code=404, detail=f"Payment record '{payment_id}' not found")
 
-    if not payment.screenshot_path or not os.path.exists(payment.screenshot_path):
+    if not payment.screenshot_path:
+        raise HTTPException(status_code=404, detail="No screenshot proof file attached to this payment record.")
+
+    is_blob = payment.screenshot_path.startswith(("http://", "https://"))
+    if not is_blob and not os.path.exists(payment.screenshot_path):
         raise HTTPException(status_code=404, detail="No screenshot proof file attached to this payment record.")
 
     client_ip = request.client.host if request.client else "unknown"
@@ -1052,6 +1063,16 @@ async def view_payment_proof_image_admin(
         f"Admin streamed screenshot proof image for transaction {payment.payment_id} (UTR: {payment.transaction_reference})",
         ip_address=client_ip, user_agent=request.headers.get("user-agent")
     )
+
+    if is_blob:
+        from fastapi.responses import Response
+        from ..services.blob_storage import fetch_private_blob
+        content, content_type = await fetch_private_blob(payment.screenshot_path)
+        return Response(
+            content=content,
+            media_type=content_type or "application/octet-stream",
+            headers={"Cache-Control": "private, max-age=300"},
+        )
 
     ext = os.path.splitext(payment.screenshot_path)[1].lower()
     media_types = {
@@ -1168,8 +1189,20 @@ async def request_payment_info(
 def _format_db_subscription(s: Subscription, db: Session) -> Dict[str, Any]:
     u = db.query(User).filter_by(id=s.user_id).first()
     p = db.query(Payment).filter_by(payment_id=s.payment_id).first() if s.payment_id else None
-    amount = float(p.amount) if p and p.amount else (199.0 if "199" in (s.plan_id or "") else 99.0)
-    billing_cycle = "YEARLY" if ("199" in (s.plan_id or "") or "ANNUAL" in (s.plan_id or "").upper()) else "MONTHLY"
+    pid_upper = (s.plan_id or "").upper()
+    if p and p.amount:
+        amount = float(p.amount)
+    elif "950" in pid_upper:
+        amount = 950.0
+    elif "199" in pid_upper:
+        amount = 199.0
+    else:
+        amount = 99.0
+    billing_cycle = (
+        "YEARLY"
+        if ("950" in pid_upper or "199" in pid_upper or "ANNUAL" in pid_upper or "YEARLY" in pid_upper)
+        else "MONTHLY"
+    )
     return {
         "id": s.sub_id,
         "sub_id": s.sub_id,
@@ -2517,17 +2550,28 @@ async def get_finance_payments(
     records = query.order_by(Payment.created_at.desc()).all()
     return [
         {
+            "id": p.payment_id,
             "payment_id": p.payment_id,
             "order_id": p.order_id,
+            "user_id": str(p.user_id) if p.user_id is not None else None,
             "user_email": p.user_email,
             "user_name": p.user_name,
             "amount": p.amount,
             "currency": p.currency or "INR",
             "plan_id": p.plan_id or p.selected_plan,
+            "selected_plan": p.selected_plan or p.plan_id,
+            "payment_method": p.payment_method or "UPI",
+            "upi_id": p.upi_id,
             "payment_status": p.payment_status,
             "verification_status": p.verification_status,
             "transaction_reference": p.transaction_reference,
+            "screenshot_url": f"/api/admin/payments/{p.payment_id}/proof-image" if (p.screenshot_path or p.screenshot_url) else None,
+            "has_proof": bool(p.screenshot_path or p.screenshot_url),
             "admin_note": p.admin_note,
+            "action_required_note": p.action_required_note,
+            "verified_by": p.verified_by,
+            "verified_at": p.verified_at.isoformat() if p.verified_at else None,
+            "submitted_at": p.submitted_at.isoformat() if getattr(p, "submitted_at", None) else None,
             "created_at": p.created_at.isoformat() if p.created_at else None,
             "updated_at": p.updated_at.isoformat() if p.updated_at else None,
         }
@@ -2558,10 +2602,54 @@ async def activate_candidate_subscription(
     Finance Admin & Super Admin: Manually activate or renew a Pro membership for a registered candidate.
     Safely prevents duplicate overlapping ACTIVE subscriptions by extending any existing active license.
     """
-    clean_email = body.user_email.strip().lower()
+    raw_identifier = body.user_email.strip()
+    clean_email = raw_identifier.lower()
     user = db.query(User).filter(func.lower(User.email) == clean_email).first()
+    if not user and raw_identifier.isdigit():
+        user = db.query(User).filter(User.id == int(raw_identifier)).first()
     if not user:
-        raise HTTPException(status_code=404, detail=f"Candidate account '{clean_email}' not found.")
+        user = db.query(User).filter(User.firebase_uid == raw_identifier).first()
+    if not user and "@" in clean_email:
+        # Fallback 1: Master profile email
+        try:
+            from ..models.master_profile import UserMasterProfile
+            mp = db.query(UserMasterProfile).filter(func.lower(UserMasterProfile.email) == clean_email).first()
+            if mp and mp.user_id:
+                user = db.query(User).filter(User.id == mp.user_id).first()
+        except Exception:
+            pass
+    if not user and "@" in clean_email:
+        # Fallback 2: Payment record email
+        p_match = db.query(Payment).filter(func.lower(Payment.user_email) == clean_email).order_by(Payment.created_at.desc()).first()
+        if p_match and p_match.user_id:
+            user = db.query(User).filter(User.id == p_match.user_id).first()
+    if not user and "@" in clean_email:
+        # Fallback 3: Firebase Admin lookup for real Google/OAuth users not yet synced to DB
+        try:
+            from firebase_admin import auth as fb_auth
+            fb_user = fb_auth.get_user_by_email(clean_email)
+            if fb_user:
+                user = User(
+                    email=clean_email,
+                    name=(fb_user.display_name or clean_email.split("@")[0])[:120],
+                    firebase_uid=fb_user.uid,
+                    auth_provider="firebase",
+                    role="user",
+                    is_active=True,
+                )
+                db.add(user)
+                db.commit()
+                db.refresh(user)
+        except Exception:
+            pass
+    if not user:
+        raise HTTPException(
+            status_code=404,
+            detail=(
+                f"Candidate account '{raw_identifier}' not found in Hirevix database or Firebase Auth. "
+                "Please double-check the email spelling."
+            ),
+        )
 
     try:
         canonical_plan = normalize_plan_id(body.plan_id)
@@ -2570,7 +2658,7 @@ async def activate_candidate_subscription(
         raise HTTPException(status_code=400, detail=str(e))
 
     if not plan_conf.get("is_paid"):
-        raise HTTPException(status_code=400, detail="Only paid Pro tiers (PRO_99 / PRO_199) can be activated here.")
+        raise HTTPException(status_code=400, detail="Only paid Pro tiers (PRO_99 / PRO_950 / PRO_199) can be activated here.")
 
     duration_days = body.duration_days or int(plan_conf.get("duration_days", 30))
     now = datetime.utcnow()
@@ -2579,11 +2667,22 @@ async def activate_candidate_subscription(
         db.query(Subscription)
         .filter(
             Subscription.user_id == user.id,
-            Subscription.status == "ACTIVE",
+            Subscription.status.in_(["ACTIVE", "SCHEDULED"]),
             Subscription.expires_at > now,
         )
         .order_by(Subscription.expires_at.desc())
         .first()
+    )
+
+    before_state = (
+        {
+            "sub_id": existing_active.sub_id,
+            "plan_id": existing_active.plan_id,
+            "status": existing_active.status,
+            "expires_at": existing_active.expires_at.isoformat() if existing_active.expires_at else None,
+        }
+        if existing_active
+        else None
     )
 
     sub_id = f"SUB-{uuid.uuid4().hex[:8].upper()}"
@@ -2609,11 +2708,50 @@ async def activate_candidate_subscription(
     db.commit()
     db.refresh(new_sub)
 
+    # Send real persistent in-app notification + activation email on manual Pro grant
+    try:
+        from ..services.payment_service import dispatch_payment_notification
+        plan_label = plan_conf.get("name") or canonical_plan
+        expiry_label = expires_at.strftime("%b %d, %Y")
+        dispatch_payment_notification(
+            db=db,
+            user_id=user.id,
+            event_type="PAYMENT_APPROVED",
+            title=f"Pro Activated: {plan_label}",
+            message=f"Your {plan_label} membership has been activated by Hirevix Finance and is valid until {expiry_label}.",
+            action_url="/billing",
+            payment_id=sub_id,
+            priority="HIGH",
+        )
+        from ..services.email_service import EmailService
+        if user.email:
+            EmailService.send_template_email_async(
+                to_email=user.email,
+                template_name="payment_approved",
+                context={
+                    "name": user.name or user.email.split("@")[0],
+                    "order_id": sub_id,
+                    "plan": plan_label,
+                    "amount": str(int(plan_conf.get("price", 0) or 0)),
+                    "utr": body.utr_reference or "",
+                    "expires_at": expiry_label,
+                },
+                email_type="PAYMENT_APPROVED",
+                category="PAYMENT",
+                user_id=str(user.id),
+                idempotency_key=f"manual_pro_grant:{sub_id}",
+                related_entity_type="subscription",
+                related_entity_id=sub_id,
+            )
+    except Exception:
+        pass
+
     client_ip = request.client.host if request.client else "unknown"
     log_admin_audit(
         db, admin.email, "ACTIVATE_SUBSCRIPTION", "SUBSCRIPTION", sub_id,
-        f"Activated {canonical_plan} (+{duration_days}d) for {clean_email}. Reason: {body.reason}",
-        after_state={"user_email": clean_email, "plan_id": canonical_plan, "expires_at": expires_at.isoformat()},
+        f"Activated {canonical_plan} (+{duration_days}d) for {user.email}. Reason: {body.reason}",
+        before_state=before_state,
+        after_state={"user_email": user.email, "plan_id": canonical_plan, "expires_at": expires_at.isoformat()},
         ip_address=client_ip, user_agent=request.headers.get("user-agent")
     )
     return {"success": True, "subscription": _format_db_subscription(new_sub, db)}

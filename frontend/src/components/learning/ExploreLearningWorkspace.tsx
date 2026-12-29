@@ -446,7 +446,7 @@ export function ExploreLearningWorkspace() {
 
               {/* Instant Search Dropdown */}
               {searchOpen && searchQuery.trim().length > 0 && (
-                <div className="absolute top-full left-0 right-0 mt-2 bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] shadow-xl p-2 z-30 space-y-1">
+                <div className="absolute top-full left-0 right-0 mt-2 bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] shadow-xl p-2 z-40 space-y-1">
                   {searchResults.length > 0 ? (
                     <>
                       {searchResults.map((res) => (

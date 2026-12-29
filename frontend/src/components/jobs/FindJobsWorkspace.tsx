@@ -266,7 +266,10 @@ export function FindJobsWorkspace() {
   // Toggle Save / Bookmark
   const handleToggleSave = async (job: NormalizedJob) => {
     const authHdrs = await getCareerOSAuthHeaders();
-    const backendUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+    const backendUrl = (
+      process.env.NEXT_PUBLIC_API_URL ||
+      (process.env.NODE_ENV === "production" ? "" : "http://127.0.0.1:8000")
+    ).replace(/\/+$/, "");
     if (isJobSaved(job.id)) {
       removeSavedJob(job.id);
       try {

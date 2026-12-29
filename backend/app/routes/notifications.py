@@ -12,8 +12,14 @@ from typing import Optional, Dict, Any, List
 from pydantic import BaseModel, Field
 
 from ..database import get_db
+from ..models.user import User
 from ..services.notification_service import NotificationService
 from ..core.admin_auth import require_admin_role, AdminRole
+from ..core.auth_resolver import get_current_authenticated_user
+
+
+def _verified_notif_uid(user: User) -> str:
+    return str(user.firebase_uid or user.id)
 
 router = APIRouter()
 
@@ -75,16 +81,16 @@ class PushRevocationPayload(BaseModel):
 
 @router.get("", response_model=Dict[str, Any])
 def list_notifications(
-    userId: str = Query(..., description="Target user identifier"),
     category: Optional[str] = Query(None, description="Filter category"),
     unreadOnly: bool = Query(False, description="Filter only unread"),
     limit: int = Query(50, ge=1, le=100),
     offset: int = Query(0, ge=0),
+    current_user: User = Depends(get_current_authenticated_user),
     db: Session = Depends(get_db),
 ):
-    """Retrieve user notifications list, unread counts, and priority markers."""
+    """Retrieve authenticated user's notifications list, unread counts, and priority markers."""
     return NotificationService.get_user_notifications(
-        db, user_id=userId, category=category, unread_only=unreadOnly, limit=limit, offset=offset
+        db, user_id=_verified_notif_uid(current_user), category=category, unread_only=unreadOnly, limit=limit, offset=offset
     )
 
 
@@ -144,11 +150,11 @@ def dispatch_notification(
 @router.patch("/{notification_id}/read", response_model=Dict[str, Any])
 def mark_notification_read(
     notification_id: str,
-    userId: str = Query(..., description="Target user identifier"),
+    current_user: User = Depends(get_current_authenticated_user),
     db: Session = Depends(get_db),
 ):
-    """Mark a specific notification as read and advance lifecycle to READ."""
-    success = NotificationService.mark_as_read(db, notification_id, userId)
+    """Mark a specific notification owned by the authenticated user as read."""
+    success = NotificationService.mark_as_read(db, notification_id, _verified_notif_uid(current_user))
     if not success:
         raise HTTPException(status_code=404, detail="Notification not found")
     return {"success": True, "notificationId": notification_id, "status": "READ"}
@@ -156,22 +162,22 @@ def mark_notification_read(
 
 @router.post("/mark-all-read", response_model=Dict[str, Any])
 def mark_all_notifications_read(
-    userId: str = Query(..., description="Target user identifier"),
+    current_user: User = Depends(get_current_authenticated_user),
     db: Session = Depends(get_db),
 ):
-    """Mark all unread notifications of user as read."""
-    count = NotificationService.mark_all_as_read(db, userId)
+    """Mark all unread notifications of the authenticated user as read."""
+    count = NotificationService.mark_all_as_read(db, _verified_notif_uid(current_user))
     return {"success": True, "markedCount": count}
 
 
 @router.delete("/{notification_id}", response_model=Dict[str, Any])
 def dismiss_notification(
     notification_id: str,
-    userId: str = Query(..., description="Target user identifier"),
+    current_user: User = Depends(get_current_authenticated_user),
     db: Session = Depends(get_db),
 ):
-    """Dismiss/soft-delete a notification."""
-    success = NotificationService.dismiss_notification(db, notification_id, userId)
+    """Dismiss/soft-delete a notification owned by the authenticated user."""
+    success = NotificationService.dismiss_notification(db, notification_id, _verified_notif_uid(current_user))
     if not success:
         raise HTTPException(status_code=404, detail="Notification not found")
     return {"success": True, "notificationId": notification_id, "status": "DISMISSED"}
@@ -181,11 +187,11 @@ def dismiss_notification(
 
 @router.get("/preferences", response_model=Dict[str, Any])
 def get_preferences(
-    userId: str = Query(..., description="Target user identifier"),
+    current_user: User = Depends(get_current_authenticated_user),
     db: Session = Depends(get_db),
 ):
-    """Retrieve user notification channels, categories, quiet hours and frequency preferences."""
-    prefs = NotificationService.get_or_create_preferences(db, userId)
+    """Retrieve authenticated user's notification channels, categories, quiet hours and frequency preferences."""
+    prefs = NotificationService.get_or_create_preferences(db, _verified_notif_uid(current_user))
     return {
         "success": True,
         "preferences": {
@@ -215,12 +221,12 @@ def get_preferences(
 @router.put("/preferences", response_model=Dict[str, Any])
 def update_preferences(
     payload: PreferencesUpdatePayload,
-    userId: str = Query(..., description="Target user identifier"),
+    current_user: User = Depends(get_current_authenticated_user),
     db: Session = Depends(get_db),
 ):
-    """Persist user notification preferences server-side."""
+    """Persist authenticated user's notification preferences server-side."""
     updates = payload.dict(exclude_unset=True)
-    prefs = NotificationService.update_preferences(db, userId, updates)
+    prefs = NotificationService.update_preferences(db, _verified_notif_uid(current_user), updates)
     return {"success": True, "updatedAt": prefs.updated_at.isoformat()}
 
 
@@ -228,20 +234,21 @@ def update_preferences(
 
 @router.get("/devices", response_model=Dict[str, Any])
 def list_user_devices(
-    userId: str = Query(..., description="Target user identifier"),
+    current_user: User = Depends(get_current_authenticated_user),
     db: Session = Depends(get_db),
 ):
-    """List candidate's registered Web Push devices and subscription health."""
-    devices = NotificationService.get_user_devices(db, userId)
+    """List authenticated candidate's registered Web Push devices and subscription health."""
+    devices = NotificationService.get_user_devices(db, _verified_notif_uid(current_user))
     return {"success": True, "devices": devices, "deviceCount": len(devices)}
 
 
 @router.post("/subscriptions", response_model=Dict[str, Any], status_code=status.HTTP_201_CREATED)
 def register_push_subscription(
     payload: PushSubscriptionPayload,
+    current_user: User = Depends(get_current_authenticated_user),
     db: Session = Depends(get_db),
 ):
-    """Register or refresh browser Web Push subscription."""
+    """Register or refresh browser Web Push subscription strictly for authenticated user."""
     p256dh = payload.keys.get("p256dh", "")
     auth = payload.keys.get("auth", "")
     if not p256dh or not auth:
@@ -249,7 +256,7 @@ def register_push_subscription(
 
     sub = NotificationService.register_push_subscription(
         db=db,
-        user_id=payload.userId,
+        user_id=_verified_notif_uid(current_user),
         endpoint=payload.endpoint,
         p256dh=p256dh,
         auth=auth,
@@ -264,10 +271,11 @@ def register_push_subscription(
 @router.delete("/subscriptions", response_model=Dict[str, Any])
 def revoke_push_subscription(
     payload: PushRevocationPayload,
+    current_user: User = Depends(get_current_authenticated_user),
     db: Session = Depends(get_db),
 ):
-    """Revoke and deactivate a device Web Push subscription."""
-    success = NotificationService.revoke_push_subscription(db, payload.endpoint, payload.userId)
+    """Revoke and deactivate a device Web Push subscription owned by authenticated user."""
+    success = NotificationService.revoke_push_subscription(db, payload.endpoint, _verified_notif_uid(current_user))
     return {"success": success}
 
 

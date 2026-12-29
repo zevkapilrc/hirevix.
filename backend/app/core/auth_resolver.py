@@ -215,7 +215,8 @@ def resolve_or_provision_user(claims: Dict[str, Any], is_firebase: bool, db: Ses
         if not user:
             candidate_email = claims.get("email") or (sub if sub and "@" in str(sub) else None)
             if candidate_email:
-                user = db.query(User).filter_by(email=str(candidate_email).lower()).first()
+                from sqlalchemy import func
+                user = db.query(User).filter(func.lower(User.email) == str(candidate_email).strip().lower()).first()
 
         if not user:
             raise HTTPException(
@@ -237,9 +238,10 @@ def resolve_or_provision_user(claims: Dict[str, Any], is_firebase: bool, db: Ses
     except Exception:
         user = None
 
-    # Step 2: Lookup by verified email
+    # Step 2: Lookup by verified email (case-insensitive)
     if not user and email:
-        user = db.query(User).filter_by(email=email).first()
+        from sqlalchemy import func
+        user = db.query(User).filter(func.lower(User.email) == email.strip().lower()).first()
         if user:
             # Reconcile / link existing record to external firebase_uid
             try:

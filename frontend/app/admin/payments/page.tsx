@@ -216,19 +216,26 @@ export default function AdminPaymentsPage() {
         paymentId,
         reason || "Payment verified successfully."
       );
-      toast.success("Payment verified and subscription record activated.");
+      toast.success("Payment approved! Pro is now active — moved to Verified tab.");
+      setSelectedPayment(null);
+      setStatusFilter("VERIFIED");
+      return;
     } else if (pendingDecision.mode === "request_info") {
       await adminService.requestPaymentInfo(
         paymentId,
         reason || "Please provide a clearer screenshot or check your UTR."
       );
-      toast.success("Clarification request sent to candidate.");
+      toast.success("Clarification request sent — moved to Action Required tab.");
+      setSelectedPayment(null);
+      setStatusFilter("ACTION_REQUIRED");
+      return;
     } else {
       await adminService.rejectPayment(paymentId, reason);
-      toast.success("Payment marked as rejected.");
+      toast.success("Payment marked as rejected — moved to Rejected tab.");
+      setSelectedPayment(null);
+      setStatusFilter("REJECTED");
+      return;
     }
-    setSelectedPayment(null);
-    await fetchPayments();
   };
 
   const verifiedTotal = payments
@@ -247,7 +254,7 @@ export default function AdminPaymentsPage() {
     .filter(
       (p) =>
         (p.status === "VERIFIED" || p.payment_status === "verified") &&
-        (p.amount === 199 || (p.plan_id || "").includes("199"))
+        (p.amount === 199 || p.amount === 950 || (p.plan_id || "").includes("199") || (p.plan_id || "").includes("950"))
     )
     .reduce((acc, p) => acc + (p.amount || 0), 0);
 

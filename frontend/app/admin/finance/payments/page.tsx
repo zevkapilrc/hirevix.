@@ -76,7 +76,7 @@ export default function FinancePaymentsPage() {
   useEffect(() => {
     let active = true;
     let objectUrl: string | null = null;
-    if (selectedPayment && (selectedPayment.screenshot_url || selectedPayment.screenshot_path)) {
+    if (selectedPayment && (selectedPayment.has_proof || selectedPayment.screenshot_url || selectedPayment.screenshot_path)) {
       setLoadingProof(true);
       setProofUrl(null);
       const id = selectedPayment.payment_id || selectedPayment.id;
@@ -136,13 +136,16 @@ export default function FinancePaymentsPage() {
     try {
       if (mode === "verify") {
         await adminService.verifyPayment(id, note || "Payment UTR & receipt verified.");
-        toast.success("Payment verified and Pro access activated.");
+        toast.success("Payment approved! Pro is now active and visible in Verified records.");
+        setStatusFilter("VERIFIED");
       } else if (mode === "request_info") {
         await adminService.requestPaymentInfo(id, note);
         toast.success("Clarification request logged for candidate.");
+        setStatusFilter("ACTION_REQUIRED");
       } else {
         await adminService.rejectPayment(id, note);
         toast.success("Payment submission rejected.");
+        setStatusFilter("REJECTED");
       }
       setSelectedPayment(null);
       setAuditNote("");
@@ -471,6 +474,33 @@ export default function FinancePaymentsPage() {
                   </div>
                 </div>
               </div>
+
+              {/* Verification Audit Summary for Approved/Rejected Records */}
+              {(selectedPayment.verified_by || selectedPayment.verified_at || selectedPayment.admin_note) && (
+                <div className="rounded-xl border border-[#C9DFD2] bg-[#ECF5F0]/70 p-3.5 text-xs space-y-1">
+                  <div className="font-bold text-[#287A55]">
+                    Verification Record
+                  </div>
+                  <div className="text-[#28252D] flex flex-wrap gap-x-4 gap-y-1">
+                    {selectedPayment.verified_by && (
+                      <span>
+                        <strong>Reviewed By:</strong> <span className="font-mono">{selectedPayment.verified_by}</span>
+                      </span>
+                    )}
+                    {selectedPayment.verified_at && (
+                      <span>
+                        <strong>Verified At:</strong>{" "}
+                        {new Date(selectedPayment.verified_at).toLocaleString("en-IN")}
+                      </span>
+                    )}
+                  </div>
+                  {selectedPayment.admin_note && (
+                    <div className="text-[#575163]">
+                      <strong>Note:</strong> {selectedPayment.admin_note}
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Payment Receipt Proof */}
               <div className="space-y-2">

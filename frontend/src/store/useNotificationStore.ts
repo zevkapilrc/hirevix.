@@ -1,9 +1,33 @@
-﻿import { create } from "zustand";
+import { create } from "zustand";
+import { auth } from "@/src/lib/firebase";
 import {
   AppNotification,
   NotificationPreferences,
   PushSubscriptionRecord,
 } from "@/src/types/notifications";
+
+async function getNotifAuthHeaders(): Promise<Record<string, string> | null> {
+  if (typeof window === "undefined") return null;
+  try {
+    if (auth) {
+      if (typeof (auth as any).authStateReady === "function") {
+        await (auth as any).authStateReady();
+      }
+      if (auth.currentUser) {
+        const token = await auth.currentUser.getIdToken();
+        if (token) {
+          return {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          };
+        }
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return null;
+}
 import {
   getNotificationPermission,
   isPushSupported,
@@ -20,6 +44,7 @@ interface NotificationStoreState {
   showPermissionPrompt: boolean;
   promptDismissed: boolean;
   loading: boolean;
+  error: string | null;
 
   fetchNotifications: (userId?: string) => Promise<void>;
   markAsRead: (notificationId: string, userId?: string) => Promise<void>;
@@ -46,6 +71,7 @@ export const useNotificationStore = create<NotificationStoreState>((set, get) =>
   showPermissionPrompt: false,
   promptDismissed: false,
   loading: false,
+  error: null,
 
   clearNotifications: () =>
     set({
@@ -55,19 +81,32 @@ export const useNotificationStore = create<NotificationStoreState>((set, get) =>
       registeredDevices: [],
     }),
 
-  fetchNotifications: async (userId = "default_user") => {
+  fetchNotifications: async () => {
+    const headers = await getNotifAuthHeaders();
+    if (!headers) {
+      set({ notifications: [], unreadCount: 0, loading: false, error: null });
+      return;
+    }
     try {
-      set({ loading: true });
-      const res = await fetch(`/api/notifications?userId=${encodeURIComponent(userId)}`);
+      set({ loading: true, error: null });
+      const res = await fetch("/api/notifications", { headers });
+      if (res.status === 401) {
+        set({ notifications: [], unreadCount: 0, error: "Please sign in to view notifications." });
+        return;
+      }
       if (res.ok) {
         const data = await res.json();
         set({
           notifications: data.notifications || [],
           unreadCount: data.unreadCount || 0,
+          error: null,
         });
+      } else {
+        set({ error: `Failed to load notifications (${res.status})` });
       }
     } catch (err) {
       console.error("[Hirevix. Store] Failed to fetch notifications:", err);
+      set({ error: "Could not reach notifications service." });
     } finally {
       set({ loading: false });
     }
@@ -84,17 +123,19 @@ export const useNotificationStore = create<NotificationStoreState>((set, get) =>
     });
 
     try {
+      const headers = await getNotifAuthHeaders();
+      if (!headers) return;
       await fetch("/api/notifications", {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId, notificationId }),
+        headers,
+        body: JSON.stringify({ notificationId }),
       });
     } catch (err) {
       console.error("[Hirevix. Store] Failed to mark as read:", err);
     }
   },
 
-  markAllAsRead: async (userId = "default_user") => {
+  markAllAsRead: async () => {
     // Optimistic update
     set((state) => ({
       notifications: state.notifications.map((n) => ({ ...n, isRead: true })),
@@ -102,17 +143,19 @@ export const useNotificationStore = create<NotificationStoreState>((set, get) =>
     }));
 
     try {
+      const headers = await getNotifAuthHeaders();
+      if (!headers) return;
       await fetch("/api/notifications", {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId, markAll: true }),
+        headers,
+        body: JSON.stringify({ markAll: true }),
       });
     } catch (err) {
       console.error("[Hirevix. Store] Failed to mark all as read:", err);
     }
   },
 
-  deleteNotification: async (notificationId: string, userId = "default_user") => {
+  deleteNotification: async (notificationId: string) => {
     set((state) => {
       const updated = state.notifications.filter((n) => n.id !== notificationId);
       const unread = updated.filter((n) => !n.isRead).length;
@@ -120,17 +163,22 @@ export const useNotificationStore = create<NotificationStoreState>((set, get) =>
     });
 
     try {
-      await fetch(`/api/notifications?userId=${encodeURIComponent(userId)}&notificationId=${encodeURIComponent(notificationId)}`, {
+      const headers = await getNotifAuthHeaders();
+      if (!headers) return;
+      await fetch(`/api/notifications?notificationId=${encodeURIComponent(notificationId)}`, {
         method: "DELETE",
+        headers,
       });
     } catch (err) {
       console.error("[Hirevix. Store] Failed to delete notification:", err);
     }
   },
 
-  fetchPreferences: async (userId = "default_user") => {
+  fetchPreferences: async () => {
     try {
-      const res = await fetch(`/api/notifications/preferences?userId=${encodeURIComponent(userId)}`);
+      const headers = await getNotifAuthHeaders();
+      if (!headers) return;
+      const res = await fetch("/api/notifications/preferences", { headers });
       if (res.ok) {
         const data = await res.json();
         set({ preferences: data.preferences });
@@ -140,32 +188,36 @@ export const useNotificationStore = create<NotificationStoreState>((set, get) =>
     }
   },
 
-  updatePreferences: async (userId = "default_user", updates: Partial<NotificationPreferences>) => {
+  updatePreferences: async (_userId = "", updates: Partial<NotificationPreferences>) => {
     set((state) => ({
       preferences: state.preferences ? { ...state.preferences, ...updates } : null,
     }));
 
     try {
+      const headers = await getNotifAuthHeaders();
+      if (!headers) return;
       const res = await fetch("/api/notifications/preferences", {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId, ...updates }),
+        headers,
+        body: JSON.stringify(updates),
       });
       if (res.ok) {
         const data = await res.json();
-        set({ preferences: data.preferences });
+        set({ preferences: data.preferences || data });
       }
     } catch (err) {
       console.error("[Hirevix. Store] Failed to update preferences:", err);
     }
   },
 
-  fetchRegisteredDevices: async (userId = "default_user") => {
+  fetchRegisteredDevices: async () => {
     try {
-      const res = await fetch(`/api/notifications/subscriptions?userId=${encodeURIComponent(userId)}`);
+      const headers = await getNotifAuthHeaders();
+      if (!headers) return;
+      const res = await fetch("/api/notifications/subscriptions", { headers });
       if (res.ok) {
         const data = await res.json();
-        set({ registeredDevices: data.subscriptions || [] });
+        set({ registeredDevices: data.devices || data.subscriptions || [] });
       }
     } catch (err) {
       console.error("[Hirevix. Store] Failed to fetch devices:", err);

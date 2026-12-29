@@ -11,7 +11,9 @@ from sqlalchemy import func, desc
 from ..database import get_db, SessionLocal
 from ..models.career_profile import LearningResource, UserLearningProgress
 from ..models.career_graph import SkillEvidence
+from ..models.user import User
 from ..core.entitlements import resolve_user_from_request
+from ..core.auth_resolver import get_current_authenticated_user
 from ..services.learning.catalog_service import (
     LearningCatalogService,
     CATEGORIES_TAXONOMY,
@@ -435,11 +437,11 @@ async def list_projects():
 @router.post("/enroll")
 async def enroll_course_or_path(
     payload: EnrollPayload,
-    authorization: Optional[str] = Header(None),
+    current_user: User = Depends(get_current_authenticated_user),
     db: Session = Depends(get_db),
 ):
-    """Enroll a user in a learning track or course with database persistence."""
-    u_id = payload.user_id or "default_user"
+    """Enroll authenticated user in a learning track or course with database persistence."""
+    u_id = str(current_user.id)
     target_id = payload.course_id or payload.resource_id or payload.path_id
     if not target_id:
         raise HTTPException(status_code=400, detail="Must provide course_id, resource_id or path_id")
@@ -449,9 +451,8 @@ async def enroll_course_or_path(
     if target_id not in USER_ENROLLMENTS[u_id]:
         USER_ENROLLMENTS[u_id].append(target_id)
 
-    # Persist in DB if user authenticated
     try:
-        user = resolve_user_from_request(db, authorization=authorization)
+        user = current_user
         if user:
             existing = (
                 db.query(UserLearningProgress)
@@ -485,11 +486,11 @@ async def enroll_course_or_path(
 @router.post("/progress")
 async def update_learning_progress(
     payload: ProgressPayload,
-    authorization: Optional[str] = Header(None),
+    current_user: User = Depends(get_current_authenticated_user),
     db: Session = Depends(get_db),
 ):
-    """Update completed lessons, modules, and progress percentage."""
-    u_id = payload.user_id or "default_user"
+    """Update completed lessons, modules, and progress percentage strictly for authenticated user."""
+    u_id = str(current_user.id)
     key = payload.course_id or payload.resource_id or payload.module_id or "general"
     progress_num = payload.progress_percentage if payload.progress_percentage is not None else (payload.progress_percent if payload.progress_percent is not None else 100.0)
     lesson_val = payload.completed_lesson_id or payload.lesson_id
@@ -505,7 +506,7 @@ async def update_learning_progress(
 
     # Persist to DB
     try:
-        user = resolve_user_from_request(db, authorization=authorization)
+        user = current_user
         if user:
             prog = (
                 db.query(UserLearningProgress)
@@ -644,7 +645,7 @@ async def get_assessment(assessment_id: str):
 @router.post("/assessments/submit")
 async def submit_assessment(
     payload: AssessmentSubmitPayload,
-    authorization: Optional[str] = Header(None),
+    current_user: User = Depends(get_current_authenticated_user),
     db: Session = Depends(get_db),
 ):
     """Grade assessment with deterministic scoring and skill validation feedback."""
@@ -679,7 +680,7 @@ async def submit_assessment(
     # Ingest SkillEvidence ONLY for authenticated users (never pollute user_id=1)
     if passed:
         try:
-            user = resolve_user_from_request(db, authorization=authorization)
+            user = current_user
             if user:
                 ev = SkillEvidence(
                     user_id=user.id,
@@ -697,7 +698,7 @@ async def submit_assessment(
             db.rollback()
 
     try:
-        user = resolve_user_from_request(db, authorization=authorization)
+        user = current_user
         if user:
             from ..services.career_os_service import CareerOSService
             CareerOSService.record_activity(
@@ -726,7 +727,7 @@ async def submit_assessment(
         "evaluations": feedback_items,
     }
 
-    u_id = payload.user_id or "default_user"
+    u_id = str(current_user.id)
     if u_id not in USER_ASSESSMENTS:
         USER_ASSESSMENTS[u_id] = []
     USER_ASSESSMENTS[u_id].append(result)
@@ -737,11 +738,11 @@ async def submit_assessment(
 @router.post("/projects/submit")
 async def submit_project(
     payload: ProjectSubmitPayload,
-    authorization: Optional[str] = Header(None),
+    current_user: User = Depends(get_current_authenticated_user),
     db: Session = Depends(get_db),
 ):
-    """Submit practical capstone project evidence with repository URL and rubric validation."""
-    u_id = payload.user_id or "default_user"
+    """Submit practical capstone project evidence strictly for authenticated user."""
+    u_id = str(current_user.id)
     repo_link = payload.repo_url or payload.repository_url or ""
 
     submission = {
@@ -757,9 +758,8 @@ async def submit_project(
         USER_PROJECTS[u_id] = []
     USER_PROJECTS[u_id].append(submission)
 
-    # Persist SkillEvidence ONLY for authenticated users (never pollute user_id=1)
     try:
-        user = resolve_user_from_request(db, authorization=authorization)
+        user = current_user
         if user:
             ev = SkillEvidence(
                 user_id=user.id,
@@ -799,11 +799,10 @@ async def submit_project(
 
 @router.get("/my-learning")
 async def get_my_learning_workspace(
-    user_id: str = Query("default_user"),
-    authorization: Optional[str] = Header(None),
+    current_user: User = Depends(get_current_authenticated_user),
     db: Session = Depends(get_db),
 ):
-    """Retrieve full persisted personal learning progress, enrolled paths, and completed milestones."""
+    """Retrieve full persisted personal learning progress strictly for authenticated user."""
     from ..services.career_os_service import CareerOSService
 
     progress_dict: Dict[str, Any] = {}
@@ -812,7 +811,7 @@ async def get_my_learning_workspace(
     persisted_state: Optional[Dict[str, Any]] = None
     target_skills: List[str] = []
 
-    user = resolve_user_from_request(db, authorization=authorization)
+    user = current_user
     if user:
         persisted_state = CareerOSService.get_learning_state(db, user)
         ctx = CareerOSService.get_unified_context(db, user)

@@ -1,6 +1,6 @@
-﻿"use client";
+"use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -60,10 +60,72 @@ export default function PricingPage() {
   const [targetPlanId, setTargetPlanId] = useState<string>("PRO_99");
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
   const [proCycle, setProCycle] = useState<"PRO_99" | "PRO_950">("PRO_99");
+  const [subInfo, setSubInfo] = useState<any | null>(null);
+
+  useEffect(() => {
+    if (!user?.uid) {
+      setSubInfo(null);
+      return;
+    }
+    let mounted = true;
+    import("@/src/lib/services/paymentService").then(({ paymentService }) => {
+      paymentService
+        .getSubscriptionStatus()
+        .then((res) => {
+          if (mounted) setSubInfo(res);
+        })
+        .catch(() => {});
+    });
+    return () => {
+      mounted = false;
+    };
+  }, [user?.uid]);
 
   const handleUpgrade = (planId: string = "PRO_99") => {
+    if (subInfo?.is_pro) {
+      router.push("/billing");
+      return;
+    }
     setTargetPlanId(planId);
     setIsPaymentModalOpen(true);
+  };
+
+  // Restore payment modal after reload / UPI app switch / login restore if ?order_id or localStorage has an active order
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const urlOrderId = params.get("order_id");
+    let stored: { order_id?: string; plan_id?: string } | null = null;
+    try {
+      const raw =
+        localStorage.getItem("hirevix_active_payment_order") ||
+        sessionStorage.getItem("hirevix_active_payment_order");
+      if (raw) stored = JSON.parse(raw);
+    } catch {
+      // ignore storage errors
+    }
+    const targetId = urlOrderId || stored?.order_id || "";
+    if (targetId && targetId.startsWith("HVX-")) {
+      if (stored?.plan_id) setTargetPlanId(stored.plan_id);
+      setIsPaymentModalOpen(true);
+    }
+  }, []);
+
+  const handleClosePaymentModal = () => {
+    setIsPaymentModalOpen(false);
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.removeItem("hirevix_active_payment_order");
+        sessionStorage.removeItem("hirevix_active_payment_order");
+        const u = new URL(window.location.href);
+        if (u.searchParams.has("order_id")) {
+          u.searchParams.delete("order_id");
+          window.history.replaceState({}, "", u.toString());
+        }
+      } catch {
+        // ignore
+      }
+    }
   };
 
   const COMPARISON_CATEGORIES: ComparisonCategory[] = [
@@ -560,13 +622,15 @@ export default function PricingPage() {
               >
                 <CreditCard className="w-4 h-4 text-[#5F4A8B]" />
                 <span>
-                  {proCycle === "PRO_99"
+                  {subInfo?.is_pro
+                    ? "Already a Pro Member · Manage Plan"
+                    : proCycle === "PRO_99"
                     ? "Pay ₹99 via UPI · Activate Pro Monthly"
                     : "Pay ₹950 via UPI · Pro Annual (20% Off)"}
                 </span>
                 <ArrowRight className="w-4 h-4 text-[#5F4A8B]" />
               </button>
-              {proCycle !== "PRO_99" && (
+              {!subInfo?.is_pro && proCycle !== "PRO_99" && (
                 <button
                   type="button"
                   onClick={() => handleUpgrade("PRO_99")}
@@ -772,7 +836,7 @@ export default function PricingPage() {
         {/* Payment Modal */}
         <QRPaymentModal
           isOpen={isPaymentModalOpen}
-          onClose={() => setIsPaymentModalOpen(false)}
+          onClose={handleClosePaymentModal}
           defaultPlanId={targetPlanId}
           onSuccess={() => router.push("/dashboard/payments")}
         />

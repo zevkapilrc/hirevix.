@@ -70,7 +70,10 @@ export default function JobDetailPage() {
         // Prefer direct DB lookup endpoint GET /api/v1/jobs/{jobId}
         let found: any | undefined;
         try {
-          const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+          const apiBase = (
+            process.env.NEXT_PUBLIC_API_URL ||
+            (process.env.NODE_ENV === "production" ? "" : "http://127.0.0.1:8000")
+          ).replace(/\/+$/, "");
           const directRes = await fetch(`${apiBase}/api/v1/jobs/${encodeURIComponent(cleanId)}`);
           if (directRes.ok) {
             const directData = await directRes.json();

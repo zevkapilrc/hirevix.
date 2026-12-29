@@ -471,8 +471,8 @@ export function LiveDocumentPreview({
           if (!isPrintOnly) setSelectedCanvasItem(null);
         }}
         style={{
-          backgroundColor: "#F4F3F6",
-          backgroundImage: "radial-gradient(#DDD8E5 1px, transparent 1px)",
+          backgroundColor: "#F4F4F5",
+          backgroundImage: "none",
           backgroundSize: "18px 18px",
         }}
         className="flex-1 min-h-0 overflow-auto overscroll-contain px-3 py-3 sm:px-6 md:px-7 sm:py-5 flex flex-col items-center justify-start print:bg-white print:p-0 print:[background-image:none]"

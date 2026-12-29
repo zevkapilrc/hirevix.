@@ -19,10 +19,20 @@ const API_BASE =
   process.env.NEXT_PUBLIC_API_URL ||
   (process.env.NODE_ENV === "production" ? "" : "http://localhost:8000");
 
-function getAuthHeaders(): Record<string, string> {
+async function getAuthHeaders(): Promise<Record<string, string>> {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
   };
+  try {
+    const { auth } = await import("@/src/lib/firebase");
+    const fbToken = await auth.currentUser?.getIdToken().catch(() => null);
+    if (fbToken) {
+      headers["Authorization"] = `Bearer ${fbToken}`;
+      return headers;
+    }
+  } catch {
+    // fallback to localStorage tokens
+  }
   if (typeof window !== "undefined") {
     const token =
       localStorage.getItem("ciq-jwt") ||
@@ -134,9 +144,10 @@ export function useAutosave({
         version_number: 1,
       };
 
+      const authHeaders = await getAuthHeaders();
       const res = await fetch(`${API_BASE}/api/v1/resume/builder/save`, {
         method: "POST",
-        headers: getAuthHeaders(),
+        headers: authHeaders,
         body: JSON.stringify(payload),
       });
 
@@ -154,9 +165,9 @@ export function useAutosave({
         setLastSaved(new Date());
         setStatus("saved");
       } else {
-        // Fallback to saved locally if server responded with an error
+        // Honest status when server save fails (localStorage backup still exists)
+        setStatus("offline");
         setLastSaved(new Date());
-        setStatus("saved");
       }
     } catch (err) {
       if (currentSeq === sequenceRef.current) {

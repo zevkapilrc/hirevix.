@@ -287,15 +287,26 @@ export default function ResumeAnalyzePage() {
 
   const validateFile = (candidate: File): string | null => {
     if (candidate.size === 0) {
-      return "The selected file is empty (0 bytes). Please choose a valid PDF or DOCX resume.";
+      return "The selected file is empty (0 bytes). Please choose a valid resume file.";
     }
-    if (candidate.size > 2 * 1024 * 1024) {
-      return "File exceeds the 2 MB maximum size limit. Please compress your PDF/DOCX or export a smaller file.";
+    if (candidate.size > 15 * 1024 * 1024) {
+      return "File exceeds the 15 MB maximum size limit. Please compress your file and try again.";
     }
-    const validExtensions = [".pdf", ".docx"];
+    const validExtensions = [
+      ".pdf",
+      ".docx",
+      ".doc",
+      ".txt",
+      ".rtf",
+      ".odt",
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".webp",
+    ];
     const hasValidExt = validExtensions.some((ext) => candidate.name.toLowerCase().endsWith(ext));
     if (!hasValidExt) {
-      return "Unsupported file format. Please upload a PDF (.pdf) or Word document (.docx).";
+      return "Unsupported file format. Please upload PDF, DOCX, DOC, TXT, RTF, ODT, or a clear image (PNG/JPG/WEBP).";
     }
     return null;
   };
@@ -389,7 +400,7 @@ export default function ResumeAnalyzePage() {
             const cleanId = rawId.replace(/^hirevix_analysis_/, "");
             localStorage.setItem(rawId, JSON.stringify(result));
             localStorage.setItem(`hirevix_analysis_${cleanId}`, JSON.stringify(result));
-            localStorage.setItem("hirevix_analysis_latest", JSON.stringify(result));
+            localStorage.removeItem("hirevix_analysis_latest");
           } catch (e) {
             console.warn("Storage save error:", e);
           }

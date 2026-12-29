@@ -1,32 +1,20 @@
-import { NextRequest, NextResponse } from "next/server";
-import { NotificationRepository } from "@/src/lib/notifications/notificationRepository";
+import { NextRequest } from "next/server";
+import { forwardAuthenticatedRequest } from "@/src/lib/server/proxyBackend";
+
+export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
-  try {
-    const { searchParams } = new URL(request.url);
-    const userId = searchParams.get("userId") || "default_user";
-
-    const preferences = NotificationRepository.getPreferences(userId);
-    return NextResponse.json({ success: true, preferences });
-  } catch (error: any) {
-    return NextResponse.json(
-      { success: false, error: error?.message || "Failed to fetch notification preferences" },
-      { status: 500 }
-    );
-  }
+  return forwardAuthenticatedRequest(request, "/api/v1/notifications/preferences", {
+    method: "GET",
+  });
 }
 
 export async function PUT(request: NextRequest) {
-  try {
-    const body = await request.json();
-    const { userId = "default_user", ...updates } = body;
-
-    const updated = NotificationRepository.updatePreferences(userId, updates);
-    return NextResponse.json({ success: true, preferences: updated });
-  } catch (error: any) {
-    return NextResponse.json(
-      { success: false, error: error?.message || "Failed to update notification preferences" },
-      { status: 500 }
-    );
-  }
+  const body = await request.json().catch(() => ({}));
+  // Strip any client-supplied userId/user_id before forwarding
+  const { userId: _u1, user_id: _u2, ...cleanUpdates } = body || {};
+  return forwardAuthenticatedRequest(request, "/api/v1/notifications/preferences", {
+    method: "PUT",
+    body: cleanUpdates,
+  });
 }

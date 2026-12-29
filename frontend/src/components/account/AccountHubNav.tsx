@@ -20,6 +20,7 @@ import {
   FixedPlatformLabelBar,
   type PlatformLabelItem,
 } from "@/src/components/navigation/FixedPlatformLabelBar";
+import { BackNavButton } from "@/src/components/ui/BackNavButton";
 
 export type AccountHubTab =
   | "dashboard"
@@ -131,14 +132,21 @@ export function AccountHubNav({ activeTab, subscriptionState }: AccountHubNavPro
   };
 
   return (
-    <FixedPlatformLabelBar
-      inAppShell
-      testIdPrefix="account"
-      ariaLabel="Account Ecosystem Navigation"
-      activeId={activeTab}
-      items={items}
-      rightSlot={getPlanChip(resolvedState)}
-    />
+    <div className="space-y-2">
+      {activeTab !== "dashboard" && (
+        <div className="flex items-center">
+          <BackNavButton fallbackHref="/dashboard" label="Back" />
+        </div>
+      )}
+      <FixedPlatformLabelBar
+        inAppShell
+        testIdPrefix="account"
+        ariaLabel="Account Ecosystem Navigation"
+        activeId={activeTab}
+        items={items}
+        rightSlot={getPlanChip(resolvedState)}
+      />
+    </div>
   );
 }
 

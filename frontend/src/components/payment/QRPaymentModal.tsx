@@ -16,9 +16,10 @@ import {
   RefreshCw,
   Download,
   Lock,
+  Crown,
 } from "lucide-react";
 import toast from "react-hot-toast";
-import { paymentService, PaymentOrderResponse } from "@/src/lib/services/paymentService";
+import { paymentService, PaymentOrderResponse, SubscriptionStatusResult } from "@/src/lib/services/paymentService";
 import { resolvePlanConfig } from "@/src/lib/constants/plans";
 import { useModalScrollLock } from "@/src/modules/builder/hooks/useModalScrollLock";
 
@@ -49,7 +50,7 @@ function buildStandardUpiUri(
   const cleanName = encodeURIComponent(businessName.replace(/[^a-zA-Z0-9 ]/g, "").trim() || "Hirevix");
   const formattedAmount = amount.toFixed(2).replace(/\.00$/, "");
   const cleanNote = encodeURIComponent(note);
-  return `upi://pay?pa=${upiId}&pn=${cleanName}&mc=0000&mode=02&purpose=00&am=${formattedAmount}&cu=INR&tn=${cleanNote}`;
+  return `upi://pay?pa=${upiId}&pn=${cleanName}&mc=0000&mode=02&purpose=00&am=${formattedAmount}&cu=INR&tn=${cleanNote}&tr=${cleanNote}`;
 }
 
 /**
@@ -88,6 +89,7 @@ export default function QRPaymentModal({
     existingPayment?.plan_id || defaultPlanId
   );
   const [order, setOrder] = useState<PaymentOrderResponse | null>(null);
+  const [alreadyProInfo, setAlreadyProInfo] = useState<SubscriptionStatusResult | null>(null);
   const [isSyncingBackend, setIsSyncingBackend] = useState<boolean>(false);
   const [orderError, setOrderError] = useState<string>("");
   const [retryCount, setRetryCount] = useState<number>(0);
@@ -119,7 +121,53 @@ export default function QRPaymentModal({
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [copiedUpi, setCopiedUpi] = useState<boolean>(false);
   const [copiedAmount, setCopiedAmount] = useState<boolean>(false);
+  const [copiedOrderId, setCopiedOrderId] = useState<boolean>(false);
   const [submittedPayment, setSubmittedPayment] = useState<any | null>(null);
+  const utrSectionRef = useRef<HTMLDivElement | null>(null);
+  const ACTIVE_ORDER_KEY = "hirevix_active_payment_order";
+
+  const persistActiveOrder = (orderId: string, planId: string, utrVal?: string, step?: string) => {
+    if (typeof window === "undefined" || !orderId) return;
+    try {
+      const payload = {
+        order_id: orderId,
+        plan_id: planId,
+        utr: utrVal ?? utrNumber ?? "",
+        step: step || "qr",
+        saved_at: Date.now(),
+      };
+      localStorage.setItem(ACTIVE_ORDER_KEY, JSON.stringify(payload));
+      sessionStorage.setItem(ACTIVE_ORDER_KEY, JSON.stringify(payload));
+      const u = new URL(window.location.href);
+      if (u.searchParams.get("order_id") !== orderId) {
+        u.searchParams.set("order_id", orderId);
+        window.history.replaceState({}, "", u.toString());
+      }
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const clearActiveOrder = () => {
+    if (typeof window === "undefined") return;
+    try {
+      localStorage.removeItem(ACTIVE_ORDER_KEY);
+      sessionStorage.removeItem(ACTIVE_ORDER_KEY);
+      const u = new URL(window.location.href);
+      if (u.searchParams.has("order_id")) {
+        u.searchParams.delete("order_id");
+        window.history.replaceState({}, "", u.toString());
+      }
+    } catch {
+      // ignore
+    }
+  };
+
+  const scrollToProofStep = () => {
+    setTimeout(() => {
+      utrSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 180);
+  };
 
   const activePlan = resolvePlanConfig(selectedPlanId);
 
@@ -156,80 +204,128 @@ export default function QRPaymentModal({
     let cancelled = false;
     const plan = resolvePlanConfig(selectedPlanId);
     const amount = plan.price > 0 ? plan.price : 99;
-    const tempOrderId = `ORD-${Date.now().toString().slice(-6)}`;
-    const initialUpiUri = buildStandardUpiUri(
-      DEFAULT_MERCHANT_UPI,
-      DEFAULT_MERCHANT_NAME,
-      amount,
-      tempOrderId
-    );
-
-    const optimisticOrder: PaymentOrderResponse = {
-      payment_id: existingPayment?.payment_id || "PENDING_INIT",
-      order_id: existingPayment?.order_id || tempOrderId,
-      plan_id: plan.id,
-      plan_name: plan.name,
-      amount,
-      seats: 1,
-      currency: "INR",
-      upi_id: DEFAULT_MERCHANT_UPI,
-      business_name: DEFAULT_MERCHANT_NAME,
-      upi_uri: initialUpiUri,
-      payment_status: existingPayment?.payment_status || "pending",
-      verification_status: existingPayment?.verification_status || "pending",
-      action_required_note: existingPayment?.action_required_note,
-      created_at: new Date().toISOString(),
-    };
-
-    setOrder(optimisticOrder);
     setOrderError("");
     setIsSyncingBackend(true);
 
-    // Render clean unobstructed QR immediately without waiting for network
-    generateCleanUpiQr(initialUpiUri).then((url) => {
-      if (!cancelled && url) setQrDataUrl(url);
-    });
+    // Restore persisted UTR & order_id for this user from URL or localStorage (survives reload & app switch)
+    let savedSession: { order_id?: string; plan_id?: string; utr?: string; step?: string } | null = null;
+    if (typeof window !== "undefined") {
+      try {
+        const raw = localStorage.getItem(ACTIVE_ORDER_KEY) || sessionStorage.getItem(ACTIVE_ORDER_KEY);
+        if (raw) savedSession = JSON.parse(raw);
+      } catch {
+        // ignore storage error
+      }
+    }
 
-    // Concurrently load public merchant config & authenticated order
-    paymentService
-      .getPaymentConfig()
-      .then(async (cfg) => {
-        if (cancelled) return;
-        const cfgUpi = (cfg.upi_id || DEFAULT_MERCHANT_UPI).trim();
-        const cfgPayee = (cfg.payee_name || DEFAULT_MERCHANT_NAME).trim();
-        const cfgUri = buildStandardUpiUri(cfgUpi, cfgPayee, amount, tempOrderId);
-        setOrder((prev) =>
-          prev && prev.payment_id === "PENDING_INIT"
-            ? { ...prev, upi_id: cfgUpi, business_name: cfgPayee, upi_uri: cfgUri }
-            : prev
-        );
-        const cfgQr = await generateCleanUpiQr(cfgUri);
-        if (!cancelled && cfgQr) setQrDataUrl(cfgQr);
-      })
-      .catch(() => {
-        // Silent fallback to defaults already displayed
-      });
+    const urlOrderId =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search).get("order_id") || ""
+        : "";
+    const restoreId = (existingPayment?.payment_id || urlOrderId || savedSession?.order_id || "").trim();
 
-    const orderPromise = paymentService.createPaymentOrder(plan.id, 1);
-    pendingOrderPromiseRef.current = orderPromise;
+    if (savedSession?.utr && !utrNumber && (!restoreId || savedSession.order_id === restoreId)) {
+      setUtrNumber(savedSession.utr);
+    }
 
-    orderPromise
-      .then(async (res) => {
-        if (cancelled) return;
-        setOrder(res);
-        setIsSyncingBackend(false);
-        const liveUri =
-          res.upi_uri ||
-          buildStandardUpiUri(
-            res.upi_id || DEFAULT_MERCHANT_UPI,
-            res.business_name || DEFAULT_MERCHANT_NAME,
-            res.amount || amount,
-            res.order_id || tempOrderId
-          );
-        const freshUrl = await generateCleanUpiQr(liveUri);
-        if (!cancelled && freshUrl) setQrDataUrl(freshUrl);
-      })
-      .catch((err: any) => {
+    const hydrateOrderFromServer = async (resolved: PaymentOrderResponse) => {
+      if (cancelled) return;
+      const canonicalId = resolved.payment_id;
+      const normalized: PaymentOrderResponse = { ...resolved, order_id: canonicalId };
+      setOrder(normalized);
+      setIsSyncingBackend(false);
+      persistActiveOrder(canonicalId, normalized.plan_id, utrNumber || savedSession?.utr || "", savedSession?.step);
+      const liveUri =
+        normalized.upi_uri && normalized.upi_uri.includes(`tr=${canonicalId}`)
+          ? normalized.upi_uri
+          : buildStandardUpiUri(
+              normalized.upi_id || DEFAULT_MERCHANT_UPI,
+              normalized.business_name || DEFAULT_MERCHANT_NAME,
+              normalized.amount || amount,
+              canonicalId
+            );
+      const freshUrl = await generateCleanUpiQr(liveUri);
+      if (!cancelled) {
+        if (freshUrl) {
+          setQrDataUrl(freshUrl);
+        } else {
+          setOrderError("Could not render QR image locally. Use the Copy UPI ID button or click Retry.");
+        }
+      }
+      if (savedSession?.step === "proof") {
+        scrollToProofStep();
+      }
+    };
+
+    const initOrder = async () => {
+      // 0. If user is already an active Pro member (and not viewing an existing historical payment), never open QR or create a duplicate order
+      if (!existingPayment) {
+        try {
+          const subStatus = await paymentService.getSubscriptionStatus();
+          if (!cancelled && subStatus?.is_pro) {
+            setAlreadyProInfo(subStatus);
+            setIsSyncingBackend(false);
+            clearActiveOrder();
+            return;
+          }
+        } catch {
+          // Continue to normal order check if status check fails transiently
+        }
+      }
+      if (!cancelled) setAlreadyProInfo(null);
+
+      // 1. If resubmitting an existingPayment or restoring a server order_id for the same plan, fetch it instead of creating a new one
+      if (restoreId && restoreId.startsWith("HVX-")) {
+        try {
+          const fetched = await paymentService.getPaymentDetails(restoreId);
+          if (
+            fetched &&
+            fetched.payment_id &&
+            (!fetched.plan_id || fetched.plan_id === plan.id || Boolean(existingPayment))
+          ) {
+            if (
+              fetched.payment_status === "submitted" ||
+              fetched.payment_status === "verified" ||
+              (fetched.payment_status as string) === "approved"
+            ) {
+              setSubmittedPayment(fetched);
+              setIsSyncingBackend(false);
+              return;
+            }
+            const cfg = await paymentService.getPaymentConfig().catch(() => null);
+            const upiId = (fetched.upi_id || cfg?.upi_id || DEFAULT_MERCHANT_UPI).trim();
+            const bizName = (cfg?.payee_name || DEFAULT_MERCHANT_NAME).trim();
+            await hydrateOrderFromServer({
+              payment_id: fetched.payment_id,
+              order_id: fetched.payment_id,
+              plan_id: fetched.plan_id || plan.id,
+              plan_name: fetched.selected_plan || plan.name,
+              amount: Number(fetched.amount || amount),
+              seats: fetched.seats || 1,
+              currency: fetched.currency || "INR",
+              upi_id: upiId,
+              business_name: bizName,
+              upi_uri: buildStandardUpiUri(upiId, bizName, Number(fetched.amount || amount), fetched.payment_id),
+              payment_status: fetched.payment_status,
+              verification_status: fetched.verification_status,
+              action_required_note: fetched.action_required_note,
+              screenshot_url: fetched.screenshot_url,
+              created_at: fetched.created_at || new Date().toISOString(),
+            });
+            return;
+          }
+        } catch {
+          // Fall through to create/reuse server order
+        }
+      }
+
+      // 2. Ask server to reuse pending order for this plan or create one authoritative HVX-... order
+      const orderPromise = paymentService.createPaymentOrder(plan.id, 1);
+      pendingOrderPromiseRef.current = orderPromise;
+      try {
+        const res = await orderPromise;
+        await hydrateOrderFromServer(res);
+      } catch (err: any) {
         if (cancelled) return;
         setIsSyncingBackend(false);
         const msg = err?.message || "Failed to initialize order.";
@@ -242,12 +338,62 @@ export default function QRPaymentModal({
         } else {
           setOrderError(msg);
         }
-      });
+      }
+    };
+
+    void initOrder();
 
     return () => {
       cancelled = true;
     };
   }, [isOpen, selectedPlanId, retryCount, existingPayment]);
+
+  // Persist typed UTR in localStorage + sessionStorage and re-fetch server status on visibilitychange / pageshow / focus
+  useEffect(() => {
+    if (!isOpen || !order?.payment_id || typeof window === "undefined") return;
+    persistActiveOrder(order.payment_id, order.plan_id, utrNumber);
+  }, [isOpen, order?.payment_id, order?.plan_id, utrNumber]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!isOpen || !order?.payment_id || typeof document === "undefined") return;
+    const refreshOnReturn = () => {
+      if (document.visibilityState === "hidden") return;
+      // Do NOT mark successful on return; only re-fetch authoritative server status
+      paymentService
+        .getPaymentDetails(order.payment_id)
+        .then((latest) => {
+          if (!latest) return;
+          if (
+            latest.payment_status === "submitted" ||
+            latest.payment_status === "verified" ||
+            (latest.payment_status as string) === "approved"
+          ) {
+            setSubmittedPayment(latest);
+          } else {
+            setOrder((prev) =>
+              prev
+                ? {
+                    ...prev,
+                    payment_status: latest.payment_status,
+                    verification_status: latest.verification_status,
+                    action_required_note: latest.action_required_note,
+                  }
+                : prev
+            );
+            scrollToProofStep();
+          }
+        })
+        .catch(() => {});
+    };
+    document.addEventListener("visibilitychange", refreshOnReturn);
+    window.addEventListener("pageshow", refreshOnReturn);
+    window.addEventListener("focus", refreshOnReturn);
+    return () => {
+      document.removeEventListener("visibilitychange", refreshOnReturn);
+      window.removeEventListener("pageshow", refreshOnReturn);
+      window.removeEventListener("focus", refreshOnReturn);
+    };
+  }, [isOpen, order?.payment_id]);
 
   useEffect(() => {
     return () => {
@@ -275,18 +421,28 @@ export default function QRPaymentModal({
     setTimeout(() => setCopiedAmount(false), 1800);
   };
 
+  const handleCopyOrderId = () => {
+    if (!order?.payment_id) return;
+    navigator.clipboard.writeText(order.payment_id);
+    setCopiedOrderId(true);
+    toast.success("Order ID copied!");
+    setTimeout(() => setCopiedOrderId(false), 1800);
+  };
+
   const handleDownloadQR = () => {
-    if (!qrDataUrl) {
+    if (!qrDataUrl || !order?.payment_id) {
       toast.error("QR code is preparing. Please retry in a moment.");
       return;
     }
+    persistActiveOrder(order.payment_id, order.plan_id, utrNumber, "proof");
     const link = document.createElement("a");
     link.href = qrDataUrl;
-    link.download = `hirevix_upi_qr_${order?.order_id || "payment"}.png`;
+    link.download = `hirevix_upi_qr_${order.payment_id}.png`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     toast.success("Clean UPI QR saved. Scan from any UPI app gallery.");
+    scrollToProofStep();
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -298,8 +454,8 @@ export default function QRPaymentModal({
       toast.error("Invalid format. Upload a PNG, JPG, or WEBP screenshot.");
       return;
     }
-    if (file.size > 5 * 1024 * 1024) {
-      toast.error("Screenshot exceeds the 5 MB limit.");
+    if (file.size > 4 * 1024 * 1024) {
+      toast.error("Screenshot exceeds the 4 MB limit.");
       return;
     }
 
@@ -319,9 +475,9 @@ export default function QRPaymentModal({
     e.preventDefault();
     if (!order) return;
 
-    const cleanUtr = utrNumber.trim();
-    if (!cleanUtr || cleanUtr.length < 6) {
-      toast.error("Enter a valid Transaction / UTR reference (minimum 6 characters).");
+    const cleanUtr = utrNumber.replace(/\s+/g, "");
+    if (!/^\d{12}$/.test(cleanUtr)) {
+      toast.error("Enter a valid 12-digit numeric UPI Transaction / UTR number.");
       return;
     }
 
@@ -337,22 +493,11 @@ export default function QRPaymentModal({
 
     try {
       setSubmitting(true);
-      let targetPaymentId = existingPayment?.payment_id || order.payment_id;
-
-      if (targetPaymentId === "PENDING_INIT" && pendingOrderPromiseRef.current) {
-        try {
-          const freshOrder = await pendingOrderPromiseRef.current;
-          if (freshOrder?.payment_id) targetPaymentId = freshOrder.payment_id;
-        } catch (err: any) {
-          toast.error(err?.message || "Please sign in before submitting payment proof.");
-          setSubmitting(false);
-          return;
-        }
-      }
-
-      if (targetPaymentId === "PENDING_INIT") {
-        const fresh = await paymentService.createPaymentOrder(activePlan.id, 1);
-        targetPaymentId = fresh.payment_id;
+      const targetPaymentId = (existingPayment?.payment_id || order.payment_id || "").trim();
+      if (!targetPaymentId) {
+        toast.error("Order is still initializing from the server. Please wait a moment and retry.");
+        setSubmitting(false);
+        return;
       }
 
       const res = await paymentService.submitPaymentProof(
@@ -362,6 +507,7 @@ export default function QRPaymentModal({
       );
 
       setSubmittedPayment(res.payment);
+      clearActiveOrder();
       toast.success("Payment proof submitted for verification!");
     } catch (err: any) {
       toast.error(err?.message || "Failed to submit payment proof.");
@@ -371,6 +517,7 @@ export default function QRPaymentModal({
   };
 
   const isAnnualSelected = activePlan.id === "PRO_950" || activePlan.id === "PRO_199";
+  const hasOrder = Boolean(order?.payment_id && !orderError);
 
   return (
     <div
@@ -453,8 +600,52 @@ export default function QRPaymentModal({
           </div>
         </div>
 
-        {/* ── SUBMITTED CONFIRMATION VIEW (SINGLE COMPACT CARD) ── */}
-        {submittedPayment ? (
+        {/* ── ALREADY A PRO MEMBER VIEW (NO QR, NO DUPLICATE ORDER) ── */}
+        {alreadyProInfo?.is_pro ? (
+          <div data-testid="already-pro-card" className="p-6 sm:p-8 text-center space-y-5 bg-[#FFFFFF]">
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#F9D45B] via-[#D4A017] to-[#A16207] text-[#1E1136] flex items-center justify-center mx-auto shadow-[0_8px_24px_rgba(212,160,23,0.35)]">
+              <Crown size={28} className="fill-current" />
+            </div>
+            <div className="space-y-1.5">
+              <span className="type-tech-label inline-block px-3 py-0.5 rounded-full text-[10.5px] uppercase tracking-wider bg-[#FEF8D4] text-[#92621A] border border-[#EDE3AE] font-semibold">
+                Pro Active
+              </span>
+              <h2 className="type-section-heading text-lg sm:text-xl font-semibold text-[#28252D] m-0">
+                You&apos;re already a Pro Member!
+              </h2>
+              <p className="type-body text-xs text-[#575163] max-w-md mx-auto m-0">
+                Your <strong>{alreadyProInfo.plan_id || "Hirevix Pro"}</strong> membership is active and all Pro features are unlocked. No additional payment or QR scan is needed.
+              </p>
+              {alreadyProInfo.subscription?.expires_at && (
+                <p className="text-[11px] font-mono text-[#7E778B] m-0">
+                  Valid until: {new Date(alreadyProInfo.subscription.expires_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+                </p>
+              )}
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  router.push("/billing");
+                }}
+                className="type-button px-5 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-semibold transition cursor-pointer border-none"
+              >
+                Manage Subscription
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  router.push("/dashboard");
+                }}
+                className="type-button px-4 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#575163] hover:text-[#28252D] text-xs font-semibold transition cursor-pointer"
+              >
+                Go to Dashboard
+              </button>
+            </div>
+          </div>
+        ) : submittedPayment ? (
           <div className="p-6 sm:p-8 text-center space-y-5 bg-[#FFFFFF]">
             <div className="w-12 h-12 rounded-2xl bg-[#FEF8D4] text-[#49376F] border border-[#EDE3AE] flex items-center justify-center mx-auto">
               <Clock size={24} />
@@ -541,10 +732,11 @@ export default function QRPaymentModal({
                     </span>
                     <button
                       type="button"
+                      disabled={!hasOrder}
                       onClick={handleCopyAmount}
                       aria-label="Copy exact amount"
-                      title="Copy amount"
-                      className="p-1 rounded-md text-[#7E778B] hover:text-[#5F4A8B] hover:bg-[#E8DFF0]/60 transition cursor-pointer border-none bg-transparent"
+                      title={hasOrder ? "Copy amount" : "Waiting for server order"}
+                      className="p-1 rounded-md text-[#7E778B] hover:text-[#5F4A8B] hover:bg-[#E8DFF0]/60 transition cursor-pointer border-none bg-transparent disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       {copiedAmount ? (
                         <Check size={12} className="text-[#287A55]" />
@@ -555,12 +747,29 @@ export default function QRPaymentModal({
                   </div>
                 </div>
 
-                <span className="type-tech-label px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-[10.5px] font-mono text-[#575163] shrink-0">
-                  {order?.order_id}
-                </span>
+                {order?.payment_id ? (
+                  <button
+                    type="button"
+                    onClick={handleCopyOrderId}
+                    data-testid="payment-order-id-copy"
+                    title="Copy Order ID"
+                    className="type-tech-label inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B] text-[10.5px] font-mono text-[#28252D] shrink-0 cursor-pointer"
+                  >
+                    <span>{order.payment_id}</span>
+                    {copiedOrderId ? (
+                      <Check size={11} className="text-[#287A55]" />
+                    ) : (
+                      <Copy size={11} className="text-[#7E778B]" />
+                    )}
+                  </button>
+                ) : (
+                  <span className="type-tech-label px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#E6E1EC] text-[10.5px] font-mono text-[#7E778B] shrink-0">
+                    {orderError ? "Order unavailable" : "Loading ID…"}
+                  </span>
+                )}
               </div>
 
-              {/* Unobstructed Clean QR Box (NO PhonePe Logo, NO Center Emblem) */}
+              {/* Unobstructed Clean QR Box (Never blank: loading, error+Retry, or real QR) */}
               <div className="relative p-3 bg-[#FFFFFF] rounded-2xl border border-[#E6E1EC] shadow-xs">
                 <div className="relative p-1.5 rounded-xl bg-[#FFFFFF]">
                   <span className="absolute top-0 left-0 w-3.5 h-3.5 border-t-2 border-l-2 border-[#5F4A8B] rounded-tl pointer-events-none" />
@@ -568,18 +777,55 @@ export default function QRPaymentModal({
                   <span className="absolute bottom-0 left-0 w-3.5 h-3.5 border-b-2 border-l-2 border-[#5F4A8B] rounded-bl pointer-events-none" />
                   <span className="absolute bottom-0 right-0 w-3.5 h-3.5 border-b-2 border-r-2 border-[#5F4A8B] rounded-br pointer-events-none" />
 
-                  {qrDataUrl ? (
+                  {orderError && !qrDataUrl ? (
+                    <div
+                      data-testid="qr-error-box"
+                      className="w-40 h-40 sm:w-44 sm:h-44 flex flex-col items-center justify-center text-center px-2 gap-2"
+                    >
+                      <AlertTriangle size={22} className="text-[#92621A]" />
+                      <span className="text-[11px] text-[#49376F] leading-snug line-clamp-3">
+                        {orderError}
+                      </span>
+                      {orderError.toLowerCase().includes("sign in") ||
+                      orderError.toLowerCase().includes("authentication") ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            onClose();
+                            router.push(`/login?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`);
+                          }}
+                          className="type-button px-3 py-1.5 rounded-lg bg-[#5F4A8B] text-white text-[11px] font-semibold cursor-pointer border-none"
+                        >
+                          Sign In
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setOrderError("");
+                            setRetryCount((c) => c + 1);
+                          }}
+                          className="type-button px-3 py-1.5 rounded-lg bg-[#5F4A8B] text-white text-[11px] font-semibold cursor-pointer border-none"
+                        >
+                          Retry QR
+                        </button>
+                      )}
+                    </div>
+                  ) : qrDataUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       data-testid="qr-code-image"
                       src={qrDataUrl}
-                      alt={`Clean UPI QR for ₹${order?.amount ?? activePlan.price}`}
+                      alt={`Clean UPI QR for ₹${order?.amount ?? activePlan.price} (Order ${order?.payment_id || ""})`}
                       className="w-40 h-40 sm:w-44 sm:h-44 object-contain block select-none rounded-lg"
                     />
                   ) : (
-                    <div className="w-40 h-40 sm:w-44 sm:h-44 flex flex-col items-center justify-center text-xs text-[#7E778B] gap-1.5">
+                    <div
+                      data-testid="qr-loading-box"
+                      className="w-40 h-40 sm:w-44 sm:h-44 flex flex-col items-center justify-center text-xs text-[#7E778B] gap-1.5"
+                    >
                       <RefreshCw size={18} className="animate-spin text-[#5F4A8B]" />
-                      <span>Preparing QR...</span>
+                      <span>Loading order &amp; QR…</span>
                     </div>
                   )}
                 </div>
@@ -601,9 +847,10 @@ export default function QRPaymentModal({
                   </div>
                   <button
                     type="button"
+                    disabled={!hasOrder}
                     onClick={handleCopyUpi}
                     aria-label="Copy UPI ID"
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F7F5F2] hover:bg-[#E8DFF0] text-[#28252D] text-[11px] font-semibold transition border border-[#E6E1EC] cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F7F5F2] hover:bg-[#E8DFF0] text-[#28252D] text-[11px] font-semibold transition border border-[#E6E1EC] cursor-pointer shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     {copiedUpi ? (
                       <>
@@ -621,44 +868,62 @@ export default function QRPaymentModal({
 
                 <div className="grid grid-cols-2 gap-2 w-full">
                   <a
+                    aria-disabled={!hasOrder || !qrDataUrl}
+                    tabIndex={hasOrder && qrDataUrl ? 0 : -1}
                     href={
-                      order?.upi_uri ||
-                      buildStandardUpiUri(
-                        order?.upi_id || DEFAULT_MERCHANT_UPI,
-                        order?.business_name || DEFAULT_MERCHANT_NAME,
-                        order?.amount ?? activePlan.price,
-                        `Hirevix ${activePlan.name}`
-                      )
+                      hasOrder && order?.payment_id
+                        ? order.upi_uri && order.upi_uri.includes(`tr=${order.payment_id}`)
+                          ? order.upi_uri
+                          : buildStandardUpiUri(
+                              order.upi_id || DEFAULT_MERCHANT_UPI,
+                              order.business_name || DEFAULT_MERCHANT_NAME,
+                              order.amount ?? activePlan.price,
+                              order.payment_id
+                            )
+                        : "#"
                     }
                     onClick={(e) => {
+                      if (!hasOrder || !order?.payment_id) {
+                        e.preventDefault();
+                        toast.error("Please wait for your order ID to load before opening your UPI app.");
+                        return;
+                      }
+                      // Save order ID in URL + localStorage FIRST before launching UPI app
+                      persistActiveOrder(order.payment_id, order.plan_id, utrNumber, "proof");
                       const uri =
-                        order?.upi_uri ||
-                        buildStandardUpiUri(
-                          order?.upi_id || DEFAULT_MERCHANT_UPI,
-                          order?.business_name || DEFAULT_MERCHANT_NAME,
-                          order?.amount ?? activePlan.price,
-                          `Hirevix ${activePlan.name}`
-                        );
+                        order.upi_uri && order.upi_uri.includes(`tr=${order.payment_id}`)
+                          ? order.upi_uri
+                          : buildStandardUpiUri(
+                              order.upi_id || DEFAULT_MERCHANT_UPI,
+                              order.business_name || DEFAULT_MERCHANT_NAME,
+                              order.amount ?? activePlan.price,
+                              order.payment_id
+                            );
                       window.location.href = uri;
                       e.preventDefault();
                     }}
-                    className="type-button h-9 px-3 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition no-underline whitespace-nowrap cursor-pointer"
+                    className={`type-button h-9 px-3 rounded-xl bg-[#5F4A8B] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition no-underline whitespace-nowrap ${
+                      hasOrder && qrDataUrl
+                        ? "hover:bg-[#49376F] cursor-pointer"
+                        : "opacity-45 cursor-not-allowed pointer-events-none"
+                    }`}
                   >
                     <Smartphone size={13} />
                     <span>Open UPI App</span>
                   </a>
                   <button
                     type="button"
+                    disabled={!hasOrder || !qrDataUrl}
                     onClick={handleDownloadQR}
-                    className="type-button h-9 px-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B]/45 hover:bg-[#FAF8FC] text-[#28252D] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap"
+                    className="type-button h-9 px-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B]/45 hover:bg-[#FAF8FC] text-[#28252D] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed"
                   >
                     <Download size={13} className="text-[#5F4A8B]" />
                     <span>Save QR</span>
                   </button>
                 </div>
 
-                <p className="text-[10.5px] text-[#7E778B] m-0">
-                  Works with GPay · Paytm · PhonePe · BHIM · CRED · Any UPI App
+                <p className="text-[10.5px] text-[#7E778B] m-0 leading-snug">
+                  Some UPI apps decline deep links to personal IDs. Use <strong>Scan QR</strong> or <strong>Copy UPI ID</strong> above as a reliable fallback.
                 </p>
               </div>
             </div>
@@ -723,6 +988,7 @@ export default function QRPaymentModal({
               </div>
 
               <form onSubmit={handleSubmitProof} className="space-y-3">
+                <div ref={utrSectionRef} id="payment-proof-step" className="space-y-3">
                 {/* 1. UTR Number */}
                 <div className="space-y-1">
                   <label
@@ -741,8 +1007,10 @@ export default function QRPaymentModal({
                     type="text"
                     required
                     value={utrNumber}
-                    onChange={(e) => setUtrNumber(e.target.value)}
-                    placeholder="e.g. 424109876543 or UTR12345678"
+                    onChange={(e) => setUtrNumber(e.target.value.replace(/[^\d]/g, "").slice(0, 12))}
+                    inputMode="numeric"
+                    maxLength={12}
+                    placeholder="e.g. 424109876543 (12 digits)"
                     className="w-full h-10 px-3.5 rounded-xl border border-[#E6E1EC] bg-[#FAF8FC] focus:bg-[#FFFFFF] text-xs font-mono text-[#28252D] placeholder:text-[#7E778B] focus:outline-none focus:ring-2 focus:ring-[#5F4A8B]/20 focus:border-[#5F4A8B]"
                   />
                 </div>
@@ -754,7 +1022,7 @@ export default function QRPaymentModal({
                       Payment Screenshot Receipt <span className="text-[#B74747]">*</span>
                     </span>
                     <span className="text-[10px] font-semibold text-[#7E778B]">
-                      PNG, JPG or WEBP · Max 5 MB
+                      PNG, JPG or WEBP · Max 4 MB
                     </span>
                   </label>
 
@@ -810,6 +1078,7 @@ export default function QRPaymentModal({
                   )}
                 </div>
 
+                </div>
                 {/* 3. Verification Note & Primary Submit */}
                 <div className="pt-1 space-y-2.5">
                   <div className="px-3 py-2 rounded-xl bg-[#F7F5F2] border border-[#E6E1EC] text-[11px] text-[#575163] flex items-center gap-2">
@@ -821,8 +1090,8 @@ export default function QRPaymentModal({
 
                   <button
                     type="submit"
-                    disabled={submitting}
-                    className="type-button w-full h-11 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs sm:text-sm font-semibold transition shadow-xs cursor-pointer border-none disabled:opacity-50 flex items-center justify-center gap-2"
+                    disabled={submitting || !hasOrder}
+                    className="type-button w-full h-11 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs sm:text-sm font-semibold transition shadow-xs cursor-pointer border-none disabled:opacity-45 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     {submitting ? (
                       <>

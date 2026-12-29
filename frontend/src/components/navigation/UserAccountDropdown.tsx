@@ -20,6 +20,7 @@ import {
   CheckCircle2,
   AlertCircle,
   ExternalLink,
+  Crown,
 } from "lucide-react";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
 import { useAuthStore } from "@/src/store/useAuthStore";
@@ -81,7 +82,7 @@ export function UserAccountDropdown({
     ? userEmail[0].toUpperCase()
     : "U";
 
-  // Fetch live subscription state
+  // Fetch live subscription state (also refresh when dropdown opens)
   useEffect(() => {
     let isMounted = true;
     paymentService
@@ -95,7 +96,7 @@ export function UserAccountDropdown({
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [isOpen, user?.uid]);
 
   const planLabel = subInfo?.is_pro
     ? "Pro Plan"
@@ -303,15 +304,31 @@ export function UserAccountDropdown({
         aria-label={`User account menu for ${userDisplayName}`}
         className="flex items-center gap-2 h-9 pl-1 pr-2.5 rounded-full bg-white hover:bg-[#F7F5F2] border border-[#E6E1EC] hover:border-[#5F4A8B]/30 shadow-[0_1px_2px_rgba(20,31,25,0.04)] focus:outline-none focus:ring-2 focus:ring-[#5F4A8B]/20 transition-all cursor-pointer group"
       >
-        <div className="w-7 h-7 rounded-full bg-[#5F4A8B] text-white flex items-center justify-center text-xs font-semibold ring-1 ring-[#E8DFF0] overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
-          {photoURL ? (
-            <img
-              src={photoURL}
-              alt={userDisplayName}
-              className="w-full h-full object-cover"
-            />
-          ) : (
-            <span>{userInitials}</span>
+        <div className="relative shrink-0">
+          <div
+            className={cn(
+              "w-7 h-7 rounded-full bg-[#5F4A8B] text-white flex items-center justify-center text-xs font-semibold overflow-hidden shrink-0 group-hover:scale-105 transition-transform",
+              subInfo?.is_pro ? "ring-2 ring-[#F5C542] shadow-[0_0_8px_rgba(245,197,66,0.45)]" : "ring-1 ring-[#E8DFF0]"
+            )}
+          >
+            {photoURL ? (
+              <img
+                src={photoURL}
+                alt={userDisplayName}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <span>{userInitials}</span>
+            )}
+          </div>
+          {subInfo?.is_pro && (
+            <span
+              title="Pro Member"
+              data-testid="desktop-avatar-pro-badge"
+              className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-gradient-to-br from-[#F9D45B] via-[#D4A017] to-[#9A6B06] text-[#1E1136] ring-1 ring-white flex items-center justify-center shadow-xs"
+            >
+              <Crown className="w-2 h-2 fill-current" />
+            </span>
           )}
         </div>
         <span className="hidden xl:inline-block text-xs font-semibold text-[#28252D] max-w-[110px] truncate">

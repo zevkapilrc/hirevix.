@@ -357,7 +357,7 @@ export function NotificationDropdown({
                               href={n.actionUrl}
                               onClick={(e) => {
                                 e.stopPropagation();
-                                if (!n.isRead) markAsRead(n.id);
+                                if (!n.isRead) markAsRead(n.id, userId);
                                 onClose();
                               }}
                               className="text-[11px] font-semibold text-[#6D44B8] hover:underline inline-flex items-center gap-0.5 no-underline"

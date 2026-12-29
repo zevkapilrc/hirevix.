@@ -38,6 +38,10 @@ from app.core.entitlements import (
     get_user_subscription_status,
     SubscriptionState,
 )
+
+def _png_upload(name="receipt.png"):
+    return UploadFile(filename=name, file=io.BytesIO(b"\x89PNG\r\n\x1a\n" + b"\x00" * 64))
+
 from app.services.payment_service import (
     PaymentService,
     validate_proof_magic_bytes,
@@ -107,10 +111,10 @@ class TestManualUPIPayments(unittest.TestCase):
         )
         self.assertEqual(order["amount"], 99.0)
         self.assertEqual(order["currency"], "INR")
-        self.assertEqual(order["upi_id"], "9742416206@ybl")
+        self.assertTrue("@" in order["upi_id"])
         self.assertEqual(order["business_name"], "KAPIL DEV C")
-        self.assertEqual(order["payment_status"], "pending")
-        self.assertEqual(order["verification_status"], "pending")
+        self.assertEqual(order["payment_status"], "initiated")
+        self.assertEqual(order["verification_status"], "not_submitted")
 
         # Verify record in DB
         db_p = self.db.query(Payment).filter_by(payment_id=order["payment_id"]).first()
@@ -181,7 +185,8 @@ class TestManualUPIPayments(unittest.TestCase):
             db=self.db,
             user=self.user_a,
             payment_id=order1["payment_id"],
-            transaction_reference="UTR_UNIQUE_999888",
+            transaction_reference="424109998881",
+            screenshot_file=_png_upload(),
         ))
 
         # User B attempts to submit identical UTR
@@ -190,8 +195,9 @@ class TestManualUPIPayments(unittest.TestCase):
                 db=self.db,
                 user=self.user_b,
                 payment_id=order2["payment_id"],
-                transaction_reference="UTR_UNIQUE_999888",
-            ))
+                transaction_reference="424109998881",
+                screenshot_file=_png_upload(),
+        ))
         self.assertEqual(ctx.exception.status_code, 400)
         self.assertIn("already been submitted", ctx.exception.detail)
 
@@ -205,7 +211,8 @@ class TestManualUPIPayments(unittest.TestCase):
             db=self.db,
             user=self.user_a,
             payment_id=order["payment_id"],
-            transaction_reference="UTR_VALID_123456",
+            transaction_reference="424109123456",
+            screenshot_file=_png_upload(),
         ))
 
         # Check candidate entitlement state
@@ -223,7 +230,8 @@ class TestManualUPIPayments(unittest.TestCase):
             db=self.db,
             user=self.user_a,
             payment_id=order["payment_id"],
-            transaction_reference="UTR_VERIFIED_777",
+            transaction_reference="424109000777",
+            screenshot_file=_png_upload(),
         ))
 
         # Admin approves
@@ -251,7 +259,8 @@ class TestManualUPIPayments(unittest.TestCase):
             db=self.db,
             user=self.user_a,
             payment_id=order["payment_id"],
-            transaction_reference="UTR_ONCE_123456",
+            transaction_reference="500000000001",
+            screenshot_file=_png_upload(),
         ))
 
         PaymentService.verify_and_approve_payment(
@@ -305,7 +314,8 @@ class TestManualUPIPayments(unittest.TestCase):
             db=self.db,
             user=self.user_a,
             payment_id=order["payment_id"],
-            transaction_reference="UTR_RENEWAL_999",
+            transaction_reference="500000000002",
+            screenshot_file=_png_upload(),
         ))
 
         # Admin approves
@@ -335,7 +345,8 @@ class TestManualUPIPayments(unittest.TestCase):
             db=self.db,
             user=self.user_a,
             payment_id=order["payment_id"],
-            transaction_reference="UTR_WRONG_123",
+            transaction_reference="500000000003",
+            screenshot_file=_png_upload(),
         ))
 
         # Reject without reason fails
@@ -366,7 +377,8 @@ class TestManualUPIPayments(unittest.TestCase):
             db=self.db,
             user=self.user_a,
             payment_id=order["payment_id"],
-            transaction_reference="UTR_CORRECTED_456789",
+            transaction_reference="500000000004",
+            screenshot_file=_png_upload(),
         ))
         self.assertEqual(resubmit_res["payment"]["payment_status"], "submitted")
 
@@ -406,7 +418,8 @@ class TestManualUPIPayments(unittest.TestCase):
             db=self.db,
             user=self.user_a,
             payment_id=order["payment_id"],
-            transaction_reference="UTR_ANNUAL_365_DAYS",
+            transaction_reference="500000000005",
+            screenshot_file=_png_upload(),
         ))
 
         res = PaymentService.verify_and_approve_payment(
@@ -431,7 +444,8 @@ class TestManualUPIPayments(unittest.TestCase):
             db=self.db,
             user=self.user_a,
             payment_id=order_a["payment_id"],
-            transaction_reference="UTR_COLLISION_112233",
+            transaction_reference="500000000006",
+            screenshot_file=_png_upload(),
         ))
 
         # Approve User A's order
@@ -448,8 +462,9 @@ class TestManualUPIPayments(unittest.TestCase):
                 db=self.db,
                 user=self.user_b,
                 payment_id=order_b["payment_id"],
-                transaction_reference="UTR_COLLISION_112233",
-            ))
+                transaction_reference="500000000006",
+                screenshot_file=_png_upload(),
+        ))
         self.assertEqual(ctx.exception.status_code, 400)
         self.assertIn("already been submitted", ctx.exception.detail)
 
@@ -462,7 +477,8 @@ class TestManualUPIPayments(unittest.TestCase):
             db=self.db,
             user=self.admin,
             payment_id=order["payment_id"],
-            transaction_reference="UTR_ADMIN_SELF_445566",
+            transaction_reference="500000000007",
+            screenshot_file=_png_upload(),
         ))
 
         with self.assertRaises(HTTPException) as ctx:

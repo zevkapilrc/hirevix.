@@ -95,10 +95,10 @@ export function BillingWorkspace() {
   const handleResubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedPayment) return;
-    const cleanUtr = newUtr.trim();
-    if (!cleanUtr || cleanUtr.length < 6) {
+    const cleanUtr = newUtr.replace(/\s+/g, "");
+    if (!/^\d{12}$/.test(cleanUtr)) {
       toast.error(
-        "Please enter a valid Transaction / UTR reference (at least 6 characters)."
+        "Please enter a valid 12-digit numeric UPI Transaction / UTR reference number."
       );
       return;
     }
@@ -149,6 +149,24 @@ export function BillingWorkspace() {
         <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF2F2] text-[#DC2626] border border-[#DC2626]/20">
           <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626]" />
           <span>Rejected</span>
+        </span>
+      );
+    }
+
+    if (s === "expired") {
+      return (
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#71717A]" />
+          <span>Expired</span>
+        </span>
+      );
+    }
+
+    if (s === "initiated" || v === "not_submitted") {
+      return (
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FAF8FC] text-[#5F4A8B] border border-[#E6E1EC]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#5F4A8B]" />
+          <span>Awaiting Payment</span>
         </span>
       );
     }

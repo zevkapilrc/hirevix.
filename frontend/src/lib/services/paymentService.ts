@@ -2,10 +2,9 @@
 
 import { auth } from "@/src/lib/firebase";
 
-const BACKEND_URL =
-  process.env.NEXT_PUBLIC_BACKEND_URL ||
-  process.env.NEXT_PUBLIC_API_URL ||
-  "http://127.0.0.1:8000";
+// Always use same-origin Next.js API proxy (/api/payments/*) which forwards server-side via BACKEND_API_URL.
+// This eliminates browser CORS errors and preview-domain mismatches completely.
+const BACKEND_URL = "";
 
 export interface PaymentOrderResponse {
   payment_id: string;
@@ -147,20 +146,6 @@ async function getAuthHeaders(): Promise<Record<string, string>> {
         }
       }
     }
-
-    // 3. User metadata hints for request correlation
-    try {
-      const stored = localStorage.getItem("auth-storage");
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        if (parsed?.state?.user?.email) {
-          headers["x-user-email"] = parsed.state.user.email;
-        }
-        if (parsed?.state?.user?.name || parsed?.state?.user?.displayName) {
-          headers["x-user-name"] = parsed.state.user.name || parsed.state.user.displayName;
-        }
-      }
-    } catch {}
   }
 
   return headers;

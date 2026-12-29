@@ -35,7 +35,7 @@ except OSError:
 
 ALLOWED_IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".pdf"}
 ALLOWED_MIME_TYPES = {"image/png", "image/jpeg", "image/pjpeg", "image/webp", "application/pdf"}
-MAX_PROOF_FILE_SIZE_BYTES = 5 * 1024 * 1024  # 5 MB
+MAX_PROOF_FILE_SIZE_BYTES = 4 * 1024 * 1024  # 4 MB (safely under Vercel 4.5 MB serverless payload limit)
 
 
 def validate_proof_magic_bytes(content: bytes, ext: str) -> bool:
@@ -57,8 +57,44 @@ def validate_proof_magic_bytes(content: bytes, ext: str) -> bool:
     return False
 
 
+def dispatch_payment_notification(
+    db: Session,
+    user_id: int,
+    event_type: str,
+    title: str,
+    message: str,
+    action_url: str = "/billing",
+    payment_id: Optional[str] = None,
+    priority: str = "HIGH",
+) -> None:
+    """Persists a real in-app notification in the notifications table for the user's verified UID."""
+    try:
+        from ..models.user import User
+        from .notification_service import NotificationService
+
+        user = db.query(User).filter(User.id == user_id).first()
+        notif_uid = str(user.firebase_uid or user.id) if user else str(user_id)
+        NotificationService.create_and_dispatch(
+            db=db,
+            user_id=notif_uid,
+            category="BILLING",
+            event_type=event_type,
+            title=title,
+            message=message,
+            action_url=action_url,
+            priority=priority,
+            channels=["IN_APP"],
+            source_event_id=f"{event_type}:{payment_id}" if payment_id else None,
+            related_entity_type="payment",
+            related_entity_id=payment_id,
+            bypass_quiet_hours=True,
+        )
+    except Exception as exc:
+        logger.warning(f"[PaymentNotification] Failed to persist notification for user_id={user_id}: {exc}")
+
+
 def dispatch_notification_safe(user_id: int, message: str):
-    """Safely dispatches an in-app/push notification to candidate without blocking transaction."""
+    """Legacy safe notification helper (kept for compatibility)."""
     try:
         import asyncio
         from .notifications import send_notification
@@ -86,45 +122,36 @@ def get_payment_business_name() -> str:
 
 def generate_payment_id(db: Session) -> str:
     """
-    Generate sequential/unique payment identifier.
+    Generate the single authoritative server-side payment & order identifier.
     Format: HVX-YYYYMMDD-000123
+    Used consistently across DB, UPI note, QR, UI, and Admin Console.
     """
     date_str = datetime.utcnow().strftime("%Y%m%d")
     prefix = f"HVX-{date_str}-"
-    
+
     # Count existing payments created today for a readable sequence number
     today_start = datetime.utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
     count_today = db.query(Payment).filter(Payment.created_at >= today_start).count()
     seq_number = count_today + 1
-    
+
     candidate = f"{prefix}{seq_number:06d}"
-    
-    # Ensure collision-free
-    while db.query(Payment).filter_by(payment_id=candidate).first():
+
+    # Ensure collision-free across both payment_id and order_id
+    while db.query(Payment).filter((Payment.payment_id == candidate) | (Payment.order_id == candidate)).first():
         seq_number += 1
         candidate = f"{prefix}{seq_number:06d}"
-        
+
     return candidate
-
-
-def generate_order_id() -> str:
-    """
-    Generate unique order identifier for UPI transaction reference.
-    Format: ORD-YYYYMMDD-XXXXXX
-    """
-    date_str = datetime.utcnow().strftime("%Y%m%d")
-    random_hex = uuid.uuid4().hex[:6].upper()
-    return f"ORD-{date_str}-{random_hex}"
 
 
 def build_upi_payment_uri(upi_id: str, business_name: str, amount: float, order_id: str) -> str:
     """
     Generate dynamic UPI standard deep-link URI.
-    Format: upi://pay?pa=...&pn=...&mc=0000&mode=02&purpose=00&am=...&cu=INR&tn=...
+    Format: upi://pay?pa=...&pn=...&mc=0000&mode=02&purpose=00&am=...&cu=INR&tn=...&tr=...
     """
     clean_name = re.sub(r"[^a-zA-Z0-9 ]", "", business_name).replace(" ", "%20")
     formatted_amount = f"{amount:.2f}".rstrip("0").rstrip(".")
-    return f"upi://pay?pa={upi_id}&pn={clean_name}&mc=0000&mode=02&purpose=00&am={formatted_amount}&cu=INR&tn={order_id}"
+    return f"upi://pay?pa={upi_id}&pn={clean_name}&mc=0000&mode=02&purpose=00&am={formatted_amount}&cu=INR&tn={order_id}&tr={order_id}"
 
 
 class PaymentService:
@@ -249,8 +276,7 @@ class PaymentService:
         now = datetime.utcnow()
         expiry_at = now + timedelta(hours=2)
 
-        # Prevent duplicate orders from accidental double-clicks or retries within 15 minutes
-        recent_threshold = now - timedelta(minutes=15)
+        # Reuse any unexpired pending/initiated order for the same user, plan & seats
         existing_order = (
             db.query(Payment)
             .filter(
@@ -259,17 +285,20 @@ class PaymentService:
                 Payment.payment_status.in_(["initiated", "pending"]),
                 Payment.transaction_reference.is_(None),
                 Payment.seats == validated_seats,
-                Payment.created_at >= recent_threshold,
             )
             .order_by(Payment.created_at.desc())
             .first()
         )
-        if existing_order:
+        if existing_order and (not existing_order.expiry_at or existing_order.expiry_at > now):
+            canonical_order_id = existing_order.payment_id
+            if existing_order.order_id != canonical_order_id:
+                existing_order.order_id = canonical_order_id
+                db.commit()
             upi_uri = build_upi_payment_uri(
                 upi_id=config.upi_id,
                 business_name=config.payee_name,
                 amount=float(existing_order.amount),
-                order_id=existing_order.order_id,
+                order_id=canonical_order_id,
             )
             is_annual = (
                 "950" in str(existing_order.plan_id)
@@ -279,7 +308,7 @@ class PaymentService:
             )
             return {
                 "payment_id": existing_order.payment_id,
-                "order_id": existing_order.order_id,
+                "order_id": canonical_order_id,
                 "plan_id": existing_order.plan_id,
                 "plan_name": existing_order.selected_plan,
                 "billing_interval": "yearly" if is_annual else "monthly",
@@ -298,9 +327,9 @@ class PaymentService:
                 "created_at": existing_order.created_at.isoformat() if existing_order.created_at else now.isoformat(),
             }
 
-        # Generate unique IDs
+        # Generate ONE authoritative server-side ID for both payment_id and order_id
         payment_id = generate_payment_id(db)
-        order_id = generate_order_id()
+        order_id = payment_id
         merchant_upi_id = config.upi_id
         business_name = config.payee_name
 
@@ -388,20 +417,21 @@ class PaymentService:
         and transitions payment to 'submitted' / 'pending'.
         """
         # Row-level lock on PostgreSQL (no-op on SQLite) to prevent concurrent double-approval races
+        clean_payment_id = str(payment_id or "").strip()
         payment = (
             db.query(Payment)
-            .filter_by(payment_id=payment_id)
+            .filter_by(payment_id=clean_payment_id)
             .with_for_update()
             .first()
         )
         if not payment:
             # Fallback to search by order_id
-            payment = db.query(Payment).filter_by(order_id=payment_id).first()
+            payment = db.query(Payment).filter_by(order_id=clean_payment_id).first()
 
         if not payment:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail=f"Payment order '{payment_id}' not found."
+                detail=f"Payment order '{clean_payment_id}' not found."
             )
 
         # Ensure user owns this payment or is admin
@@ -427,20 +457,31 @@ class PaymentService:
                 detail="This payment order has expired. Please initiate a fresh order from pricing."
             )
 
-        clean_utr = str(transaction_reference).strip()
-        if not clean_utr or len(clean_utr) < 6:
+        clean_utr = re.sub(r"\s+", "", str(transaction_reference or ""))
+        if not re.fullmatch(r"\d{12}", clean_utr):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Please enter a valid Transaction / UTR reference number (at least 6 characters)."
-            )
-        if len(clean_utr) > 64:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Transaction reference exceeds maximum length of 64 characters."
+                detail="Please enter a valid 12-digit numeric UPI Transaction / UTR reference number."
             )
 
-        # Enforce mandatory transaction screenshot receipt
+        # Idempotent retry: if this exact order was already submitted with the same UTR and no new file, return success
         has_new_screenshot = screenshot_file is not None and bool(screenshot_file.filename)
+        if (
+            payment.payment_status == "submitted"
+            and payment.transaction_reference == clean_utr
+            and not has_new_screenshot
+        ):
+            return {
+                "payment_id": payment.payment_id,
+                "order_id": payment.payment_id,
+                "transaction_reference": payment.transaction_reference,
+                "payment_status": payment.payment_status,
+                "verification_status": payment.verification_status,
+                "screenshot_url": payment.screenshot_url,
+                "message": "Your payment proof has already been submitted and is awaiting verification.",
+            }
+
+        # Enforce mandatory transaction screenshot receipt
         if not has_new_screenshot and not payment.screenshot_path:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
@@ -759,10 +800,9 @@ class PaymentService:
             format_ist,
         )
 
-        # Extension / Scheduled Activation Policy (Asia/Kolkata IST):
-        # - Fresh approval on Dec 20 -> Scheduled activation Dec 21, 00:00:00 IST.
-        # - Pro MUST NOT activate immediately on approval day.
-        # - 1-month expiry is the exact calendar-month boundary at 00:00:00 IST (exclusive).
+        # Immediate Activation / Non-Destructive Extension Policy:
+        # - Fresh approval activates Pro immediately as ACTIVE so paying users never wait until midnight.
+        # - Existing active/scheduled subscription is extended from its expires_at with zero lost days.
         existing_sub = (
             db.query(Subscription)
             .filter(
@@ -775,14 +815,16 @@ class PaymentService:
         )
 
         sub_id = f"SUB-{uuid.uuid4().hex[:8].upper()}"
-        window = compute_subscription_window_for_plan(
-            approved_at=now,
-            plan_id=payment.plan_id,
-            existing_expires_at=existing_sub.expires_at if existing_sub else None,
-        )
-        started_at = window["started_at"]
-        expires_at = window["expires_at"]
-        sub_status = window["initial_status"]  # "SCHEDULED"
+        plan_conf = get_plan(payment.plan_id)
+        duration_days = int(plan_conf.get("duration_days", 365 if ("199" in str(payment.plan_id) or "950" in str(payment.plan_id)) else 30))
+        if existing_sub and existing_sub.expires_at:
+            started_at = existing_sub.started_at or now
+            expires_at = existing_sub.expires_at + timedelta(days=duration_days)
+            existing_sub.status = "EXTENDED"
+        else:
+            started_at = now
+            expires_at = now + timedelta(days=duration_days)
+        sub_status = "ACTIVE"
 
         subscription = Subscription(
             sub_id=sub_id,
@@ -808,7 +850,7 @@ class PaymentService:
             target_id=payment.payment_id,
             details=(
                 f"Admin {admin_email} approved payment of ₹{payment.amount} ({payment.seats or 1} seats) "
-                f"for {payment.user_email}. Subscription {sub_id} SCHEDULED for {scheduled_ist_label} "
+                f"for {payment.user_email}. Subscription {sub_id} ACTIVE immediately "
                 f"(expires {expiry_ist_label})."
             ),
             metadata_json={
@@ -818,8 +860,7 @@ class PaymentService:
                 "sub_id": sub_id,
                 "utr": payment.transaction_reference,
                 "status": sub_status,
-                "scheduled_activation_at": started_at.isoformat(),
-                "scheduled_activation_ist": scheduled_ist_label,
+                "started_at": started_at.isoformat(),
                 "expires_at": expires_at.isoformat(),
                 "expires_at_ist": expiry_ist_label,
             }
@@ -830,10 +871,19 @@ class PaymentService:
         db.refresh(payment)
         db.refresh(subscription)
 
-        # Dispatch real in-app notification to candidate
-        dispatch_notification_safe(
-            payment.user_id,
-            f"Payment Approved! Your {payment.selected_plan} subscription (Order: {payment.order_id}) is scheduled to activate on {scheduled_ist_label} and runs until {expiry_ist_label}."
+        # Persist real in-app notification to candidate (visible immediately in Bell / Notifications)
+        dispatch_payment_notification(
+            db=db,
+            user_id=payment.user_id,
+            event_type="PAYMENT_APPROVED",
+            title=f"Pro Activated: {payment.selected_plan}",
+            message=(
+                f"Your payment (Order: {payment.order_id}) has been approved! "
+                f"All Pro features are now unlocked until {expiry_ist_label}."
+            ),
+            action_url="/billing",
+            payment_id=payment.payment_id,
+            priority="HIGH",
         )
 
         # Dispatch verified Pro activation email via Resend
@@ -844,7 +894,7 @@ class PaymentService:
                     to_email=payment.user_email,
                     template_name="payment_approved",
                     context={
-                        "name": payment.user_email.split("@")[0],
+                        "name": payment.user_name or payment.user_email.split("@")[0],
                         "order_id": payment.order_id,
                         "plan": payment.selected_plan,
                         "amount": f"{payment.amount:.0f}",

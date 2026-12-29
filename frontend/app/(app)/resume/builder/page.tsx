@@ -146,7 +146,7 @@ function ResumeBuilderPageContent() {
       specialization: e.field,
       start_year: e.startDate,
       graduation_year: e.endDate,
-      grade: e.gpa,
+      grade: e.grade,
     })),
     experience: (resumeData.experience || []).map((ex) => ({
       company_name: ex.company,
@@ -155,14 +155,14 @@ function ResumeBuilderPageContent() {
       start_date: ex.startDate,
       end_date: ex.endDate,
       currently_working: ex.current,
-      bullets: ex.bullets,
+      bullets: ex.achievements,
     })),
     projects: (resumeData.projects || []).map((pr) => ({
       project_name: pr.name,
       description: pr.description,
-      technologies: pr.techStack,
-      project_url: pr.liveUrl,
-      repository_url: pr.repoUrl,
+      technologies: pr.technologies,
+      project_url: pr.url,
+      repository_url: pr.github,
     })),
     skills: [
       ...(resumeData.skills?.technical || []),
@@ -175,10 +175,11 @@ function ResumeBuilderPageContent() {
       issue_date: c.date,
       credential_url: c.credentialUrl,
     })),
-    languages: (resumeData.languages || []).map((l) => ({
-      language: l.name,
-      proficiency: l.level,
-    })),
+    languages: (resumeData.languages || []).map((l) =>
+      typeof l === "string"
+        ? { language: l, proficiency: "Conversational" }
+        : { language: (l as any).name || "", proficiency: (l as any).level || "Conversational" }
+    ),
     achievements: (resumeData.achievements || []).map((a) =>
       typeof a === "string" ? { title: a } : { title: a.title, description: a.description, date: a.date }
     ),
