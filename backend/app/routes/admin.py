@@ -2708,6 +2708,44 @@ async def activate_candidate_subscription(
     db.commit()
     db.refresh(new_sub)
 
+    # Send real persistent in-app notification + activation email on manual Pro grant
+    try:
+        from ..services.payment_service import dispatch_payment_notification
+        plan_label = plan_conf.get("name") or canonical_plan
+        expiry_label = expires_at.strftime("%b %d, %Y")
+        dispatch_payment_notification(
+            db=db,
+            user_id=user.id,
+            event_type="PAYMENT_APPROVED",
+            title=f"Pro Activated: {plan_label}",
+            message=f"Your {plan_label} membership has been activated by Hirevix Finance and is valid until {expiry_label}.",
+            action_url="/billing",
+            payment_id=sub_id,
+            priority="HIGH",
+        )
+        from ..services.email_service import EmailService
+        if user.email:
+            EmailService.send_template_email_async(
+                to_email=user.email,
+                template_name="payment_approved",
+                context={
+                    "name": user.name or user.email.split("@")[0],
+                    "order_id": sub_id,
+                    "plan": plan_label,
+                    "amount": str(int(plan_conf.get("price", 0) or 0)),
+                    "utr": body.utr_reference or "",
+                    "expires_at": expiry_label,
+                },
+                email_type="PAYMENT_APPROVED",
+                category="PAYMENT",
+                user_id=str(user.id),
+                idempotency_key=f"manual_pro_grant:{sub_id}",
+                related_entity_type="subscription",
+                related_entity_id=sub_id,
+            )
+    except Exception:
+        pass
+
     client_ip = request.client.host if request.client else "unknown"
     log_admin_audit(
         db, admin.email, "ACTIVATE_SUBSCRIPTION", "SUBSCRIPTION", sub_id,
