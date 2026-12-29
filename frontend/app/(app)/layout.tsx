@@ -47,6 +47,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const normalizedPath = pathname || "/";
   const routeHasOwnFooter =
     normalizedPath === "/resume" ||
+    normalizedPath.startsWith("/resume/builder") ||
     normalizedPath.startsWith("/resume/analyze") ||
     normalizedPath.startsWith("/resume/tailor") ||
     normalizedPath.startsWith("/resume/report") ||
