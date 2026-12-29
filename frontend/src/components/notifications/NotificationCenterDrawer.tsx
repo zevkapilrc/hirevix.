@@ -79,16 +79,20 @@ export function NotificationCenterDrawer({ isOpen, onClose }: NotificationCenter
     }
   }, [isOpen, userId, fetchNotifications]);
 
-  // Lock body scroll when drawer is open to prevent background scrolling
+  // Lock body scroll & close on Escape key
   useEffect(() => {
-    if (isOpen) {
-      const prevOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-      return () => {
-        document.body.style.overflow = prevOverflow;
-      };
-    }
-  }, [isOpen]);
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isOpen, onClose]);
 
   const filteredNotifications = notifications.filter((n) => {
     if (activeFilter === "JOBS") return n.type.startsWith("JOB_");
@@ -123,7 +127,7 @@ export function NotificationCenterDrawer({ isOpen, onClose }: NotificationCenter
             {/* Header */}
             <div className="p-4 sm:p-5 border-b border-[#E6E1EC] bg-gradient-to-r from-slate-50/80 to-[#FFFFFF] flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-[#5F4A8B]/10 text-white flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-xl bg-[#5F4A8B]/10 text-[#5F4A8B] flex items-center justify-center font-bold">
                   <Bell size={16} />
                 </div>
                 <div>
@@ -229,17 +233,21 @@ export function NotificationCenterDrawer({ isOpen, onClose }: NotificationCenter
                         </span>
 
                         <div className="flex items-center gap-2">
-                          <Link
-                            href={notif.actionUrl}
-                            onClick={() => {
-                              markAsRead(notif.id, userId);
-                              onClose();
-                            }}
-                            className="text-[11px] font-bold text-[#28252D] hover:underline flex items-center gap-1 no-underline"
-                          >
-                            <span>Explore</span>
-                            <ExternalLink size={11} />
-                          </Link>
+                          {notif.actionUrl ? (
+                            <Link
+                              href={notif.actionUrl}
+                              onClick={() => {
+                                markAsRead(notif.id, userId);
+                                onClose();
+                              }}
+                              className="text-[11px] font-bold text-[#28252D] hover:underline flex items-center gap-1 no-underline"
+                            >
+                              <span>Explore</span>
+                              <ExternalLink size={11} />
+                            </Link>
+                          ) : (
+                            <span />
+                          )}
 
                           <button
                             onClick={() => deleteNotification(notif.id, userId)}

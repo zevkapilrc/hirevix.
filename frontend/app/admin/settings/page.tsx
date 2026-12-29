@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { ShieldAlert, CreditCard, Sliders, Save } from "lucide-react";
+import { BackNavButton } from "@/src/components/ui/BackNavButton";
 import { adminService } from "@/src/lib/services/adminService";
 import {
   ConsolePageHeader,
@@ -75,6 +76,7 @@ export default function AdminSettingsPage() {
 
   return (
     <form onSubmit={handleSave} className="max-w-4xl space-y-6">
+      <BackNavButton fallbackHref="/admin" label="Back to Admin" />
       <ConsolePageHeader
         eyebrow="System & Governance"
         title="Platform Settings & Feature Controls"

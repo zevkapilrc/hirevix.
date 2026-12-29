@@ -20,6 +20,7 @@ interface NotificationStoreState {
   showPermissionPrompt: boolean;
   promptDismissed: boolean;
   loading: boolean;
+  error: string | null;
 
   fetchNotifications: (userId?: string) => Promise<void>;
   markAsRead: (notificationId: string, userId?: string) => Promise<void>;
@@ -46,6 +47,7 @@ export const useNotificationStore = create<NotificationStoreState>((set, get) =>
   showPermissionPrompt: false,
   promptDismissed: false,
   loading: false,
+  error: null,
 
   clearNotifications: () =>
     set({
@@ -57,17 +59,21 @@ export const useNotificationStore = create<NotificationStoreState>((set, get) =>
 
   fetchNotifications: async (userId = "default_user") => {
     try {
-      set({ loading: true });
+      set({ loading: true, error: null });
       const res = await fetch(`/api/notifications?userId=${encodeURIComponent(userId)}`);
       if (res.ok) {
         const data = await res.json();
         set({
           notifications: data.notifications || [],
           unreadCount: data.unreadCount || 0,
+          error: null,
         });
+      } else {
+        set({ error: `Failed to load notifications (${res.status})` });
       }
     } catch (err) {
       console.error("[Hirevix. Store] Failed to fetch notifications:", err);
+      set({ error: "Could not reach notifications service." });
     } finally {
       set({ loading: false });
     }
