@@ -887,7 +887,7 @@ export const adminService = {
 
   async activateSubscription(payload: {
     user_email: string;
-    plan_id: "PRO_99" | "PRO_199";
+    plan_id: "PRO_99" | "PRO_950" | "PRO_199";
     duration_days?: number;
     utr_reference?: string;
     reason: string;

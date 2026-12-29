@@ -37,7 +37,7 @@ export default function FinanceSubscriptionsPage() {
   const [activating, setActivating] = useState(false);
   const [activateForm, setActivateForm] = useState({
     userIdentifier: "",
-    planId: "PRO_99" as "PRO_99" | "PRO_199",
+    planId: "PRO_99" as "PRO_99" | "PRO_950" | "PRO_199",
     durationDays: 30,
     reason: "",
   });
@@ -380,17 +380,18 @@ export default function FinanceSubscriptionsPage() {
                   <select
                     value={activateForm.planId}
                     onChange={(e) => {
-                      const val = e.target.value as "PRO_99" | "PRO_199";
+                      const val = e.target.value as "PRO_99" | "PRO_950" | "PRO_199";
                       setActivateForm({
                         ...activateForm,
                         planId: val,
-                        durationDays: val === "PRO_199" ? 365 : 30,
+                        durationDays: val === "PRO_950" || val === "PRO_199" ? 365 : 30,
                       });
                     }}
                     className="w-full rounded-xl border border-[#E6E1EC] bg-[#FFFFFF] px-3 py-2 text-xs font-semibold text-[#28252D]"
                   >
                     <option value="PRO_99">Pro Monthly (₹99)</option>
-                    <option value="PRO_199">Pro Annual (₹199)</option>
+                    <option value="PRO_950">Pro Annual (₹950)</option>
+                    <option value="PRO_199">Pro Annual Legacy (₹199)</option>
                   </select>
                 </div>
 

@@ -638,7 +638,14 @@ async def update_user_plan(
         before_plan = before_dict["plan"]
         target_plan = body.plan.strip().upper()
         now = datetime.utcnow()
-        existing_subs = db.query(Subscription).filter_by(user_id=db_user.id, status="ACTIVE").all()
+        existing_subs = (
+            db.query(Subscription)
+            .filter(
+                Subscription.user_id == db_user.id,
+                Subscription.status.in_(["ACTIVE", "SCHEDULED"]),
+            )
+            .all()
+        )
         if target_plan == "FREE":
             for s in existing_subs:
                 s.status = "CANCELLED"
@@ -1182,8 +1189,20 @@ async def request_payment_info(
 def _format_db_subscription(s: Subscription, db: Session) -> Dict[str, Any]:
     u = db.query(User).filter_by(id=s.user_id).first()
     p = db.query(Payment).filter_by(payment_id=s.payment_id).first() if s.payment_id else None
-    amount = float(p.amount) if p and p.amount else (199.0 if "199" in (s.plan_id or "") else 99.0)
-    billing_cycle = "YEARLY" if ("199" in (s.plan_id or "") or "ANNUAL" in (s.plan_id or "").upper()) else "MONTHLY"
+    pid_upper = (s.plan_id or "").upper()
+    if p and p.amount:
+        amount = float(p.amount)
+    elif "950" in pid_upper:
+        amount = 950.0
+    elif "199" in pid_upper:
+        amount = 199.0
+    else:
+        amount = 99.0
+    billing_cycle = (
+        "YEARLY"
+        if ("950" in pid_upper or "199" in pid_upper or "ANNUAL" in pid_upper or "YEARLY" in pid_upper)
+        else "MONTHLY"
+    )
     return {
         "id": s.sub_id,
         "sub_id": s.sub_id,
@@ -2572,10 +2591,21 @@ async def activate_candidate_subscription(
     Finance Admin & Super Admin: Manually activate or renew a Pro membership for a registered candidate.
     Safely prevents duplicate overlapping ACTIVE subscriptions by extending any existing active license.
     """
-    clean_email = body.user_email.strip().lower()
+    raw_identifier = body.user_email.strip()
+    clean_email = raw_identifier.lower()
     user = db.query(User).filter(func.lower(User.email) == clean_email).first()
+    if not user and raw_identifier.isdigit():
+        user = db.query(User).filter(User.id == int(raw_identifier)).first()
     if not user:
-        raise HTTPException(status_code=404, detail=f"Candidate account '{clean_email}' not found.")
+        user = db.query(User).filter(User.firebase_uid == raw_identifier).first()
+    if not user:
+        raise HTTPException(
+            status_code=404,
+            detail=(
+                f"Candidate account '{raw_identifier}' not found in Hirevix database. "
+                "Google/OAuth users must sign in to Hirevix at least once before a manual Pro grant."
+            ),
+        )
 
     try:
         canonical_plan = normalize_plan_id(body.plan_id)
@@ -2584,7 +2614,7 @@ async def activate_candidate_subscription(
         raise HTTPException(status_code=400, detail=str(e))
 
     if not plan_conf.get("is_paid"):
-        raise HTTPException(status_code=400, detail="Only paid Pro tiers (PRO_99 / PRO_199) can be activated here.")
+        raise HTTPException(status_code=400, detail="Only paid Pro tiers (PRO_99 / PRO_950 / PRO_199) can be activated here.")
 
     duration_days = body.duration_days or int(plan_conf.get("duration_days", 30))
     now = datetime.utcnow()
@@ -2593,11 +2623,22 @@ async def activate_candidate_subscription(
         db.query(Subscription)
         .filter(
             Subscription.user_id == user.id,
-            Subscription.status == "ACTIVE",
+            Subscription.status.in_(["ACTIVE", "SCHEDULED"]),
             Subscription.expires_at > now,
         )
         .order_by(Subscription.expires_at.desc())
         .first()
+    )
+
+    before_state = (
+        {
+            "sub_id": existing_active.sub_id,
+            "plan_id": existing_active.plan_id,
+            "status": existing_active.status,
+            "expires_at": existing_active.expires_at.isoformat() if existing_active.expires_at else None,
+        }
+        if existing_active
+        else None
     )
 
     sub_id = f"SUB-{uuid.uuid4().hex[:8].upper()}"
@@ -2626,8 +2667,9 @@ async def activate_candidate_subscription(
     client_ip = request.client.host if request.client else "unknown"
     log_admin_audit(
         db, admin.email, "ACTIVATE_SUBSCRIPTION", "SUBSCRIPTION", sub_id,
-        f"Activated {canonical_plan} (+{duration_days}d) for {clean_email}. Reason: {body.reason}",
-        after_state={"user_email": clean_email, "plan_id": canonical_plan, "expires_at": expires_at.isoformat()},
+        f"Activated {canonical_plan} (+{duration_days}d) for {user.email}. Reason: {body.reason}",
+        before_state=before_state,
+        after_state={"user_email": user.email, "plan_id": canonical_plan, "expires_at": expires_at.isoformat()},
         ip_address=client_ip, user_agent=request.headers.get("user-agent")
     )
     return {"success": True, "subscription": _format_db_subscription(new_sub, db)}

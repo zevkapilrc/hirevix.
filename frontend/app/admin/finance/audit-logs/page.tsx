@@ -45,7 +45,7 @@ export default function FinanceAuditLogsPage() {
     if (!search.trim()) return true;
     const term = search.toLowerCase();
     return (
-      (l.admin_email && l.admin_email.toLowerCase().includes(term)) ||
+      ((l.admin || l.admin_email || "").toLowerCase().includes(term)) ||
       (l.action && l.action.toLowerCase().includes(term)) ||
       (l.details && l.details.toLowerCase().includes(term)) ||
       (l.target_id && l.target_id.toLowerCase().includes(term))
@@ -108,10 +108,10 @@ export default function FinanceAuditLogsPage() {
                 {filtered.map((log) => (
                   <tr key={log.id} className="hover:bg-[#F7F5F2]/60 transition-colors">
                     <td className="px-5 py-3.5 font-mono text-[11px] text-[#575163] whitespace-nowrap">
-                      {log.created_at ? new Date(log.created_at).toLocaleString() : "N/A"}
+                      {(log.timestamp || log.created_at) ? new Date(log.timestamp || log.created_at).toLocaleString() : "N/A"}
                     </td>
                     <td className="px-5 py-3.5 font-mono font-semibold text-[#28252D]">
-                      {log.admin_email}
+                      {log.admin || log.admin_email || "System"}
                     </td>
                     <td className="px-5 py-3.5">
                       <ConsoleStatusBadge
