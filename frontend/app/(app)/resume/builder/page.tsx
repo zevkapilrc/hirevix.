@@ -155,13 +155,13 @@ function ResumeBuilderPageContent() {
       start_date: ex.startDate,
       end_date: ex.endDate,
       currently_working: ex.current,
-      bullets: ex.highlights,
+      bullets: ex.achievements,
     })),
     projects: (resumeData.projects || []).map((pr) => ({
       project_name: pr.name,
       description: pr.description,
       technologies: pr.technologies,
-      project_url: pr.link,
+      project_url: pr.url,
       repository_url: pr.github,
     })),
     skills: [
