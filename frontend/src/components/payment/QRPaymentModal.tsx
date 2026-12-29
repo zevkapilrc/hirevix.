@@ -499,6 +499,7 @@ export default function QRPaymentModal({
   };
 
   const isAnnualSelected = activePlan.id === "PRO_950" || activePlan.id === "PRO_199";
+  const hasOrder = Boolean(order?.payment_id && !orderError);
 
   return (
     <div
@@ -669,10 +670,11 @@ export default function QRPaymentModal({
                     </span>
                     <button
                       type="button"
+                      disabled={!hasOrder}
                       onClick={handleCopyAmount}
                       aria-label="Copy exact amount"
-                      title="Copy amount"
-                      className="p-1 rounded-md text-[#7E778B] hover:text-[#5F4A8B] hover:bg-[#E8DFF0]/60 transition cursor-pointer border-none bg-transparent"
+                      title={hasOrder ? "Copy amount" : "Waiting for server order"}
+                      className="p-1 rounded-md text-[#7E778B] hover:text-[#5F4A8B] hover:bg-[#E8DFF0]/60 transition cursor-pointer border-none bg-transparent disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       {copiedAmount ? (
                         <Check size={12} className="text-[#287A55]" />
@@ -783,9 +785,10 @@ export default function QRPaymentModal({
                   </div>
                   <button
                     type="button"
+                    disabled={!hasOrder}
                     onClick={handleCopyUpi}
                     aria-label="Copy UPI ID"
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F7F5F2] hover:bg-[#E8DFF0] text-[#28252D] text-[11px] font-semibold transition border border-[#E6E1EC] cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F7F5F2] hover:bg-[#E8DFF0] text-[#28252D] text-[11px] font-semibold transition border border-[#E6E1EC] cursor-pointer shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     {copiedUpi ? (
                       <>
@@ -803,19 +806,22 @@ export default function QRPaymentModal({
 
                 <div className="grid grid-cols-2 gap-2 w-full">
                   <a
+                    aria-disabled={!hasOrder || !qrDataUrl}
+                    tabIndex={hasOrder && qrDataUrl ? 0 : -1}
                     href={
-                      order?.upi_uri ||
-                      (order?.payment_id
-                        ? buildStandardUpiUri(
-                            order.upi_id || DEFAULT_MERCHANT_UPI,
-                            order.business_name || DEFAULT_MERCHANT_NAME,
-                            order.amount ?? activePlan.price,
-                            order.payment_id
-                          )
-                        : "#")
+                      hasOrder && order?.payment_id
+                        ? order.upi_uri && order.upi_uri.includes(`tr=${order.payment_id}`)
+                          ? order.upi_uri
+                          : buildStandardUpiUri(
+                              order.upi_id || DEFAULT_MERCHANT_UPI,
+                              order.business_name || DEFAULT_MERCHANT_NAME,
+                              order.amount ?? activePlan.price,
+                              order.payment_id
+                            )
+                        : "#"
                     }
                     onClick={(e) => {
-                      if (!order?.payment_id) {
+                      if (!hasOrder || !order?.payment_id) {
                         e.preventDefault();
                         toast.error("Please wait for your order ID to load before opening your UPI app.");
                         return;
@@ -834,15 +840,20 @@ export default function QRPaymentModal({
                       window.location.href = uri;
                       e.preventDefault();
                     }}
-                    className="type-button h-9 px-3 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition no-underline whitespace-nowrap cursor-pointer"
+                    className={`type-button h-9 px-3 rounded-xl bg-[#5F4A8B] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition no-underline whitespace-nowrap ${
+                      hasOrder && qrDataUrl
+                        ? "hover:bg-[#49376F] cursor-pointer"
+                        : "opacity-45 cursor-not-allowed pointer-events-none"
+                    }`}
                   >
                     <Smartphone size={13} />
                     <span>Open UPI App</span>
                   </a>
                   <button
                     type="button"
+                    disabled={!hasOrder || !qrDataUrl}
                     onClick={handleDownloadQR}
-                    className="type-button h-9 px-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B]/45 hover:bg-[#FAF8FC] text-[#28252D] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap"
+                    className="type-button h-9 px-3 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] hover:border-[#5F4A8B]/45 hover:bg-[#FAF8FC] text-[#28252D] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed"
                   >
                     <Download size={13} className="text-[#5F4A8B]" />
                     <span>Save QR</span>
@@ -1017,8 +1028,8 @@ export default function QRPaymentModal({
 
                   <button
                     type="submit"
-                    disabled={submitting}
-                    className="type-button w-full h-11 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs sm:text-sm font-semibold transition shadow-xs cursor-pointer border-none disabled:opacity-50 flex items-center justify-center gap-2"
+                    disabled={submitting || !hasOrder}
+                    className="type-button w-full h-11 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs sm:text-sm font-semibold transition shadow-xs cursor-pointer border-none disabled:opacity-45 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     {submitting ? (
                       <>

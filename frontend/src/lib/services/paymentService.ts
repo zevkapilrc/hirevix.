@@ -2,11 +2,9 @@
 
 import { auth } from "@/src/lib/firebase";
 
-const BACKEND_URL = (
-  process.env.NEXT_PUBLIC_BACKEND_URL ||
-  process.env.NEXT_PUBLIC_API_URL ||
-  (process.env.NODE_ENV === "production" ? "" : "http://127.0.0.1:8000")
-).replace(/\/+$/, "");
+// Always use same-origin Next.js API proxy (/api/payments/*) which forwards server-side via BACKEND_API_URL.
+// This eliminates browser CORS errors and preview-domain mismatches completely.
+const BACKEND_URL = "";
 
 export interface PaymentOrderResponse {
   payment_id: string;
@@ -173,11 +171,6 @@ export const paymentService = {
    * Plan price and seat multipliers are computed strictly on the backend.
    */
   async createPaymentOrder(planId: string, seats?: number): Promise<PaymentOrderResponse> {
-    if (!BACKEND_URL) {
-      throw new Error(
-        "Payment backend URL is not configured. Set NEXT_PUBLIC_API_URL or NEXT_PUBLIC_BACKEND_URL."
-      );
-    }
     const authHeaders = await getAuthHeaders();
     if (!authHeaders["Authorization"]) {
       throw new Error("Authentication required. Please sign in to proceed.");
