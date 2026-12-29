@@ -156,80 +156,121 @@ export default function QRPaymentModal({
     let cancelled = false;
     const plan = resolvePlanConfig(selectedPlanId);
     const amount = plan.price > 0 ? plan.price : 99;
-    const tempOrderId = `ORD-${Date.now().toString().slice(-6)}`;
-    const initialUpiUri = buildStandardUpiUri(
-      DEFAULT_MERCHANT_UPI,
-      DEFAULT_MERCHANT_NAME,
-      amount,
-      tempOrderId
-    );
-
-    const optimisticOrder: PaymentOrderResponse = {
-      payment_id: existingPayment?.payment_id || "PENDING_INIT",
-      order_id: existingPayment?.order_id || tempOrderId,
-      plan_id: plan.id,
-      plan_name: plan.name,
-      amount,
-      seats: 1,
-      currency: "INR",
-      upi_id: DEFAULT_MERCHANT_UPI,
-      business_name: DEFAULT_MERCHANT_NAME,
-      upi_uri: initialUpiUri,
-      payment_status: existingPayment?.payment_status || "pending",
-      verification_status: existingPayment?.verification_status || "pending",
-      action_required_note: existingPayment?.action_required_note,
-      created_at: new Date().toISOString(),
-    };
-
-    setOrder(optimisticOrder);
     setOrderError("");
     setIsSyncingBackend(true);
 
-    // Render clean unobstructed QR immediately without waiting for network
-    generateCleanUpiQr(initialUpiUri).then((url) => {
-      if (!cancelled && url) setQrDataUrl(url);
-    });
+    // Restore persisted UTR for this session if present
+    const ACTIVE_KEY = "hirevix_active_payment_order";
+    let savedSession: { order_id?: string; plan_id?: string; utr?: string } | null = null;
+    if (typeof window !== "undefined") {
+      try {
+        const raw = sessionStorage.getItem(ACTIVE_KEY);
+        if (raw) savedSession = JSON.parse(raw);
+      } catch {
+        // ignore storage error
+      }
+    }
 
-    // Concurrently load public merchant config & authenticated order
-    paymentService
-      .getPaymentConfig()
-      .then(async (cfg) => {
-        if (cancelled) return;
-        const cfgUpi = (cfg.upi_id || DEFAULT_MERCHANT_UPI).trim();
-        const cfgPayee = (cfg.payee_name || DEFAULT_MERCHANT_NAME).trim();
-        const cfgUri = buildStandardUpiUri(cfgUpi, cfgPayee, amount, tempOrderId);
-        setOrder((prev) =>
-          prev && prev.payment_id === "PENDING_INIT"
-            ? { ...prev, upi_id: cfgUpi, business_name: cfgPayee, upi_uri: cfgUri }
-            : prev
-        );
-        const cfgQr = await generateCleanUpiQr(cfgUri);
-        if (!cancelled && cfgQr) setQrDataUrl(cfgQr);
-      })
-      .catch(() => {
-        // Silent fallback to defaults already displayed
-      });
+    const urlOrderId =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search).get("order_id") || ""
+        : "";
+    const restoreId = (existingPayment?.payment_id || urlOrderId || savedSession?.order_id || "").trim();
 
-    const orderPromise = paymentService.createPaymentOrder(plan.id, 1);
-    pendingOrderPromiseRef.current = orderPromise;
+    if (savedSession?.utr && !utrNumber && (!restoreId || savedSession.order_id === restoreId)) {
+      setUtrNumber(savedSession.utr);
+    }
 
-    orderPromise
-      .then(async (res) => {
-        if (cancelled) return;
-        setOrder(res);
-        setIsSyncingBackend(false);
-        const liveUri =
-          res.upi_uri ||
-          buildStandardUpiUri(
-            res.upi_id || DEFAULT_MERCHANT_UPI,
-            res.business_name || DEFAULT_MERCHANT_NAME,
-            res.amount || amount,
-            res.order_id || tempOrderId
+    const hydrateOrderFromServer = async (resolved: PaymentOrderResponse) => {
+      if (cancelled) return;
+      const canonicalId = resolved.payment_id;
+      const normalized: PaymentOrderResponse = { ...resolved, order_id: canonicalId };
+      setOrder(normalized);
+      setIsSyncingBackend(false);
+      if (typeof window !== "undefined" && canonicalId) {
+        try {
+          sessionStorage.setItem(
+            ACTIVE_KEY,
+            JSON.stringify({
+              order_id: canonicalId,
+              plan_id: normalized.plan_id,
+              utr: utrNumber || savedSession?.utr || "",
+            })
           );
-        const freshUrl = await generateCleanUpiQr(liveUri);
-        if (!cancelled && freshUrl) setQrDataUrl(freshUrl);
-      })
-      .catch((err: any) => {
+          const u = new URL(window.location.href);
+          if (u.searchParams.get("order_id") !== canonicalId) {
+            u.searchParams.set("order_id", canonicalId);
+            window.history.replaceState({}, "", u.toString());
+          }
+        } catch {
+          // ignore
+        }
+      }
+      const liveUri =
+        normalized.upi_uri ||
+        buildStandardUpiUri(
+          normalized.upi_id || DEFAULT_MERCHANT_UPI,
+          normalized.business_name || DEFAULT_MERCHANT_NAME,
+          normalized.amount || amount,
+          canonicalId
+        );
+      const freshUrl = await generateCleanUpiQr(liveUri);
+      if (!cancelled && freshUrl) setQrDataUrl(freshUrl);
+    };
+
+    const initOrder = async () => {
+      // 1. If resubmitting an existingPayment or restoring a server order_id for the same plan, fetch it instead of creating a new one
+      if (restoreId && restoreId.startsWith("HVX-")) {
+        try {
+          const fetched = await paymentService.getPaymentDetails(restoreId);
+          if (
+            fetched &&
+            fetched.payment_id &&
+            (!fetched.plan_id || fetched.plan_id === plan.id || Boolean(existingPayment))
+          ) {
+            if (
+              fetched.payment_status === "submitted" ||
+              fetched.payment_status === "verified" ||
+              (fetched.payment_status as string) === "approved"
+            ) {
+              setSubmittedPayment(fetched);
+              setIsSyncingBackend(false);
+              return;
+            }
+            const cfg = await paymentService.getPaymentConfig().catch(() => null);
+            const upiId = (fetched.upi_id || cfg?.upi_id || DEFAULT_MERCHANT_UPI).trim();
+            const bizName = (cfg?.payee_name || DEFAULT_MERCHANT_NAME).trim();
+            await hydrateOrderFromServer({
+              payment_id: fetched.payment_id,
+              order_id: fetched.payment_id,
+              plan_id: fetched.plan_id || plan.id,
+              plan_name: fetched.selected_plan || plan.name,
+              amount: Number(fetched.amount || amount),
+              seats: fetched.seats || 1,
+              currency: fetched.currency || "INR",
+              upi_id: upiId,
+              business_name: bizName,
+              upi_uri: buildStandardUpiUri(upiId, bizName, Number(fetched.amount || amount), fetched.payment_id),
+              payment_status: fetched.payment_status,
+              verification_status: fetched.verification_status,
+              action_required_note: fetched.action_required_note,
+              screenshot_url: fetched.screenshot_url,
+              created_at: fetched.created_at || new Date().toISOString(),
+            });
+            return;
+          }
+        } catch {
+          // Fall through to create/reuse server order
+        }
+      }
+
+      // 2. Ask server to reuse pending order for this plan or create one authoritative HVX-... order
+      const orderPromise = paymentService.createPaymentOrder(plan.id, 1);
+      pendingOrderPromiseRef.current = orderPromise;
+      try {
+        const res = await orderPromise;
+        await hydrateOrderFromServer(res);
+      } catch (err: any) {
         if (cancelled) return;
         setIsSyncingBackend(false);
         const msg = err?.message || "Failed to initialize order.";
@@ -242,12 +283,69 @@ export default function QRPaymentModal({
         } else {
           setOrderError(msg);
         }
-      });
+      }
+    };
+
+    void initOrder();
 
     return () => {
       cancelled = true;
     };
   }, [isOpen, selectedPlanId, retryCount, existingPayment]);
+
+  // Persist typed UTR in sessionStorage and re-fetch server status on visibilitychange / focus (app switching)
+  useEffect(() => {
+    if (!isOpen || !order?.payment_id || typeof window === "undefined") return;
+    try {
+      sessionStorage.setItem(
+        "hirevix_active_payment_order",
+        JSON.stringify({
+          order_id: order.payment_id,
+          plan_id: order.plan_id,
+          utr: utrNumber,
+        })
+      );
+    } catch {
+      // ignore
+    }
+  }, [isOpen, order?.payment_id, order?.plan_id, utrNumber]);
+
+  useEffect(() => {
+    if (!isOpen || !order?.payment_id || typeof document === "undefined") return;
+    const refreshOnReturn = () => {
+      if (document.visibilityState === "hidden") return;
+      paymentService
+        .getPaymentDetails(order.payment_id)
+        .then((latest) => {
+          if (!latest) return;
+          if (
+            latest.payment_status === "submitted" ||
+            latest.payment_status === "verified" ||
+            (latest.payment_status as string) === "approved"
+          ) {
+            setSubmittedPayment(latest);
+          } else {
+            setOrder((prev) =>
+              prev
+                ? {
+                    ...prev,
+                    payment_status: latest.payment_status,
+                    verification_status: latest.verification_status,
+                    action_required_note: latest.action_required_note,
+                  }
+                : prev
+            );
+          }
+        })
+        .catch(() => {});
+    };
+    document.addEventListener("visibilitychange", refreshOnReturn);
+    window.addEventListener("focus", refreshOnReturn);
+    return () => {
+      document.removeEventListener("visibilitychange", refreshOnReturn);
+      window.removeEventListener("focus", refreshOnReturn);
+    };
+  }, [isOpen, order?.payment_id]);
 
   useEffect(() => {
     return () => {
@@ -319,9 +417,9 @@ export default function QRPaymentModal({
     e.preventDefault();
     if (!order) return;
 
-    const cleanUtr = utrNumber.trim();
-    if (!cleanUtr || cleanUtr.length < 6) {
-      toast.error("Enter a valid Transaction / UTR reference (minimum 6 characters).");
+    const cleanUtr = utrNumber.replace(/\s+/g, "");
+    if (!/^\d{12}$/.test(cleanUtr)) {
+      toast.error("Enter a valid 12-digit numeric UPI Transaction / UTR number.");
       return;
     }
 
@@ -337,22 +435,11 @@ export default function QRPaymentModal({
 
     try {
       setSubmitting(true);
-      let targetPaymentId = existingPayment?.payment_id || order.payment_id;
-
-      if (targetPaymentId === "PENDING_INIT" && pendingOrderPromiseRef.current) {
-        try {
-          const freshOrder = await pendingOrderPromiseRef.current;
-          if (freshOrder?.payment_id) targetPaymentId = freshOrder.payment_id;
-        } catch (err: any) {
-          toast.error(err?.message || "Please sign in before submitting payment proof.");
-          setSubmitting(false);
-          return;
-        }
-      }
-
-      if (targetPaymentId === "PENDING_INIT") {
-        const fresh = await paymentService.createPaymentOrder(activePlan.id, 1);
-        targetPaymentId = fresh.payment_id;
+      const targetPaymentId = (existingPayment?.payment_id || order.payment_id || "").trim();
+      if (!targetPaymentId) {
+        toast.error("Order is still initializing from the server. Please wait a moment and retry.");
+        setSubmitting(false);
+        return;
       }
 
       const res = await paymentService.submitPaymentProof(
@@ -362,6 +449,13 @@ export default function QRPaymentModal({
       );
 
       setSubmittedPayment(res.payment);
+      if (typeof window !== "undefined") {
+        try {
+          sessionStorage.removeItem("hirevix_active_payment_order");
+        } catch {
+          // ignore
+        }
+      }
       toast.success("Payment proof submitted for verification!");
     } catch (err: any) {
       toast.error(err?.message || "Failed to submit payment proof.");
@@ -623,21 +717,28 @@ export default function QRPaymentModal({
                   <a
                     href={
                       order?.upi_uri ||
-                      buildStandardUpiUri(
-                        order?.upi_id || DEFAULT_MERCHANT_UPI,
-                        order?.business_name || DEFAULT_MERCHANT_NAME,
-                        order?.amount ?? activePlan.price,
-                        `Hirevix ${activePlan.name}`
-                      )
+                      (order?.payment_id
+                        ? buildStandardUpiUri(
+                            order.upi_id || DEFAULT_MERCHANT_UPI,
+                            order.business_name || DEFAULT_MERCHANT_NAME,
+                            order.amount ?? activePlan.price,
+                            order.payment_id
+                          )
+                        : "#")
                     }
                     onClick={(e) => {
+                      if (!order?.payment_id) {
+                        e.preventDefault();
+                        toast.error("Please wait for your order ID to load before opening your UPI app.");
+                        return;
+                      }
                       const uri =
-                        order?.upi_uri ||
+                        order.upi_uri ||
                         buildStandardUpiUri(
-                          order?.upi_id || DEFAULT_MERCHANT_UPI,
-                          order?.business_name || DEFAULT_MERCHANT_NAME,
-                          order?.amount ?? activePlan.price,
-                          `Hirevix ${activePlan.name}`
+                          order.upi_id || DEFAULT_MERCHANT_UPI,
+                          order.business_name || DEFAULT_MERCHANT_NAME,
+                          order.amount ?? activePlan.price,
+                          order.payment_id
                         );
                       window.location.href = uri;
                       e.preventDefault();
@@ -657,8 +758,8 @@ export default function QRPaymentModal({
                   </button>
                 </div>
 
-                <p className="text-[10.5px] text-[#7E778B] m-0">
-                  Works with GPay · Paytm · PhonePe · BHIM · CRED · Any UPI App
+                <p className="text-[10.5px] text-[#7E778B] m-0 leading-snug">
+                  Some UPI apps decline deep links to personal IDs. Use <strong>Scan QR</strong> or <strong>Copy UPI ID</strong> above as a reliable fallback.
                 </p>
               </div>
             </div>
@@ -741,8 +842,10 @@ export default function QRPaymentModal({
                     type="text"
                     required
                     value={utrNumber}
-                    onChange={(e) => setUtrNumber(e.target.value)}
-                    placeholder="e.g. 424109876543 or UTR12345678"
+                    onChange={(e) => setUtrNumber(e.target.value.replace(/[^\d]/g, "").slice(0, 12))}
+                    inputMode="numeric"
+                    maxLength={12}
+                    placeholder="e.g. 424109876543 (12 digits)"
                     className="w-full h-10 px-3.5 rounded-xl border border-[#E6E1EC] bg-[#FAF8FC] focus:bg-[#FFFFFF] text-xs font-mono text-[#28252D] placeholder:text-[#7E778B] focus:outline-none focus:ring-2 focus:ring-[#5F4A8B]/20 focus:border-[#5F4A8B]"
                   />
                 </div>

@@ -86,35 +86,26 @@ def get_payment_business_name() -> str:
 
 def generate_payment_id(db: Session) -> str:
     """
-    Generate sequential/unique payment identifier.
+    Generate the single authoritative server-side payment & order identifier.
     Format: HVX-YYYYMMDD-000123
+    Used consistently across DB, UPI note, QR, UI, and Admin Console.
     """
     date_str = datetime.utcnow().strftime("%Y%m%d")
     prefix = f"HVX-{date_str}-"
-    
+
     # Count existing payments created today for a readable sequence number
     today_start = datetime.utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
     count_today = db.query(Payment).filter(Payment.created_at >= today_start).count()
     seq_number = count_today + 1
-    
+
     candidate = f"{prefix}{seq_number:06d}"
-    
-    # Ensure collision-free
-    while db.query(Payment).filter_by(payment_id=candidate).first():
+
+    # Ensure collision-free across both payment_id and order_id
+    while db.query(Payment).filter((Payment.payment_id == candidate) | (Payment.order_id == candidate)).first():
         seq_number += 1
         candidate = f"{prefix}{seq_number:06d}"
-        
+
     return candidate
-
-
-def generate_order_id() -> str:
-    """
-    Generate unique order identifier for UPI transaction reference.
-    Format: ORD-YYYYMMDD-XXXXXX
-    """
-    date_str = datetime.utcnow().strftime("%Y%m%d")
-    random_hex = uuid.uuid4().hex[:6].upper()
-    return f"ORD-{date_str}-{random_hex}"
 
 
 def build_upi_payment_uri(upi_id: str, business_name: str, amount: float, order_id: str) -> str:
@@ -249,8 +240,7 @@ class PaymentService:
         now = datetime.utcnow()
         expiry_at = now + timedelta(hours=2)
 
-        # Prevent duplicate orders from accidental double-clicks or retries within 15 minutes
-        recent_threshold = now - timedelta(minutes=15)
+        # Reuse any unexpired pending/initiated order for the same user, plan & seats
         existing_order = (
             db.query(Payment)
             .filter(
@@ -259,17 +249,20 @@ class PaymentService:
                 Payment.payment_status.in_(["initiated", "pending"]),
                 Payment.transaction_reference.is_(None),
                 Payment.seats == validated_seats,
-                Payment.created_at >= recent_threshold,
             )
             .order_by(Payment.created_at.desc())
             .first()
         )
-        if existing_order:
+        if existing_order and (not existing_order.expiry_at or existing_order.expiry_at > now):
+            canonical_order_id = existing_order.payment_id
+            if existing_order.order_id != canonical_order_id:
+                existing_order.order_id = canonical_order_id
+                db.commit()
             upi_uri = build_upi_payment_uri(
                 upi_id=config.upi_id,
                 business_name=config.payee_name,
                 amount=float(existing_order.amount),
-                order_id=existing_order.order_id,
+                order_id=canonical_order_id,
             )
             is_annual = (
                 "950" in str(existing_order.plan_id)
@@ -279,7 +272,7 @@ class PaymentService:
             )
             return {
                 "payment_id": existing_order.payment_id,
-                "order_id": existing_order.order_id,
+                "order_id": canonical_order_id,
                 "plan_id": existing_order.plan_id,
                 "plan_name": existing_order.selected_plan,
                 "billing_interval": "yearly" if is_annual else "monthly",
@@ -298,9 +291,9 @@ class PaymentService:
                 "created_at": existing_order.created_at.isoformat() if existing_order.created_at else now.isoformat(),
             }
 
-        # Generate unique IDs
+        # Generate ONE authoritative server-side ID for both payment_id and order_id
         payment_id = generate_payment_id(db)
-        order_id = generate_order_id()
+        order_id = payment_id
         merchant_upi_id = config.upi_id
         business_name = config.payee_name
 
@@ -388,20 +381,21 @@ class PaymentService:
         and transitions payment to 'submitted' / 'pending'.
         """
         # Row-level lock on PostgreSQL (no-op on SQLite) to prevent concurrent double-approval races
+        clean_payment_id = str(payment_id or "").strip()
         payment = (
             db.query(Payment)
-            .filter_by(payment_id=payment_id)
+            .filter_by(payment_id=clean_payment_id)
             .with_for_update()
             .first()
         )
         if not payment:
             # Fallback to search by order_id
-            payment = db.query(Payment).filter_by(order_id=payment_id).first()
+            payment = db.query(Payment).filter_by(order_id=clean_payment_id).first()
 
         if not payment:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail=f"Payment order '{payment_id}' not found."
+                detail=f"Payment order '{clean_payment_id}' not found."
             )
 
         # Ensure user owns this payment or is admin
@@ -427,20 +421,31 @@ class PaymentService:
                 detail="This payment order has expired. Please initiate a fresh order from pricing."
             )
 
-        clean_utr = str(transaction_reference).strip()
-        if not clean_utr or len(clean_utr) < 6:
+        clean_utr = re.sub(r"\s+", "", str(transaction_reference or ""))
+        if not re.fullmatch(r"\d{12}", clean_utr):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Please enter a valid Transaction / UTR reference number (at least 6 characters)."
-            )
-        if len(clean_utr) > 64:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Transaction reference exceeds maximum length of 64 characters."
+                detail="Please enter a valid 12-digit numeric UPI Transaction / UTR reference number."
             )
 
-        # Enforce mandatory transaction screenshot receipt
+        # Idempotent retry: if this exact order was already submitted with the same UTR and no new file, return success
         has_new_screenshot = screenshot_file is not None and bool(screenshot_file.filename)
+        if (
+            payment.payment_status == "submitted"
+            and payment.transaction_reference == clean_utr
+            and not has_new_screenshot
+        ):
+            return {
+                "payment_id": payment.payment_id,
+                "order_id": payment.payment_id,
+                "transaction_reference": payment.transaction_reference,
+                "payment_status": payment.payment_status,
+                "verification_status": payment.verification_status,
+                "screenshot_url": payment.screenshot_url,
+                "message": "Your payment proof has already been submitted and is awaiting verification.",
+            }
+
+        # Enforce mandatory transaction screenshot receipt
         if not has_new_screenshot and not payment.screenshot_path:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,

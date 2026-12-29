@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -64,6 +64,41 @@ export default function PricingPage() {
   const handleUpgrade = (planId: string = "PRO_99") => {
     setTargetPlanId(planId);
     setIsPaymentModalOpen(true);
+  };
+
+  // Restore payment modal after reload / UPI app switch if ?order_id=... is present in URL
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const urlOrderId = params.get("order_id");
+    if (urlOrderId && urlOrderId.startsWith("HVX-")) {
+      try {
+        const raw = sessionStorage.getItem("hirevix_active_payment_order");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed?.plan_id) setTargetPlanId(parsed.plan_id);
+        }
+      } catch {
+        // ignore storage errors
+      }
+      setIsPaymentModalOpen(true);
+    }
+  }, []);
+
+  const handleClosePaymentModal = () => {
+    setIsPaymentModalOpen(false);
+    if (typeof window !== "undefined") {
+      try {
+        sessionStorage.removeItem("hirevix_active_payment_order");
+        const u = new URL(window.location.href);
+        if (u.searchParams.has("order_id")) {
+          u.searchParams.delete("order_id");
+          window.history.replaceState({}, "", u.toString());
+        }
+      } catch {
+        // ignore
+      }
+    }
   };
 
   const COMPARISON_CATEGORIES: ComparisonCategory[] = [
@@ -772,7 +807,7 @@ export default function PricingPage() {
         {/* Payment Modal */}
         <QRPaymentModal
           isOpen={isPaymentModalOpen}
-          onClose={() => setIsPaymentModalOpen(false)}
+          onClose={handleClosePaymentModal}
           defaultPlanId={targetPlanId}
           onSuccess={() => router.push("/dashboard/payments")}
         />

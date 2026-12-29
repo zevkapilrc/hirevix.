@@ -1043,7 +1043,11 @@ async def view_payment_proof_image_admin(
     if not payment:
         raise HTTPException(status_code=404, detail=f"Payment record '{payment_id}' not found")
 
-    if not payment.screenshot_path or not os.path.exists(payment.screenshot_path):
+    if not payment.screenshot_path:
+        raise HTTPException(status_code=404, detail="No screenshot proof file attached to this payment record.")
+
+    is_blob = payment.screenshot_path.startswith(("http://", "https://"))
+    if not is_blob and not os.path.exists(payment.screenshot_path):
         raise HTTPException(status_code=404, detail="No screenshot proof file attached to this payment record.")
 
     client_ip = request.client.host if request.client else "unknown"
@@ -1052,6 +1056,16 @@ async def view_payment_proof_image_admin(
         f"Admin streamed screenshot proof image for transaction {payment.payment_id} (UTR: {payment.transaction_reference})",
         ip_address=client_ip, user_agent=request.headers.get("user-agent")
     )
+
+    if is_blob:
+        from fastapi.responses import Response
+        from ..services.blob_storage import fetch_private_blob
+        content, content_type = await fetch_private_blob(payment.screenshot_path)
+        return Response(
+            content=content,
+            media_type=content_type or "application/octet-stream",
+            headers={"Cache-Control": "private, max-age=300"},
+        )
 
     ext = os.path.splitext(payment.screenshot_path)[1].lower()
     media_types = {

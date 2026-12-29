@@ -95,10 +95,10 @@ export function BillingWorkspace() {
   const handleResubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedPayment) return;
-    const cleanUtr = newUtr.trim();
-    if (!cleanUtr || cleanUtr.length < 6) {
+    const cleanUtr = newUtr.replace(/\s+/g, "");
+    if (!/^\d{12}$/.test(cleanUtr)) {
       toast.error(
-        "Please enter a valid Transaction / UTR reference (at least 6 characters)."
+        "Please enter a valid 12-digit numeric UPI Transaction / UTR reference number."
       );
       return;
     }
