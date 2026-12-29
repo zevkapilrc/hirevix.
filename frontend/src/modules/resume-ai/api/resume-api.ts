@@ -830,7 +830,6 @@ export async function getAnalysisById(analysisId: string, authToken?: string): P
         cleanId,
         `hirevix_analysis_${cleanId}`,
         `hirevix_analysis_${analysisId}`,
-        "hirevix_analysis_latest",
       ];
       for (const key of candidateKeys) {
         const cached = localStorage.getItem(key);
@@ -841,9 +840,7 @@ export async function getAnalysisById(analysisId: string, authToken?: string): P
               parsed &&
               (parsed.analysisId === analysisId ||
                 parsed.analysisId === cleanId ||
-                parsed.resumeId === analysisId ||
-                String(parsed.analysisId).includes(cleanId) ||
-                (key === "hirevix_analysis_latest" && (parsed.analysisId || parsed.overallScore || parsed.scores)))
+                parsed.resumeId === analysisId)
             ) {
               return { success: true, status: 200, data: parsed };
             }
