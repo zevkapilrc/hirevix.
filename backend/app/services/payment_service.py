@@ -57,8 +57,44 @@ def validate_proof_magic_bytes(content: bytes, ext: str) -> bool:
     return False
 
 
+def dispatch_payment_notification(
+    db: Session,
+    user_id: int,
+    event_type: str,
+    title: str,
+    message: str,
+    action_url: str = "/billing",
+    payment_id: Optional[str] = None,
+    priority: str = "HIGH",
+) -> None:
+    """Persists a real in-app notification in the notifications table for the user's verified UID."""
+    try:
+        from ..models.user import User
+        from .notification_service import NotificationService
+
+        user = db.query(User).filter(User.id == user_id).first()
+        notif_uid = str(user.firebase_uid or user.id) if user else str(user_id)
+        NotificationService.create_and_dispatch(
+            db=db,
+            user_id=notif_uid,
+            category="BILLING",
+            event_type=event_type,
+            title=title,
+            message=message,
+            action_url=action_url,
+            priority=priority,
+            channels=["IN_APP"],
+            source_event_id=f"{event_type}:{payment_id}" if payment_id else None,
+            related_entity_type="payment",
+            related_entity_id=payment_id,
+            bypass_quiet_hours=True,
+        )
+    except Exception as exc:
+        logger.warning(f"[PaymentNotification] Failed to persist notification for user_id={user_id}: {exc}")
+
+
 def dispatch_notification_safe(user_id: int, message: str):
-    """Safely dispatches an in-app/push notification to candidate without blocking transaction."""
+    """Legacy safe notification helper (kept for compatibility)."""
     try:
         import asyncio
         from .notifications import send_notification
@@ -814,7 +850,7 @@ class PaymentService:
             target_id=payment.payment_id,
             details=(
                 f"Admin {admin_email} approved payment of ₹{payment.amount} ({payment.seats or 1} seats) "
-                f"for {payment.user_email}. Subscription {sub_id} SCHEDULED for {scheduled_ist_label} "
+                f"for {payment.user_email}. Subscription {sub_id} ACTIVE immediately "
                 f"(expires {expiry_ist_label})."
             ),
             metadata_json={
@@ -824,8 +860,7 @@ class PaymentService:
                 "sub_id": sub_id,
                 "utr": payment.transaction_reference,
                 "status": sub_status,
-                "scheduled_activation_at": started_at.isoformat(),
-                "scheduled_activation_ist": scheduled_ist_label,
+                "started_at": started_at.isoformat(),
                 "expires_at": expires_at.isoformat(),
                 "expires_at_ist": expiry_ist_label,
             }
@@ -836,10 +871,19 @@ class PaymentService:
         db.refresh(payment)
         db.refresh(subscription)
 
-        # Dispatch real in-app notification to candidate
-        dispatch_notification_safe(
-            payment.user_id,
-            f"Payment Approved! Your {payment.selected_plan} subscription (Order: {payment.order_id}) is scheduled to activate on {scheduled_ist_label} and runs until {expiry_ist_label}."
+        # Persist real in-app notification to candidate (visible immediately in Bell / Notifications)
+        dispatch_payment_notification(
+            db=db,
+            user_id=payment.user_id,
+            event_type="PAYMENT_APPROVED",
+            title=f"Pro Activated: {payment.selected_plan}",
+            message=(
+                f"Your payment (Order: {payment.order_id}) has been approved! "
+                f"All Pro features are now unlocked until {expiry_ist_label}."
+            ),
+            action_url="/billing",
+            payment_id=payment.payment_id,
+            priority="HIGH",
         )
 
         # Dispatch verified Pro activation email via Resend
@@ -850,7 +894,7 @@ class PaymentService:
                     to_email=payment.user_email,
                     template_name="payment_approved",
                     context={
-                        "name": payment.user_email.split("@")[0],
+                        "name": payment.user_name or payment.user_email.split("@")[0],
                         "order_id": payment.order_id,
                         "plan": payment.selected_plan,
                         "amount": f"{payment.amount:.0f}",

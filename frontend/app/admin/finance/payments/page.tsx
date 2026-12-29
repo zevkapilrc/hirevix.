@@ -136,13 +136,16 @@ export default function FinancePaymentsPage() {
     try {
       if (mode === "verify") {
         await adminService.verifyPayment(id, note || "Payment UTR & receipt verified.");
-        toast.success("Payment verified and Pro access activated.");
+        toast.success("Payment approved! Pro is now active and visible in Verified records.");
+        setStatusFilter("VERIFIED");
       } else if (mode === "request_info") {
         await adminService.requestPaymentInfo(id, note);
         toast.success("Clarification request logged for candidate.");
+        setStatusFilter("ACTION_REQUIRED");
       } else {
         await adminService.rejectPayment(id, note);
         toast.success("Payment submission rejected.");
+        setStatusFilter("REJECTED");
       }
       setSelectedPayment(null);
       setAuditNote("");

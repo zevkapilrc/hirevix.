@@ -16,9 +16,10 @@ import {
   RefreshCw,
   Download,
   Lock,
+  Crown,
 } from "lucide-react";
 import toast from "react-hot-toast";
-import { paymentService, PaymentOrderResponse } from "@/src/lib/services/paymentService";
+import { paymentService, PaymentOrderResponse, SubscriptionStatusResult } from "@/src/lib/services/paymentService";
 import { resolvePlanConfig } from "@/src/lib/constants/plans";
 import { useModalScrollLock } from "@/src/modules/builder/hooks/useModalScrollLock";
 
@@ -88,6 +89,7 @@ export default function QRPaymentModal({
     existingPayment?.plan_id || defaultPlanId
   );
   const [order, setOrder] = useState<PaymentOrderResponse | null>(null);
+  const [alreadyProInfo, setAlreadyProInfo] = useState<SubscriptionStatusResult | null>(null);
   const [isSyncingBackend, setIsSyncingBackend] = useState<boolean>(false);
   const [orderError, setOrderError] = useState<string>("");
   const [retryCount, setRetryCount] = useState<number>(0);
@@ -256,6 +258,22 @@ export default function QRPaymentModal({
     };
 
     const initOrder = async () => {
+      // 0. If user is already an active Pro member (and not viewing an existing historical payment), never open QR or create a duplicate order
+      if (!existingPayment) {
+        try {
+          const subStatus = await paymentService.getSubscriptionStatus();
+          if (!cancelled && subStatus?.is_pro) {
+            setAlreadyProInfo(subStatus);
+            setIsSyncingBackend(false);
+            clearActiveOrder();
+            return;
+          }
+        } catch {
+          // Continue to normal order check if status check fails transiently
+        }
+      }
+      if (!cancelled) setAlreadyProInfo(null);
+
       // 1. If resubmitting an existingPayment or restoring a server order_id for the same plan, fetch it instead of creating a new one
       if (restoreId && restoreId.startsWith("HVX-")) {
         try {
@@ -582,8 +600,52 @@ export default function QRPaymentModal({
           </div>
         </div>
 
-        {/* ── SUBMITTED CONFIRMATION VIEW (SINGLE COMPACT CARD) ── */}
-        {submittedPayment ? (
+        {/* ── ALREADY A PRO MEMBER VIEW (NO QR, NO DUPLICATE ORDER) ── */}
+        {alreadyProInfo?.is_pro ? (
+          <div data-testid="already-pro-card" className="p-6 sm:p-8 text-center space-y-5 bg-[#FFFFFF]">
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#F9D45B] via-[#D4A017] to-[#A16207] text-[#1E1136] flex items-center justify-center mx-auto shadow-[0_8px_24px_rgba(212,160,23,0.35)]">
+              <Crown size={28} className="fill-current" />
+            </div>
+            <div className="space-y-1.5">
+              <span className="type-tech-label inline-block px-3 py-0.5 rounded-full text-[10.5px] uppercase tracking-wider bg-[#FEF8D4] text-[#92621A] border border-[#EDE3AE] font-semibold">
+                Pro Active
+              </span>
+              <h2 className="type-section-heading text-lg sm:text-xl font-semibold text-[#28252D] m-0">
+                You&apos;re already a Pro Member!
+              </h2>
+              <p className="type-body text-xs text-[#575163] max-w-md mx-auto m-0">
+                Your <strong>{alreadyProInfo.plan_id || "Hirevix Pro"}</strong> membership is active and all Pro features are unlocked. No additional payment or QR scan is needed.
+              </p>
+              {alreadyProInfo.subscription?.expires_at && (
+                <p className="text-[11px] font-mono text-[#7E778B] m-0">
+                  Valid until: {new Date(alreadyProInfo.subscription.expires_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+                </p>
+              )}
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  router.push("/billing");
+                }}
+                className="type-button px-5 py-2.5 rounded-xl bg-[#5F4A8B] hover:bg-[#49376F] text-white text-xs font-semibold transition cursor-pointer border-none"
+              >
+                Manage Subscription
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  router.push("/dashboard");
+                }}
+                className="type-button px-4 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E1EC] text-[#575163] hover:text-[#28252D] text-xs font-semibold transition cursor-pointer"
+              >
+                Go to Dashboard
+              </button>
+            </div>
+          </div>
+        ) : submittedPayment ? (
           <div className="p-6 sm:p-8 text-center space-y-5 bg-[#FFFFFF]">
             <div className="w-12 h-12 rounded-2xl bg-[#FEF8D4] text-[#49376F] border border-[#EDE3AE] flex items-center justify-center mx-auto">
               <Clock size={24} />

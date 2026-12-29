@@ -25,9 +25,11 @@ import {
   Upload01Icon,
   User02Icon,
 } from "@hugeicons/core-free-icons";
+import { Crown } from "lucide-react";
 import { useFirebaseAuth } from "@/src/context/FirebaseAuthContext";
 import { useAuthStore } from "@/src/store/useAuthStore";
 import { useNotificationStore } from "@/src/store/useNotificationStore";
+import { paymentService, SubscriptionStatusResult } from "@/src/lib/services/paymentService";
 import { AnimatedMenuSwitch } from "@/src/components/ui/AnimatedMenuSwitch";
 import {
   getPrimaryNavigationItems,
@@ -88,6 +90,24 @@ export function MobileBottomNav() {
   const unreadCount = useNotificationStore((s) => s.unreadCount || 0);
 
   const [moreSheetOpen, setMoreSheetOpen] = useState(false);
+  const [subInfo, setSubInfo] = useState<SubscriptionStatusResult | null>(null);
+
+  useEffect(() => {
+    if (!user?.uid && !authStoreUser) {
+      setSubInfo(null);
+      return;
+    }
+    let mounted = true;
+    paymentService
+      .getSubscriptionStatus()
+      .then((res) => {
+        if (mounted) setSubInfo(res);
+      })
+      .catch(() => {});
+    return () => {
+      mounted = false;
+    };
+  }, [moreSheetOpen, user?.uid, authStoreUser]);
   const [uploadSheetOpen, setUploadSheetOpen] = useState(false);
   const [latestScan, setLatestScan] = useState<{ score: number; role: string } | null>(null);
   const isAuthenticated = Boolean(user || authStoreUser);
@@ -558,17 +578,38 @@ export function MobileBottomNav() {
                   </svg>
 
                   <div className="relative z-10 flex items-center gap-3.5 min-w-0">
-                    {photoURL ? (
-                      <img
-                        src={photoURL}
-                        alt={displayName}
-                        className="w-12 h-12 rounded-full object-cover ring-2 ring-white/40 shadow-md shrink-0"
-                      />
-                    ) : (
-                      <div className="w-12 h-12 rounded-full bg-white/15 border border-white/30 text-white font-semibold text-base flex items-center justify-center shrink-0">
-                        {initials || "U"}
-                      </div>
-                    )}
+                    <div className="relative shrink-0">
+                      {photoURL ? (
+                        <img
+                          src={photoURL}
+                          alt={displayName}
+                          className={`w-12 h-12 rounded-full object-cover shadow-md shrink-0 ${
+                            subInfo?.is_pro
+                              ? "ring-2 ring-[#F5C542] shadow-[0_0_14px_rgba(245,197,66,0.5)]"
+                              : "ring-2 ring-white/40"
+                          }`}
+                        />
+                      ) : (
+                        <div
+                          className={`w-12 h-12 rounded-full bg-white/15 border text-white font-semibold text-base flex items-center justify-center shrink-0 ${
+                            subInfo?.is_pro
+                              ? "border-[#F5C542] ring-2 ring-[#F5C542]/50 shadow-[0_0_14px_rgba(245,197,66,0.45)]"
+                              : "border-white/30"
+                          }`}
+                        >
+                          {initials || "U"}
+                        </div>
+                      )}
+                      {subInfo?.is_pro && (
+                        <span
+                          title="Pro Member"
+                          data-testid="hub-avatar-pro-badge"
+                          className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-gradient-to-br from-[#F9D45B] via-[#D4A017] to-[#9A6B06] text-[#1E1136] ring-2 ring-[#1E1136] flex items-center justify-center shadow-md"
+                        >
+                          <Crown className="w-2.5 h-2.5 fill-current" />
+                        </span>
+                      )}
+                    </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="type-section-heading text-[15px] font-semibold text-white truncate">
@@ -583,10 +624,21 @@ export function MobileBottomNav() {
                       <p className="type-body text-[11.5px] text-white/80 m-0 truncate mt-0.5">
                         {email || "Open Master Profile & settings"}
                       </p>
-                      <span className="inline-flex items-center gap-1 mt-1 text-[10px] font-semibold text-[#F9D45B] tracking-wide">
-                        <HugeiconsIcon icon={ShieldEnergyIcon} size={11} />
-                        Verified Account
-                      </span>
+                      <div className="flex items-center gap-1.5 mt-1 flex-wrap">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#F9D45B] tracking-wide">
+                          <HugeiconsIcon icon={ShieldEnergyIcon} size={11} />
+                          Verified Account
+                        </span>
+                        {subInfo?.is_pro && (
+                          <span
+                            data-testid="hub-pro-pill"
+                            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-gradient-to-r from-[#F9D45B] via-[#D4A017] to-[#A16207] text-[#1E1136] text-[9.5px] font-bold tracking-wider uppercase shadow-[0_2px_8px_rgba(245,197,66,0.4)]"
+                          >
+                            <Crown className="w-2.5 h-2.5 fill-current" />
+                            PRO
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
                   <div className="relative z-10 w-8 h-8 rounded-full bg-white/12 border border-white/25 group-hover:bg-white group-hover:border-white flex items-center justify-center shrink-0 transition-colors">
