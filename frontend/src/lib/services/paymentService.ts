@@ -146,20 +146,6 @@ async function getAuthHeaders(): Promise<Record<string, string>> {
         }
       }
     }
-
-    // 3. User metadata hints for request correlation
-    try {
-      const stored = localStorage.getItem("auth-storage");
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        if (parsed?.state?.user?.email) {
-          headers["x-user-email"] = parsed.state.user.email;
-        }
-        if (parsed?.state?.user?.name || parsed?.state?.user?.displayName) {
-          headers["x-user-name"] = parsed.state.user.name || parsed.state.user.displayName;
-        }
-      }
-    } catch {}
   }
 
   return headers;

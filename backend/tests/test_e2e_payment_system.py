@@ -313,6 +313,59 @@ class TestE2EPaymentSystem(unittest.TestCase):
             403,
         )
 
+        # Spoofed x-user-email / x-user-name headers WITHOUT token MUST be rejected (401)
+        spoofed_headers = {
+            "x-user-email": "candidate_a@hirevix.ai",
+            "x-user-name": "Spoofed Admin",
+        }
+        self.assertEqual(
+            self.client.post("/api/payments/create", json={"plan_id": "PRO_99"}, headers=spoofed_headers).status_code,
+            401,
+        )
+        self.assertEqual(
+            self.client.get("/api/payments/my", headers=spoofed_headers).status_code,
+            401,
+        )
+        self.assertEqual(
+            self.client.get(f"/api/payments/{p_id}", headers=spoofed_headers).status_code,
+            401,
+        )
+        self.assertEqual(
+            self.client.get(f"/api/payments/{p_id}/proof", headers=spoofed_headers).status_code,
+            401,
+        )
+
+        # Spoofed x-user-email header WITH Candidate B's valid token CANNOT access Candidate A's order/proof (403)
+        b_spoofed = {
+            "Authorization": f"Bearer {self.token_b}",
+            "x-user-email": "candidate_a@hirevix.ai",
+            "x-user-name": "Candidate A",
+        }
+        self.assertEqual(self.client.get(f"/api/payments/{p_id}", headers=b_spoofed).status_code, 403)
+        self.assertEqual(self.client.get(f"/api/payments/{p_id}/proof", headers=b_spoofed).status_code, 403)
+        self.assertEqual(
+            self.client.post(
+                "/api/payments/submit-json",
+                json={"payment_id": p_id, "transaction_reference": "424109878888"},
+                headers=b_spoofed,
+            ).status_code,
+            403,
+        )
+
+        # No token at all MUST be rejected on order creation/list/detail/proof
+        self.assertEqual(self.client.post("/api/payments/create", json={"plan_id": "PRO_99"}).status_code, 401)
+        self.assertEqual(self.client.get("/api/payments/my").status_code, 401)
+        self.assertEqual(self.client.get(f"/api/payments/{p_id}").status_code, 401)
+
+        # Spoofed admin email header CANNOT access admin payment queue (401)
+        self.assertEqual(
+            self.client.get(
+                "/api/admin/payments",
+                headers={"x-user-email": "admin@hirevix.ai", "x-user-name": "Admin"},
+            ).status_code,
+            401,
+        )
+
         # Candidate A tries to approve their own order
         res_self_approve = self.client.post(
             f"/api/admin/payments/{p_id}/approve",

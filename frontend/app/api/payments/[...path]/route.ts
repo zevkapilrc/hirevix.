@@ -38,10 +38,6 @@ async function proxyPaymentRequest(
   const forwardHeaders = new Headers();
   const auth = req.headers.get("authorization");
   if (auth) forwardHeaders.set("authorization", auth);
-  const userEmail = req.headers.get("x-user-email");
-  if (userEmail) forwardHeaders.set("x-user-email", userEmail);
-  const userName = req.headers.get("x-user-name");
-  if (userName) forwardHeaders.set("x-user-name", userName);
   const contentType = req.headers.get("content-type");
   if (contentType) forwardHeaders.set("content-type", contentType);
   const accept = req.headers.get("accept");

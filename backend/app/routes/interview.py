@@ -242,7 +242,6 @@ async def generate_live_turn(
     difficulty: str = Body("Adaptive"),
     focus_areas: Optional[List[str]] = Body(None),
     authorization: Optional[str] = Header(None),
-    x_user_email: Optional[str] = Header(None, alias="x-user-email"),
     db: Session = Depends(get_db),
 ):
     """
@@ -250,8 +249,8 @@ async def generate_live_turn(
     Challenges weak reasoning, asks scale follow-ups, and adjusts difficulty.
     Enforces server-side interview attempt entitlement (1/day for Free, unlimited for Pro).
     """
-    user = resolve_user_from_request(db, authorization=authorization, x_user_email=x_user_email)
-    ident = str(user.id) if user and user.id else (x_user_email or "guest_candidate")
+    user = resolve_user_from_request(db, authorization=authorization)
+    ident = str(user.id) if user and user.id else "guest_candidate"
     
     # Strict server-side check
     enforce_entitlement(db, user, "interview_attempts", user_identifier=ident)
@@ -736,12 +735,11 @@ def get_interview_quiz(
     mode: str = Query("daily", description="Quiz mode"),
     count: int = Query(5, description="Number of questions"),
     authorization: Optional[str] = Header(None),
-    x_user_email: Optional[str] = Header(None, alias="x-user-email"),
     db: Session = Depends(get_db),
 ):
     """Fetches situational and technical quiz questions with option breakdowns and entitlement check."""
-    user = resolve_user_from_request(db, authorization=authorization, x_user_email=x_user_email)
-    ident = str(user.id) if user and user.id else (x_user_email or "guest_candidate")
+    user = resolve_user_from_request(db, authorization=authorization)
+    ident = str(user.id) if user and user.id else "guest_candidate"
 
     enforce_entitlement(db, user, "interview_attempts", user_identifier=ident)
     quizzes = interview_intelligence_engine.generate_quiz(mode=mode, count=count)
@@ -858,14 +856,13 @@ def evaluate_answer(
 async def get_interview_elevenlabs_signed_url(
     agent_id: Optional[str] = Body(None, embed=True),
     authorization: Optional[str] = Header(None),
-    x_user_email: Optional[str] = Header(None, alias="x-user-email"),
     db: Session = Depends(get_db),
 ):
     """
     Issues an authenticated ElevenLabs Conversational AI signed URL without exposing API keys.
     """
-    user = resolve_user_from_request(db, authorization=authorization, x_user_email=x_user_email)
-    ident = str(user.id) if user and user.id else (x_user_email or "guest_candidate")
+    user = resolve_user_from_request(db, authorization=authorization)
+    ident = str(user.id) if user and user.id else "guest_candidate"
     return await elevenlabs_service.get_conversational_signed_url(
         agent_id=agent_id,
         user_identifier=ident,

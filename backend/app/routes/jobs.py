@@ -179,7 +179,6 @@ async def search_jobs(
     page: int = Query(1, ge=1, description="Page number"),
     limit: int = Query(20, ge=1, le=50, description="Results per page"),
     authorization: Optional[str] = Header(None),
-    x_user_email: Optional[str] = Header(None, alias="x-user-email"),
     db: Session = Depends(get_db),
 ):
     """Search marketplace jobs across all 6 providers with high-volume discovery, multi-country routing, and filtering."""
@@ -438,7 +437,6 @@ class SavedJobPayload(BaseModel):
 async def get_saved_jobs(
     userId: str = Query("default_user"),
     authorization: Optional[str] = Header(None),
-    x_user_email: Optional[str] = Header(None),
     db: Session = Depends(get_db),
 ):
     """Get all saved jobs for a specific user with DB persistence and in-memory fallback."""
@@ -506,7 +504,6 @@ async def get_saved_jobs(
 async def save_job(
     payload: SavedJobPayload,
     authorization: Optional[str] = Header(None),
-    x_user_email: Optional[str] = Header(None),
     db: Session = Depends(get_db),
 ):
     """Save a job to user's saved list with duplicate prevention and DB persistence."""
@@ -587,7 +584,6 @@ async def delete_saved_job(
     job_id: str,
     userId: str = Query("default_user"),
     authorization: Optional[str] = Header(None),
-    x_user_email: Optional[str] = Header(None),
     db: Session = Depends(get_db),
 ):
     """Remove a job from user's saved list."""
