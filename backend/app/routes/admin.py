@@ -2550,17 +2550,28 @@ async def get_finance_payments(
     records = query.order_by(Payment.created_at.desc()).all()
     return [
         {
+            "id": p.payment_id,
             "payment_id": p.payment_id,
             "order_id": p.order_id,
+            "user_id": str(p.user_id) if p.user_id is not None else None,
             "user_email": p.user_email,
             "user_name": p.user_name,
             "amount": p.amount,
             "currency": p.currency or "INR",
             "plan_id": p.plan_id or p.selected_plan,
+            "selected_plan": p.selected_plan or p.plan_id,
+            "payment_method": p.payment_method or "UPI",
+            "upi_id": p.upi_id,
             "payment_status": p.payment_status,
             "verification_status": p.verification_status,
             "transaction_reference": p.transaction_reference,
+            "screenshot_url": f"/api/admin/payments/{p.payment_id}/proof-image" if (p.screenshot_path or p.screenshot_url) else None,
+            "has_proof": bool(p.screenshot_path or p.screenshot_url),
             "admin_note": p.admin_note,
+            "action_required_note": p.action_required_note,
+            "verified_by": p.verified_by,
+            "verified_at": p.verified_at.isoformat() if p.verified_at else None,
+            "submitted_at": p.submitted_at.isoformat() if getattr(p, "submitted_at", None) else None,
             "created_at": p.created_at.isoformat() if p.created_at else None,
             "updated_at": p.updated_at.isoformat() if p.updated_at else None,
         }
@@ -2598,12 +2609,45 @@ async def activate_candidate_subscription(
         user = db.query(User).filter(User.id == int(raw_identifier)).first()
     if not user:
         user = db.query(User).filter(User.firebase_uid == raw_identifier).first()
+    if not user and "@" in clean_email:
+        # Fallback 1: Master profile email
+        try:
+            from ..models.master_profile import UserMasterProfile
+            mp = db.query(UserMasterProfile).filter(func.lower(UserMasterProfile.email) == clean_email).first()
+            if mp and mp.user_id:
+                user = db.query(User).filter(User.id == mp.user_id).first()
+        except Exception:
+            pass
+    if not user and "@" in clean_email:
+        # Fallback 2: Payment record email
+        p_match = db.query(Payment).filter(func.lower(Payment.user_email) == clean_email).order_by(Payment.created_at.desc()).first()
+        if p_match and p_match.user_id:
+            user = db.query(User).filter(User.id == p_match.user_id).first()
+    if not user and "@" in clean_email:
+        # Fallback 3: Firebase Admin lookup for real Google/OAuth users not yet synced to DB
+        try:
+            from firebase_admin import auth as fb_auth
+            fb_user = fb_auth.get_user_by_email(clean_email)
+            if fb_user:
+                user = User(
+                    email=clean_email,
+                    name=(fb_user.display_name or clean_email.split("@")[0])[:120],
+                    firebase_uid=fb_user.uid,
+                    auth_provider="firebase",
+                    role="user",
+                    is_active=True,
+                )
+                db.add(user)
+                db.commit()
+                db.refresh(user)
+        except Exception:
+            pass
     if not user:
         raise HTTPException(
             status_code=404,
             detail=(
-                f"Candidate account '{raw_identifier}' not found in Hirevix database. "
-                "Google/OAuth users must sign in to Hirevix at least once before a manual Pro grant."
+                f"Candidate account '{raw_identifier}' not found in Hirevix database or Firebase Auth. "
+                "Please double-check the email spelling."
             ),
         )
 
