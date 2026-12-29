@@ -111,11 +111,11 @@ def generate_payment_id(db: Session) -> str:
 def build_upi_payment_uri(upi_id: str, business_name: str, amount: float, order_id: str) -> str:
     """
     Generate dynamic UPI standard deep-link URI.
-    Format: upi://pay?pa=...&pn=...&mc=0000&mode=02&purpose=00&am=...&cu=INR&tn=...
+    Format: upi://pay?pa=...&pn=...&mc=0000&mode=02&purpose=00&am=...&cu=INR&tn=...&tr=...
     """
     clean_name = re.sub(r"[^a-zA-Z0-9 ]", "", business_name).replace(" ", "%20")
     formatted_amount = f"{amount:.2f}".rstrip("0").rstrip(".")
-    return f"upi://pay?pa={upi_id}&pn={clean_name}&mc=0000&mode=02&purpose=00&am={formatted_amount}&cu=INR&tn={order_id}"
+    return f"upi://pay?pa={upi_id}&pn={clean_name}&mc=0000&mode=02&purpose=00&am={formatted_amount}&cu=INR&tn={order_id}&tr={order_id}"
 
 
 class PaymentService:

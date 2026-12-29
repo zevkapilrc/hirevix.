@@ -371,7 +371,10 @@ export function FirebaseAuthProvider({ children }: { children: React.ReactNode }
           const path = window.location.pathname;
           let hasActivePayment = false;
           try {
-            hasActivePayment = Boolean(sessionStorage.getItem("hirevix_active_payment_order"));
+            hasActivePayment = Boolean(
+              localStorage.getItem("hirevix_active_payment_order") ||
+                sessionStorage.getItem("hirevix_active_payment_order")
+            );
           } catch {
             hasActivePayment = false;
           }

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -66,21 +66,23 @@ export default function PricingPage() {
     setIsPaymentModalOpen(true);
   };
 
-  // Restore payment modal after reload / UPI app switch if ?order_id=... is present in URL
+  // Restore payment modal after reload / UPI app switch / login restore if ?order_id or localStorage has an active order
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     const urlOrderId = params.get("order_id");
-    if (urlOrderId && urlOrderId.startsWith("HVX-")) {
-      try {
-        const raw = sessionStorage.getItem("hirevix_active_payment_order");
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed?.plan_id) setTargetPlanId(parsed.plan_id);
-        }
-      } catch {
-        // ignore storage errors
-      }
+    let stored: { order_id?: string; plan_id?: string } | null = null;
+    try {
+      const raw =
+        localStorage.getItem("hirevix_active_payment_order") ||
+        sessionStorage.getItem("hirevix_active_payment_order");
+      if (raw) stored = JSON.parse(raw);
+    } catch {
+      // ignore storage errors
+    }
+    const targetId = urlOrderId || stored?.order_id || "";
+    if (targetId && targetId.startsWith("HVX-")) {
+      if (stored?.plan_id) setTargetPlanId(stored.plan_id);
       setIsPaymentModalOpen(true);
     }
   }, []);
@@ -89,6 +91,7 @@ export default function PricingPage() {
     setIsPaymentModalOpen(false);
     if (typeof window !== "undefined") {
       try {
+        localStorage.removeItem("hirevix_active_payment_order");
         sessionStorage.removeItem("hirevix_active_payment_order");
         const u = new URL(window.location.href);
         if (u.searchParams.has("order_id")) {
